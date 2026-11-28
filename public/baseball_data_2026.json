@@ -3038,7 +3038,7 @@
           "display": "0.463"
         },
         "xwOBACON": {
-          "pctile": 81.3,
+          "pctile": 81.5,
           "value": 0.404,
           "display": "0.404"
         },
@@ -5212,8 +5212,8 @@
     {
       "name": "Alec Bohm",
       "player_id": 664761,
-      "team": "PHI",
-      "team_id": 143,
+      "team": "KC",
+      "team_id": 118,
       "pa": 629,
       "categories": {
         "xSLG": {
@@ -12521,7 +12521,7 @@
       "name": "Leody Taveras",
       "player_id": 665750,
       "team": null,
-      "team_id": 667,
+      "team_id": null,
       "pa": 482,
       "categories": {
         "xSLG": {
@@ -13659,7 +13659,7 @@
         "Fast Swing %": {
           "pctile": 63.2,
           "value": 0.2875,
-          "display": "28.8"
+          "display": "28.7"
         },
         "Avg Swing Length": {
           "pctile": 17.6,
@@ -14329,7 +14329,7 @@
           "display": "75.7"
         },
         "Fast Swing %": {
-          "pctile": 92.9,
+          "pctile": 92.7,
           "value": 0.5833,
           "display": "58.3"
         },
@@ -17146,8 +17146,8 @@
       "categories": {
         "xSLG": {
           "pctile": 94.0,
-          "value": 0.489,
-          "display": "0.489"
+          "value": 0.488,
+          "display": "0.488"
         },
         "xwOBACON": {
           "pctile": 87.5,
@@ -18109,7 +18109,7 @@
           "display": "70.9"
         },
         "Fast Swing %": {
-          "pctile": 35.5,
+          "pctile": 35.7,
           "value": 0.1291,
           "display": "12.9"
         },
@@ -20164,8 +20164,8 @@
     {
       "name": "Tim Tawa",
       "player_id": 694374,
-      "team": "AZ",
-      "team_id": 109,
+      "team": "PIT",
+      "team_id": 134,
       "pa": 351,
       "categories": {
         "xSLG": {
@@ -22432,8 +22432,8 @@
     {
       "name": "Henry Davis",
       "player_id": 680779,
-      "team": "PIT",
-      "team_id": 134,
+      "team": "AZ",
+      "team_id": 109,
       "pa": 298,
       "categories": {
         "xSLG": {
@@ -24700,8 +24700,8 @@
     {
       "name": "TJ Friedl",
       "player_id": 670770,
-      "team": "CIN",
-      "team_id": 113,
+      "team": null,
+      "team_id": null,
       "pa": 272,
       "categories": {
         "xSLG": {
@@ -24868,8 +24868,8 @@
     {
       "name": "Nicky Lopez",
       "player_id": 670032,
-      "team": null,
-      "team_id": null,
+      "team": "TEX",
+      "team_id": 140,
       "pa": 270,
       "categories": {
         "xSLG": {
@@ -25456,8 +25456,8 @@
     {
       "name": "Christian V\u00e1zquez",
       "player_id": 543877,
-      "team": "HOU",
-      "team_id": 117,
+      "team": null,
+      "team_id": null,
       "pa": 266,
       "categories": {
         "xSLG": {
@@ -25792,8 +25792,8 @@
     {
       "name": "Adolis Garc\u00eda",
       "player_id": 666969,
-      "team": "PHI",
-      "team_id": 143,
+      "team": null,
+      "team_id": null,
       "pa": 259,
       "categories": {
         "xSLG": {
@@ -28901,7 +28901,7 @@
       "name": "Jorge Mateo",
       "player_id": 622761,
       "team": null,
-      "team_id": null,
+      "team_id": 669,
       "pa": 221,
       "categories": {
         "xSLG": {
@@ -31336,8 +31336,8 @@
     {
       "name": "Weston Wilson",
       "player_id": 642215,
-      "team": null,
-      "team_id": null,
+      "team": "SEA",
+      "team_id": 136,
       "pa": 183,
       "categories": {
         "xSLG": {
@@ -32260,8 +32260,8 @@
     {
       "name": "James Outman",
       "player_id": 681546,
-      "team": null,
-      "team_id": null,
+      "team": "DET",
+      "team_id": 116,
       "pa": 170,
       "categories": {
         "xSLG": {
@@ -32596,8 +32596,8 @@
     {
       "name": "James McCann",
       "player_id": 543510,
-      "team": null,
-      "team_id": null,
+      "team": "AZ",
+      "team_id": 109,
       "pa": 166,
       "categories": {
         "xSLG": {
@@ -33856,8 +33856,8 @@
     {
       "name": "Jake Meyers",
       "player_id": 676694,
-      "team": "HOU",
-      "team_id": 117,
+      "team": null,
+      "team_id": null,
       "pa": 153,
       "categories": {
         "xSLG": {
@@ -34361,7 +34361,7 @@
       "name": "Victor Robles",
       "player_id": 645302,
       "team": null,
-      "team_id": 667,
+      "team_id": 671,
       "pa": 149,
       "categories": {
         "xSLG": {
@@ -34445,7 +34445,7 @@
       "name": "Gabriel Arias",
       "player_id": 672356,
       "team": null,
-      "team_id": 698,
+      "team_id": null,
       "pa": 149,
       "categories": {
         "xSLG": {
@@ -34780,8 +34780,8 @@
     {
       "name": "Adam Frazier",
       "player_id": 624428,
-      "team": "LAA",
-      "team_id": 108,
+      "team": null,
+      "team_id": null,
       "pa": 147,
       "categories": {
         "xSLG": {
@@ -34864,8 +34864,8 @@
     {
       "name": "Ha-Seong Kim",
       "player_id": 673490,
-      "team": "ATL",
-      "team_id": 144,
+      "team": "DET",
+      "team_id": 116,
       "pa": 147,
       "categories": {
         "xSLG": {
@@ -36292,8 +36292,8 @@
     {
       "name": "Rob Refsnyder",
       "player_id": 608701,
-      "team": "SEA",
-      "team_id": 136,
+      "team": null,
+      "team_id": null,
       "pa": 129,
       "categories": {
         "xSLG": {
@@ -37804,8 +37804,8 @@
     {
       "name": "Will Benson",
       "player_id": 666181,
-      "team": null,
-      "team_id": null,
+      "team": "CIN",
+      "team_id": 113,
       "pa": 114,
       "categories": {
         "xSLG": {
@@ -38150,9 +38150,9 @@
           "display": "0.400"
         },
         "xwOBACON": {
-          "pctile": 81.3,
-          "value": 0.404,
-          "display": "0.404"
+          "pctile": 80.6,
+          "value": 0.403,
+          "display": "0.403"
         },
         "Avg Exit Velocity": {
           "pctile": 47.7,
@@ -39307,7 +39307,7 @@
       "name": "Carlos Carrasco",
       "player_id": 471911,
       "team": "ATL",
-      "team_id": 144,
+      "team_id": null,
       "ip": 16.2,
       "vaa_pitch_type": null,
       "categories": {
@@ -39387,7 +39387,7 @@
       "name": "Luis Garc\u00eda",
       "player_id": 472610,
       "team": null,
-      "team_id": null,
+      "team_id": 669,
       "ip": 15.0,
       "vaa_pitch_type": null,
       "categories": {
@@ -41627,7 +41627,7 @@
       "name": "Pierce Johnson",
       "player_id": 572955,
       "team": "CIN",
-      "team_id": null,
+      "team_id": 113,
       "ip": 48.2,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -42666,8 +42666,8 @@
     {
       "name": "Trevor Williams",
       "player_id": 592866,
-      "team": null,
-      "team_id": null,
+      "team": "TEX",
+      "team_id": 140,
       "ip": 28.2,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -43147,7 +43147,7 @@
       "name": "Blake Treinen",
       "player_id": 595014,
       "team": "LAD",
-      "team_id": null,
+      "team_id": 119,
       "ip": 29.2,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -43227,7 +43227,7 @@
       "name": "Steven Okert",
       "player_id": 595345,
       "team": "HOU",
-      "team_id": null,
+      "team_id": 117,
       "ip": 67.2,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -43706,8 +43706,8 @@
     {
       "name": "Michael Fulmer",
       "player_id": 605242,
-      "team": null,
-      "team_id": null,
+      "team": "NYY",
+      "team_id": 147,
       "ip": 13.2,
       "vaa_pitch_type": null,
       "categories": {
@@ -44057,7 +44057,7 @@
           "display": "0.216"
         },
         "xSLG": {
-          "pctile": 83.7,
+          "pctile": 83.5,
           "value": 0.332,
           "display": "0.332"
         },
@@ -44106,8 +44106,8 @@
     {
       "name": "Joe Ross",
       "player_id": 605452,
-      "team": null,
-      "team_id": null,
+      "team": "TEX",
+      "team_id": 140,
       "ip": 11.2,
       "vaa_pitch_type": null,
       "categories": {
@@ -44697,7 +44697,7 @@
           "display": "0.190"
         },
         "xSLG": {
-          "pctile": 83.7,
+          "pctile": 83.5,
           "value": 0.332,
           "display": "0.332"
         },
@@ -44907,7 +44907,7 @@
       "name": "Anthony Banda",
       "player_id": 607455,
       "team": "MIN",
-      "team_id": null,
+      "team_id": 142,
       "ip": 34.1,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -45067,7 +45067,7 @@
       "name": "Kyle Freeland",
       "player_id": 607536,
       "team": "COL",
-      "team_id": 115,
+      "team_id": null,
       "ip": 135.1,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -45387,7 +45387,7 @@
       "name": "Lucas Sims",
       "player_id": 608371,
       "team": "CHW",
-      "team_id": null,
+      "team_id": 668,
       "ip": 10.0,
       "vaa_pitch_type": null,
       "categories": {
@@ -45627,7 +45627,7 @@
       "name": "Germ\u00e1n M\u00e1rquez",
       "player_id": 608566,
       "team": "SDP",
-      "team_id": 142,
+      "team_id": null,
       "ip": 53.0,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -45866,8 +45866,8 @@
     {
       "name": "Austin Voth",
       "player_id": 608723,
-      "team": null,
-      "team_id": null,
+      "team": "TEX",
+      "team_id": 140,
       "ip": 10.0,
       "vaa_pitch_type": null,
       "categories": {
@@ -46827,7 +46827,7 @@
       "name": "Ryan Borucki",
       "player_id": 621366,
       "team": "SFG",
-      "team_id": null,
+      "team_id": 114,
       "ip": 23.2,
       "vaa_pitch_type": null,
       "categories": {
@@ -46907,7 +46907,7 @@
       "name": "Matt Strahm",
       "player_id": 621381,
       "team": "KCR",
-      "team_id": 118,
+      "team_id": null,
       "ip": 35.2,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -47786,8 +47786,8 @@
     {
       "name": "Justin Topa",
       "player_id": 623437,
-      "team": null,
-      "team_id": null,
+      "team": "NYY",
+      "team_id": 147,
       "ip": 22.0,
       "vaa_pitch_type": null,
       "categories": {
@@ -48587,7 +48587,7 @@
       "name": "Tyler Alexander",
       "player_id": 641302,
       "team": "TEX",
-      "team_id": 140,
+      "team_id": null,
       "ip": 73.0,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -48667,7 +48667,7 @@
       "name": "Shaun Anderson",
       "player_id": 641312,
       "team": "LAA",
-      "team_id": 108,
+      "team_id": null,
       "ip": 20.0,
       "vaa_pitch_type": null,
       "categories": {
@@ -48827,7 +48827,7 @@
       "name": "Connor Brogdon",
       "player_id": 641401,
       "team": "CLE",
-      "team_id": null,
+      "team_id": 114,
       "ip": 16.0,
       "vaa_pitch_type": null,
       "categories": {
@@ -49146,8 +49146,8 @@
     {
       "name": "Eric Lauer",
       "player_id": 641778,
-      "team": null,
-      "team_id": null,
+      "team": "LAD",
+      "team_id": 119,
       "ip": 108.1,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -49226,8 +49226,8 @@
     {
       "name": "Zack Littell",
       "player_id": 641793,
-      "team": null,
-      "team_id": null,
+      "team": "AZ",
+      "team_id": 109,
       "ip": 124.1,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -50587,7 +50587,7 @@
       "name": "Mark Leiter Jr.",
       "player_id": 643410,
       "team": "ATH",
-      "team_id": null,
+      "team_id": 133,
       "ip": 33.2,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -50987,7 +50987,7 @@
       "name": "Bryan Abreu",
       "player_id": 650556,
       "team": "HOU",
-      "team_id": null,
+      "team_id": 117,
       "ip": 62.2,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -51146,8 +51146,8 @@
     {
       "name": "Aaron Civale",
       "player_id": 650644,
-      "team": null,
-      "team_id": null,
+      "team": "CHC",
+      "team_id": 112,
       "ip": 111.1,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -51337,7 +51337,7 @@
           "display": "0.206"
         },
         "xSLG": {
-          "pctile": 83.7,
+          "pctile": 83.5,
           "value": 0.332,
           "display": "0.332"
         },
@@ -51467,7 +51467,7 @@
       "name": "Jalen Beeks",
       "player_id": 656222,
       "team": "TEX",
-      "team_id": 140,
+      "team_id": null,
       "ip": 26.0,
       "vaa_pitch_type": null,
       "categories": {
@@ -51707,7 +51707,7 @@
       "name": "Brock Burke",
       "player_id": 656271,
       "team": "CIN",
-      "team_id": 113,
+      "team_id": null,
       "ip": 74.1,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -51787,7 +51787,7 @@
       "name": "Griffin Canning",
       "player_id": 656288,
       "team": "SDP",
-      "team_id": 135,
+      "team_id": null,
       "ip": 88.2,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -52027,7 +52027,7 @@
       "name": "Kevin Ginkel",
       "player_id": 656464,
       "team": "ARI",
-      "team_id": 109,
+      "team_id": 142,
       "ip": 67.2,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -52617,7 +52617,7 @@
           "display": "0.188"
         },
         "xSLG": {
-          "pctile": 83.7,
+          "pctile": 83.5,
           "value": 0.332,
           "display": "0.332"
         },
@@ -52692,7 +52692,7 @@
           "display": "6.4"
         },
         "xBA": {
-          "pctile": 89.5,
+          "pctile": 89.4,
           "value": 0.201,
           "display": "0.201"
         },
@@ -52827,7 +52827,7 @@
       "name": "Sean Newcomb",
       "player_id": 656794,
       "team": "CHW",
-      "team_id": 145,
+      "team_id": null,
       "ip": 90.1,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -52986,8 +52986,8 @@
     {
       "name": "David Peterson",
       "player_id": 656849,
-      "team": "CHC",
-      "team_id": 112,
+      "team": "COL",
+      "team_id": 115,
       "ip": 148.1,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -53492,9 +53492,9 @@
           "display": "4.4"
         },
         "xBA": {
-          "pctile": 89.5,
-          "value": 0.201,
-          "display": "0.201"
+          "pctile": 90.0,
+          "value": 0.2,
+          "display": "0.200"
         },
         "xSLG": {
           "pctile": 87.5,
@@ -53786,8 +53786,8 @@
     {
       "name": "Caleb Ferguson",
       "player_id": 657571,
-      "team": "STL",
-      "team_id": 138,
+      "team": null,
+      "team_id": null,
       "ip": 33.0,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -54132,7 +54132,7 @@
           "display": "3.8"
         },
         "xBA": {
-          "pctile": 89.5,
+          "pctile": 89.4,
           "value": 0.201,
           "display": "0.201"
         },
@@ -54507,7 +54507,7 @@
       "name": "Enyel De Los Santos",
       "player_id": 660853,
       "team": "HOU",
-      "team_id": null,
+      "team_id": 117,
       "ip": 71.1,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -54667,7 +54667,7 @@
       "name": "Luis Gil",
       "player_id": 661563,
       "team": "NYY",
-      "team_id": 672,
+      "team_id": 116,
       "ip": 27.1,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -55067,7 +55067,7 @@
       "name": "Trent Thornton",
       "player_id": 663423,
       "team": "CHC",
-      "team_id": null,
+      "team_id": 112,
       "ip": 48.1,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -55417,9 +55417,9 @@
           "display": "0.235"
         },
         "xSLG": {
-          "pctile": 83.7,
-          "value": 0.332,
-          "display": "0.332"
+          "pctile": 83.8,
+          "value": 0.331,
+          "display": "0.331"
         },
         "xwOBA": {
           "pctile": 85.5,
@@ -55657,7 +55657,7 @@
           "display": "0.196"
         },
         "xSLG": {
-          "pctile": 83.7,
+          "pctile": 83.5,
           "value": 0.332,
           "display": "0.332"
         },
@@ -55706,8 +55706,8 @@
     {
       "name": "Bailey Falter",
       "player_id": 663559,
-      "team": "ATL",
-      "team_id": 144,
+      "team": null,
+      "team_id": null,
       "ip": 13.0,
       "vaa_pitch_type": null,
       "categories": {
@@ -57307,7 +57307,7 @@
       "name": "Pete Fairbanks",
       "player_id": 664126,
       "team": "MIA",
-      "team_id": 146,
+      "team_id": null,
       "ip": 41.1,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -57547,7 +57547,7 @@
       "name": "Taylor Clarke",
       "player_id": 664199,
       "team": "ARI",
-      "team_id": 109,
+      "team_id": null,
       "ip": 73.0,
       "vaa_pitch_type": null,
       "categories": {
@@ -57867,7 +57867,7 @@
       "name": "Jos\u00e9 Urquidy",
       "player_id": 664353,
       "team": null,
-      "team_id": 679,
+      "team_id": null,
       "ip": 36.1,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -60666,8 +60666,8 @@
     {
       "name": "JoJo Romero",
       "player_id": 668941,
-      "team": "MIL",
-      "team_id": 158,
+      "team": "SD",
+      "team_id": 135,
       "ip": 56.1,
       "vaa_pitch_type": null,
       "categories": {
@@ -61947,7 +61947,7 @@
       "name": "Eli Morgan",
       "player_id": 669212,
       "team": "KCR",
-      "team_id": 147,
+      "team_id": null,
       "ip": 19.1,
       "vaa_pitch_type": null,
       "categories": {
@@ -62132,7 +62132,7 @@
           "display": "5.4"
         },
         "xBA": {
-          "pctile": 89.5,
+          "pctile": 89.4,
           "value": 0.201,
           "display": "0.201"
         },
@@ -62372,7 +62372,7 @@
           "display": "7.0"
         },
         "xBA": {
-          "pctile": 89.5,
+          "pctile": 89.4,
           "value": 0.201,
           "display": "0.201"
         },
@@ -64746,8 +64746,8 @@
     {
       "name": "Trevor Richards",
       "player_id": 670950,
-      "team": "CWS",
-      "team_id": 145,
+      "team": null,
+      "team_id": null,
       "ip": 83.0,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -66826,8 +66826,8 @@
     {
       "name": "Osvaldo Bido",
       "player_id": 674370,
-      "team": "CWS",
-      "team_id": 145,
+      "team": null,
+      "team_id": null,
       "ip": 18.2,
       "vaa_pitch_type": null,
       "categories": {
@@ -68907,7 +68907,7 @@
       "name": "JP Sears",
       "player_id": 676664,
       "team": "SDP",
-      "team_id": null,
+      "team_id": 135,
       "ip": 32.2,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -71786,8 +71786,8 @@
     {
       "name": "Simeon Woods Richardson",
       "player_id": 680573,
-      "team": null,
-      "team_id": null,
+      "team": "SEA",
+      "team_id": 136,
       "ip": 66.0,
       "vaa_pitch_type": "FF",
       "categories": {
@@ -73947,7 +73947,7 @@
       "name": "Lazaro Estrada",
       "player_id": 681751,
       "team": "TOR",
-      "team_id": null,
+      "team_id": 141,
       "ip": 13.0,
       "vaa_pitch_type": null,
       "categories": {
@@ -74027,7 +74027,7 @@
       "name": "Ethan Roberts",
       "player_id": 681799,
       "team": "CHC",
-      "team_id": null,
+      "team_id": 112,
       "ip": 25.2,
       "vaa_pitch_type": null,
       "categories": {
@@ -74293,8 +74293,8 @@
         },
         "xBA": {
           "pctile": 99.5,
-          "value": 0.142,
-          "display": "0.142"
+          "value": 0.143,
+          "display": "0.143"
         },
         "xSLG": {
           "pctile": 98.6,
@@ -84187,7 +84187,7 @@
       "name": "Andrew Hoffmann",
       "player_id": 694851,
       "team": "ARI",
-      "team_id": null,
+      "team_id": 143,
       "ip": 11.2,
       "vaa_pitch_type": null,
       "categories": {
@@ -87572,7 +87572,7 @@
           "display": "8.3"
         },
         "xBA": {
-          "pctile": 89.5,
+          "pctile": 89.4,
           "value": 0.201,
           "display": "0.201"
         },
@@ -91136,6 +91136,6 @@
   "meta": {
     "min_pa": 100,
     "min_ip": 10,
-    "generated_at": "2026-11-27 14:01:42 UTC"
+    "generated_at": "2026-11-28 14:01:42 UTC"
   }
 }
