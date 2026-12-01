@@ -178,7 +178,15 @@ const HN = { a: "high", b: "low", variant: { a: "high", b: "low" } }, SN = { a: 
 // how strongly it tracks overall xRV/600 that season (its correlation across qualified hitters; negative = 0). The score
 // is the weighted average; "no holes" is the qualifier: every pillar must be at least FLAWLESS_MIN.
 const FLAWLESS_MIN = 25;
-export function flawlessPillars(ctx, e) {
+const MIN_GROUP_PITCHES = 100;
+// Pitch-type production: vs fastballs, breaking balls and offspeed, each the mean of his run value per 100 pitches of
+// that type (ranked in the pool; MIN_GROUP_PITCHES seen) and his xRV on it.
+const PITCH_GROUPS = [["fb", "Fastball"], ["bb", "Breaking"], ["os", "Offspeed"]];
+function pitchTypeRankers(ctx, pool) {
+  return Object.fromEntries(PITCH_GROUPS.map(([g]) => [g, ranker(pool.map(e => {
+    const x = ctx.prv.get(e.id)?.[g]; return x && x.pitches >= MIN_GROUP_PITCHES ? x.rv100 : null; }))]));
+}
+export function flawlessPillars(ctx, e, rvRank) {
   const c = e.row.categories, P = k => C(c, k)?.p ?? null, xp = k => X(ctx, e.id, k)?.p ?? null;
   const avg = a => { const b = a.filter(v => v != null && isFinite(v)); return b.length >= Math.ceil(a.length / 2) ? b.reduce((s, v) => s + v, 0) / b.length : null; };
   const sides = spraySides(ctx.spray.get(e.id));
@@ -190,6 +198,10 @@ export function flawlessPillars(ctx, e) {
     ["spray", "Spray production (RV + xRV to all fields)", sides ? wmean(sides, s => (s.d.pull.prod + s.d.middle.prod + s.d.oppo.prod) / 3) : null],
     ["heights", "All heights (high + low half xRV)", z("High half", "Upper", "Low half", "Lower")],
     ["halves", "Both halves (inner + outer half xRV)", z("Inner half", "Inner", "Outer half", "Outer")],
+    ["pitches", "Pitch types (RV + xRV vs fastballs, breaking, offspeed)", avg(PITCH_GROUPS.map(([g, key]) => {
+      const x = ctx.prv.get(e.id)?.[g], rv = x && x.pitches >= MIN_GROUP_PITCHES && rvRank ? rvRank[g](x.rv100) : null;
+      return avg([rv, xp(key)]);
+    }))],
   ];
   return pillars.some(([, , v]) => v == null) ? null : pillars;
 }
@@ -201,7 +213,8 @@ function pearson(a, b) {
   return sa && sb ? sab / Math.sqrt(sa * sb) : 0;
 }
 function prepFlawless(ctx, pool) {
-  const P = new Map(pool.map(e => [e.id, flawlessPillars(ctx, e)]));
+  const rvRank = pitchTypeRankers(ctx, pool);
+  const P = new Map(pool.map(e => [e.id, flawlessPillars(ctx, e, rvRank)]));
   const rows = pool.map(e => ({ p: P.get(e.id), y: num(ctx.xrv.get(e.id)?.metrics?.["xRV/600"]?.value) })).filter(r => r.p && r.y != null);
   const keys = rows[0]?.p.map(x => x[0]) || [];
   const r = Object.fromEntries(keys.map((k, i) => [k, pearson(rows.map(x => x.p[i][2]), rows.map(x => x.y))]));
@@ -226,7 +239,6 @@ function resolveFlawless(ctx, e, F) {
 // Pitch-group hitting (Dead Red, Spin Savant, Changeup Crusher): Savant run value per 100 pitches of that group
 // (build_hitter_pitch_rv.py; needs MIN_GROUP_PITCHES seen) and the site's xRV per 600 PA on that group. Both are
 // required (needAll); a season without the run-value file falls back to xRV alone.
-const MIN_GROUP_PITCHES = 100;
 const pitchGroupComps = (grp, xrvKey, noun) => [
   comp(`rv100_${grp}`, `Run value per 100 ${noun}`, (ctx, e) => { const g = ctx.prv.get(e.id)?.[grp];
     return g && g.pitches >= MIN_GROUP_PITCHES ? raw(g.rv100) : null; }, { dec: 2 }),
@@ -326,7 +338,7 @@ const catchComps = [
 export const BADGES = [
   // ── hitting ──
   { id: "flawless", name: "Flawless", group: "hitting",
-    desc: "The complete hitter, with no holes.", inputs: ["Power", "Contact", "Eye", "Spray production", "Production at every height", "Production on both halves"],
+    desc: "The complete hitter, with no holes.", inputs: ["Power", "Contact", "Eye", "Spray production", "Production at every height", "Production on both halves", "Production vs fastballs, breaking balls and offspeed"],
     modes: { site: { kind: "hitter", prepare: prepFlawless, resolve: resolveFlawless } } },
   { id: "slugger", name: "Slugger", group: "hitting", desc: "Hits the ball hard and far.", inputs: ["xwOBAcon", "xSLG", "90th-percentile exit velo", "Avg exit velo", "Barrel%", "HR", "Contact-quality xRV"],
     modes: { site: { kind: "hitter", comps: [
