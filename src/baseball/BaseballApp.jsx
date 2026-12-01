@@ -11,6 +11,7 @@ import ISwingWaterfall from "./ISwingWaterfall.jsx";
 import StuffWaterfall from "./StuffWaterfall.jsx";
 import ProjectionMovers from "./ProjectionMovers.jsx";
 import RangeView from "./RangeView.jsx";
+import BadgeGallery from "../badges/BadgeGallery.jsx";
 import { fuzzyLookup, binColor, textOnBin, BIN_COLORS, pctToBin, SearchableSelect, exportRowsAsCsv, NewBadge, useISwingNew, getHeadshotUrl, getLogoUrl } from "./SharedComponents.jsx";
 import { useTheme } from "./ThemeContext.jsx";
 import { useLocation, navigate, setQuery } from "../router.jsx";
@@ -483,7 +484,7 @@ function BaseballApp() {
       <div style={{
         padding: isSummaryTab(tab) ? 0 : isMobile ? "12px 24px" : 24,
         // The MLB pitcher card gets room for its side panels (release diagram + distributions) beside the card.
-        maxWidth: tab.includes("lb") || tab.startsWith("proj_") || tab === "race2k" || tab === "team_plots" ? 1200 : isSummaryTab(tab) ? 1200 : tab === "evla" ? 780 : tab === "pitcher" ? 1540 : (tab === "hitter" || tab === "pitcher_aaa") ? 1100 : 640,
+        maxWidth: tab.includes("lb") || tab.startsWith("proj_") || tab === "race2k" || tab === "team_plots" || tab === "badges" ? 1200 : isSummaryTab(tab) ? 1200 : tab === "evla" ? 780 : tab === "pitcher" ? 1540 : (tab === "hitter" || tab === "pitcher_aaa" || tab === "fielder") ? 1100 : 640,
         margin: "0 auto",
       }}>
         {tab === "hitter" && (
@@ -638,6 +639,7 @@ function BaseballApp() {
         {tab === "pitch_modeling_lb" && (
           <PitchModelingLeaderboard season={season} pitchers={pitchersFull} />
         )}
+        {tab === "badges" && <BadgeGallery season={season} />}
         {tab === "team_plots" && (
           <TeamScatter season={season} hitters={hittersFull} iswingData={iswingData} />
         )}

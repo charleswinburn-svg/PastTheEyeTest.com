@@ -49,6 +49,7 @@ export const MLB_NAV = [
     { id: "proj_ci_hitters", label: "Hitters", path: "/mlb/ranges/hitters", isNew: true },
     { id: "proj_ci_pitchers", label: "Pitchers", path: "/mlb/ranges/pitchers", isNew: true },
   ] }] : []),
+  { key: "badges", label: "Badges", id: "badges", path: "/mlb/badges", isNew: true },
   { key: "team-plots", label: "Team plots", id: "team_plots", path: "/mlb/team-plots" },
   { key: "race2k", label: "Race to 2K", id: "race2k", path: "/mlb/race-to-2k" },
   { key: "evla", label: "EV/LA fan", id: "evla", path: "/mlb/ev-la" },

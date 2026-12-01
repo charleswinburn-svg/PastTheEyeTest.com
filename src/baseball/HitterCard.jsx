@@ -1,3 +1,4 @@
+import BadgeRow from "../badges/BadgeRow.jsx";
 import { useTheme } from "./ThemeContext.jsx";
 import { useRef, useCallback, useMemo, useState, useEffect } from "react";
 import { PercentileBoxRow, PlayerHeader, saveCardAsPng, useBio, buildBioSubtitle, useISwingNew, adjSpread, projShow, projViewDef, projLine, useProjView, ProjViewSelect, useProjPools } from "./SharedComponents.jsx";
@@ -176,6 +177,7 @@ export default function HitterCard({ player, season, isAAA = false, dateFrom = "
           playerId={player.player_id}
           subtitle={subtitle}
         />
+        <BadgeRow card="statcast_hitter" season={season} playerId={isAAA ? null : player.player_id} />
         <div style={{ display: "flex", gap: 16, flexWrap: "wrap", padding: "8px 12px 4px", position: "relative", minHeight: rangeLoading ? 80 : undefined }}>
           {/* Left column — existing percentile bars (Savant + FanGraphs) */}
           <div style={{ flex: "1 1 320px", minWidth: 280 }}>

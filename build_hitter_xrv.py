@@ -74,6 +74,9 @@ MODEL_INPUT_COLS = [
 #   kind "group" → sum `total` where pitch_group == key
 #   kind "zh"    → sum `total` where zone_horiz == key   (inner/middle/outer/chase)
 #   kind "zv"    → sum `total` where zone_vert  == key   (up/middle/low)
+#   kind "half"  → sum `total` on in-zone pitches in one half of the zone, split at its middle:
+#                  high / low (plate_z vs the midpoint of sz_top and sz_bot) and inner / outer
+#                  (plate_x on his side of the plate's centre). For the player badges (src/badges).
 METRICS = [
     ("xRV/600",             "col",   "total"),
     ("Contact Quality",     "col",   "contact_spray"),
@@ -89,7 +92,12 @@ METRICS = [
     ("Middle (horizontal)", "zv",    "middle"),
     ("Lower",               "zv",    "low"),
     ("Chase",               "zh",    "chase"),
+    ("High half",           "half",  "high"),
+    ("Low half",            "half",  "low"),
+    ("Inner half",          "half",  "inner"),
+    ("Outer half",          "half",  "outer"),
 ]
+HALF_SRC_COLS = ["plate_x", "plate_z", "sz_top", "sz_bot", "stand"]
 
 # ── Spray zones (hitter card spray table) ──
 # Spray angle from the Statcast hit coordinates, with home plate at (125.42, 198.27)
@@ -182,6 +190,8 @@ def add_contrib_cols(scored: pd.DataFrame) -> list:
             scored[cname] = np.where(scored["zone_horiz"] == key, scored["total"], 0.0)
         elif kind == "zv":
             scored[cname] = np.where(scored["zone_vert"] == key, scored["total"], 0.0)
+        elif kind == "half":
+            scored[cname] = np.where((scored["_half_v"] == key) | (scored["_half_h"] == key), scored["total"], 0.0)
         else:
             raise ValueError(kind)
         cols.append(cname)
@@ -202,8 +212,33 @@ def score_pitches(model, df: pd.DataFrame):
     date_by_game = pd.to_datetime(date_by_game, errors="coerce").dt.strftime("%Y-%m-%d")
     scored["_gdate"] = scored["game_pk"].map(date_by_game)
 
+    add_halves(scored, df)
     contrib = add_contrib_cols(scored)
     return scored, contrib
+
+
+def add_halves(scored: pd.DataFrame, df: pd.DataFrame) -> None:
+    """_half_v (high / low) and _half_h (inner / outer) for in-zone pitches (zone_horiz != "chase"), from the pitch's
+    location in the source frame (re-attached by pitch key, as model.score() may drop it). Out-of-zone pitches get None."""
+    have = [c for c in HALF_SRC_COLS if c in scored.columns]
+    if len(have) < len(HALF_SRC_COLS):
+        src = df[[c for c in PITCH_KEYS + HALF_SRC_COLS if c in df.columns]].copy()
+        for c in PITCH_KEYS:
+            src[c] = pd.to_numeric(src[c], errors="coerce")
+        src = src.dropna(subset=PITCH_KEYS).astype({c: "int64" for c in PITCH_KEYS}).drop_duplicates(subset=PITCH_KEYS)
+        key = scored[PITCH_KEYS].apply(pd.to_numeric, errors="coerce")
+        m = key.merge(src.drop(columns=have, errors="ignore"), on=PITCH_KEYS, how="left")
+        for c in HALF_SRC_COLS:
+            if c not in scored.columns:
+                scored[c] = m[c].to_numpy() if c in m else np.nan
+    px, pz = pd.to_numeric(scored["plate_x"], errors="coerce"), pd.to_numeric(scored["plate_z"], errors="coerce")
+    mid = (pd.to_numeric(scored["sz_top"], errors="coerce") + pd.to_numeric(scored["sz_bot"], errors="coerce")) / 2
+    in_zone = scored["zone_horiz"].astype(str) != "chase" if "zone_horiz" in scored.columns else pd.Series(True, index=scored.index)
+    ok = in_zone & px.notna() & pz.notna() & mid.notna()
+    scored["_half_v"] = np.where(ok, np.where(pz >= mid, "high", "low"), None)
+    # plate_x is from the catcher's view (+ = first-base side): a right-handed batter's inner half is x < 0
+    inner = np.where(scored["stand"] == "L", px > 0, px < 0)
+    scored["_half_h"] = np.where(ok & scored["stand"].isin(["L", "R"]), np.where(inner, "inner", "outer"), None)
 
 
 def aggregate_season(scored: pd.DataFrame, contrib: list) -> pd.DataFrame:

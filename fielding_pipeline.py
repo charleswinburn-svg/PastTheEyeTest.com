@@ -177,7 +177,8 @@ _OVERALL = [
     _m("drs",       "DRS",  "fg_drs",  "Overall"),
     _m("frv",       "FRV",  "frv_pos", "Overall"),
     _m("frv_total", "FRV",  "frv",     "Overall", scope="player", fallback_for="frv_pos"),
-    _m("drp",       "DRP (BP)",                    "bp_drp", "Overall", scope="player"),
+    _m("drp",       "DRP (BP)",                    "bp_drp_pos", "Overall"),
+    _m("drp_total", "DRP (BP)",                    "bp_drp", "Overall", scope="player", fallback_for="bp_drp_pos"),
     _m("bp_cda",    "BP Catcher Defense (CDA)",    "bp_cda", "Overall", positions=CATCHER_POS),
 ]
 
@@ -206,8 +207,11 @@ _SAV_RANGE = _m("frv_range", "Savant Range Runs", "frv_range", "Range", position
 # BP's whole-player range and throwing pieces of DRP. BP gives catchers no
 # range / throwing credit (always 0 / blank) — their defense is CDA, on the C
 # tab — so these stay off the C card.
-_BP_RDA = _m("rda", "BP Range Defense Added", "bp_rda", "Range",          scope="player", positions=NON_C)
-_BP_THR = _m("thr", "BP Throwing Runs",       "bp_thr", "Arm & Throwing", scope="player", positions=NON_C)
+_BP_RDA = _m("rda", "BP Range Defense Added", "bp_rda_pos", "Range",          positions=NON_C)
+_BP_THR = _m("thr", "BP Throwing Runs",       "bp_thr_pos", "Arm & Throwing", positions=NON_C)
+# whole-player values, only where the per-position ones are missing (the local exports have no position split)
+_BP_RDA_T = _m("rda_total", "BP Range Defense Added", "bp_rda", "Range", scope="player", positions=NON_C, fallback_for="bp_rda_pos")
+_BP_THR_T = _m("thr_total", "BP Throwing Runs", "bp_thr", "Arm & Throwing", scope="player", positions=NON_C, fallback_for="bp_thr_pos")
 
 CATCHER_METRICS = [m for m in _OVERALL if m["key"] != "oaa"] + [
     _m("framing",       "Savant Framing Runs", "framing_runs", "Framing"),
@@ -240,7 +244,7 @@ CATCHER_METRICS = [m for m in CATCHER_METRICS if not m["positions"] or "C" in m[
 # Range: the headline range number from each source, side by side.
 # Detailed Range: the Statcast breakdowns behind OAA.
 _OAA = _m("oaa", "OAA", "outs_above_average", "Range", positions=NON_C)
-_RANGE = [_OAA, _SAV_RANGE, *_drs_defs("Range"), _BP_RDA]
+_RANGE = [_OAA, _SAV_RANGE, *_drs_defs("Range"), _BP_RDA, _BP_RDA_T]
 
 INFIELDER_METRICS = [m for m in _OVERALL if m["key"] != "bp_cda"] + [
     *_RANGE,
@@ -257,7 +261,7 @@ INFIELDER_METRICS = [m for m in _OVERALL if m["key"] != "bp_cda"] + [
        fallback_for="arm_strength_pos"),
     *_frv_defs("Arm & Throwing"),
     *_drs_defs("Arm & Throwing"),
-    _BP_THR,
+    _BP_THR, _BP_THR_T,
     *_drs_defs("Other DRS"),
 ]
 INFIELDER_METRICS = [m for m in INFIELDER_METRICS if not m["positions"] or m["positions"] & INFIELD_POS]
@@ -278,7 +282,7 @@ OUTFIELDER_METRICS = [m for m in _OVERALL if m["key"] != "bp_cda"] + [
        fallback_for="arm_strength_pos"),
     *_frv_defs("Arm & Throwing"),
     *_drs_defs("Arm & Throwing"),
-    _BP_THR,
+    _BP_THR, _BP_THR_T,
     *_drs_defs("Other DRS"),
 ]
 OUTFIELDER_METRICS = [m for m in OUTFIELDER_METRICS if not m["positions"] or m["positions"] & OUTFIELD_POS]
@@ -301,11 +305,13 @@ ALL_METRICS = [
     _sum_def(_by_key["drs"]),
     _sum_def(_by_key["frv"]),
     _by_key["frv_total"],
-    _by_key["drp"],
+    _sum_def(_by_key["drp"]),
+    _by_key["drp_total"],
     _sum_def(_by_key["oaa"]),
     _sum_def(_by_key["frv_range"]),
     *[_sum_def(_by_key[k]) for k, _l, _c, _p, sec, s in FG_COMPONENTS if s and sec == "Range"],
-    _by_key["rda"],
+    _sum_def(_by_key["rda"]),
+    _by_key["rda_total"],
     _by_key["jump"], _by_key["five_star"], _by_key["four_star"], _by_key["three_star"],
     *[_sum_def(_by_key[k]) for k, _l, _c, _p, sec, s in FG_COMPONENTS if s and sec == "Receiving"],
     _sum_def(_by_key["scoops"]),
@@ -313,7 +319,8 @@ ALL_METRICS = [
     _by_key["arm_value"],
     *[_by_key[k] for k, *_r in FRV_COMPONENTS],
     *[_sum_def(_by_key[k]) for k, _l, _c, _p, sec, s in FG_COMPONENTS if s and sec == "Arm & Throwing"],
-    _by_key["thr"],
+    _sum_def(_by_key["thr"]),
+    _by_key["thr_total"],
     *[_sum_def(_by_key[k]) for k, _l, _c, _p, sec, s in FG_COMPONENTS if s and sec == "Other DRS"],
 ]
 
@@ -571,21 +578,42 @@ def _frv_finish(df: Optional[pd.DataFrame], year: int) -> Optional[pd.DataFrame]
     return _apply_aliases(_ensure_id_name(df))
 
 
+# Savant's FRV leaderboard takes the season as seasonStart / seasonEnd (a bare URL or `year=` only ever returns the
+# current season), minInnings=0 for everyone, and `position=` (Savant code) for that position's own numbers: a
+# player's position rows add up to his total. Checked on 2024: Varsho 7.97 LF + 7.50 CF + 0.22 RF = 15.69.
+_FRV_URL = ("https://baseballsavant.mlb.com/leaderboard/fielding-run-value?gameType=Regular&seasonStart={year}"
+            "&seasonEnd={year}&type=fielder&position={pos}&minInnings=0&minResults=1&csv=true")
+# FRV-by-position columns -> our cell keys (Savant is the source of these numbers; FanGraphs' FRP copies are the
+# fallback). range_runs is OAA in runs, which the OAA pull already gives per position, so it only fills gaps.
+_FRV_POS_COLS = {"total_runs": "frv_pos", "arm_runs": "frv_arm", "dp_runs": "frv_dp", "throwing_runs": "frv_throwing",
+                 "fielding_runs_prevented_on_rec1b": "frv_receiving", "range_runs": "_sv_range_runs"}
+
+
 def fetch_savant_frv(year: int, fetch_url, csv_to_df) -> Optional[pd.DataFrame]:
-    """Fielding Run Value leaderboard, one row per player. Savant's CSV endpoint here is fragile —
-    adding *any* extra query param (min=, type=, etc.) breaks it and returns
-    the HTML page instead of CSV. Stick to the bare URL and live with the
-    default ~qualified threshold; set SAVANT_FRV_URL to a UI-built URL
-    (after adjusting filters on the page and copying the new CSV link) to
-    broaden coverage for low-innings players."""
-    url = _env_url("SAVANT_FRV_URL", year) or (
-        "https://baseballsavant.mlb.com/leaderboard/fielding-run-value?csv=true"
-    )
+    """Fielding Run Value leaderboard for the season, one row per player (totals). SAVANT_FRV_URL overrides."""
+    url = _env_url("SAVANT_FRV_URL", year) or _FRV_URL.format(year=year, pos="")
     df = _safe_fetch_csv(url, "Savant FRV", fetch_url, csv_to_df)
     df = _frv_finish(df, year)
     if df is not None:
         print(f"    Filtered FRV to year={year}: {len(df)} rows")
     return df
+
+
+def fetch_savant_frv_by_pos(year: int, fetch_url, csv_to_df) -> Optional[pd.DataFrame]:
+    """FRV and its parts at each position (one pull per position), tagged with that position."""
+    frames = []
+    for pos_name, pos_code in POS_CODE.items():
+        df = _safe_fetch_csv(_FRV_URL.format(year=year, pos=pos_code), f"Savant FRV pos={pos_name}", fetch_url, csv_to_df)
+        if df is None or df.empty:
+            continue
+        df = df.rename(columns={k: v for k, v in _FRV_POS_COLS.items() if k in df.columns}).copy()
+        df["position"] = pos_name
+        frames.append(df)
+    if not frames:
+        return None
+    out = _ensure_id_name(pd.concat(frames, ignore_index=True))
+    print(f"    Savant FRV by position: {len(out)} rows")
+    return out
 
 
 def fetch_savant_catcher_framing(year: int, fetch_url, csv_to_df) -> Optional[pd.DataFrame]:
@@ -1033,6 +1061,35 @@ def fetch_fangraphs_fielding(year: int, http_headers: dict) -> Optional[pd.DataF
     return df
 
 
+def fg_from_existing(year: int, public_dir: Optional[str] = None) -> Optional[pd.DataFrame]:
+    """When FanGraphs can't be reached (no cookies, or its bot check), keep the FanGraphs numbers already in
+    public/fielding_data_<year>.json (Def, DRS and its parts, scoops, innings) instead of blanking them."""
+    path = os.path.join(public_dir or os.path.join(os.path.dirname(os.path.abspath(__file__)), "public"),
+                        f"fielding_data_{year}.json")
+    if not os.path.exists(path):
+        return None
+    with open(path) as fh:
+        data = json.load(fh)
+    keep = {"def": "fg_def", "drs": "fg_drs", "scoops": "fg_scp",
+            **{k: k for k, _l, _c, _p, sec, _s in DRS_COMPONENTS}}
+    rows = []
+    for f in data.get("fielders", []):
+        for pos, blk in (f.get("positions") or {}).items():
+            row = {"player_id": f["player_id"], "player_name": f.get("name"), "position": pos,
+                   "innings_pos": blk.get("innings"), "team_fg": f.get("team")}
+            for k, src in keep.items():
+                c = (blk.get("categories") or {}).get(k)
+                if c and c.get("value") is not None:
+                    row[src] = c["value"]
+            rows.append(row)
+    if not rows:
+        return None
+    df = pd.DataFrame(rows)
+    df["player_id"] = pd.to_numeric(df["player_id"], errors="coerce").astype("Int64")
+    print(f"    ↺ FanGraphs unavailable: kept {len(df)} player-position rows of FanGraphs numbers from {path}")
+    return df
+
+
 # ────────────────────────────────────────────────────────────────────────────
 # POSITION INNINGS  (from MLB Stats API — used to gate qualification)
 # ────────────────────────────────────────────────────────────────────────────
@@ -1206,9 +1263,71 @@ def _read_bp(path: str) -> Optional[pd.DataFrame]:
     return df
 
 
-def merge_bp(year: int, stamp, pvals: Dict[int, dict]) -> None:
-    """DRP / RDA / THR are whole-player (BP doesn't split by position) →
-    pvals. The catcher export is catching-only → the (pid, 'C') cell."""
+# Baseball Prospectus leaderboard API (what bp.com/leaderboards/fielding/ calls). Grouped by season, player and
+# position it gives DRP and its parts at each position: RDA (range), THR (throwing), CDA (catcher defense), and the
+# catcher pieces (cs = framing, ep = blocking, tr = takeoff, sr = swipe). Checked on 2024: each player's position
+# rows add up to the whole-player DRP export, and the catcher fields equal the catcher export. No login is needed;
+# a Netscape cookie file at bp_cookies.txt (git-ignored) is sent if present.
+BP_API = ("https://www.baseballprospectus.com/leaderboards/api/v1/fielding/?season={year}&level=1"
+          "&include=incl_season,incl_player,incl_position&limit=10000")
+_BP_POS = {"drp_agg": "bp_drp", "rda_runs_agg": "bp_rda", "thr_runs_agg": "bp_thr", "cda_runs_agg": "bp_cda"}
+_BP_CATCHER = {"cs_runs_agg": "bp_frm", "ep_runs_agg": "bp_blk", "tr_runs_agg": "bp_tr", "sr_runs_agg": "bp_sr"}
+
+
+def fetch_bp_api(year: int) -> Optional[List[dict]]:
+    s = requests.Session()
+    s.headers.update({"User-Agent": "Mozilla/5.0", "Referer": "https://www.baseballprospectus.com/leaderboards/fielding/"})
+    for cp in ("bp_cookies.txt", os.path.join(os.path.dirname(os.path.abspath(__file__)), "bp_cookies.txt")):
+        if os.path.exists(cp):
+            try:
+                from http.cookiejar import MozillaCookieJar
+                jar = MozillaCookieJar(cp)
+                jar.load(ignore_discard=True, ignore_expires=True)
+                s.cookies = jar
+            except Exception as e:
+                print(f"    ⚠ BP cookies not loaded ({cp}): {e}")
+            break
+    url = BP_API.format(year=year)
+    print(f"  Fetching BP fielding API: {url}")
+    try:
+        r = s.get(url, timeout=120)
+        r.raise_for_status()
+        rows = [x for x in r.json().get("results", []) if x.get("mlbid") and x.get("season") == year
+                and x.get("position_code") in POSITIONS]
+    except Exception as e:
+        print(f"    ⚠ BP API failed ({e}) — using the local exports in {BP_DIR}")
+        return None
+    print(f"    ✓ BP API: {len(rows)} player-position rows")
+    return rows or None
+
+
+def merge_bp(year: int, stamp, pvals: Dict[int, dict], api_rows: Optional[List[dict]] = None) -> None:
+    """From the API: DRP / RDA / THR / CDA on each (player, position) cell, their sums as the whole-player values,
+    and the catcher pieces on the C cell. Without it, the local exports: whole-player DRP / RDA / THR → pvals,
+    catcher pieces → the (pid, 'C') cell."""
+    if api_rows:
+        for x in api_rows:
+            pid, pos = int(x["mlbid"]), x["position_code"]
+            cell = stamp(pid, pos, name=x.get("player_display_text") or None)
+            d = pvals.setdefault(pid, {})
+            for col, key in _BP_POS.items():
+                v = _coerce(x.get(col))
+                if v is None:
+                    continue
+                cell[key + "_pos"] = v
+                d[key] = (d.get(key) or 0.0) + v
+            if pos == "C":
+                for col, key in {**_BP_CATCHER, "cda_runs_agg": "bp_cda"}.items():
+                    v = _coerce(x.get(col))
+                    if v is not None:
+                        cell[key] = v
+            if x.get("player_display_text") and not d.get("_name"):
+                d["_name"] = x["player_display_text"]
+        for d in pvals.values():
+            for key in ("bp_drp", "bp_rda", "bp_thr"):
+                if d.get(key) is not None:
+                    d[key] = round(d[key], 1)
+        return
     drp = _read_bp(os.path.join(BP_DIR, f"bp_drp_{year}.csv"))
     if drp is not None:
         for _, r in drp.iterrows():
@@ -1472,6 +1591,7 @@ def build_fielding(year: int, fetch_url, csv_to_df, http_headers: dict,
     # 1. Fetch all sources
     oaa     = fetch_savant_oaa(year, fetch_url, csv_to_df)
     frv     = fetch_savant_frv(year, fetch_url, csv_to_df)
+    frv_pos = fetch_savant_frv_by_pos(year, fetch_url, csv_to_df)
     framing = fetch_savant_catcher_framing(year, fetch_url, csv_to_df)
     poptime = fetch_savant_pop_time(year, fetch_url, csv_to_df)
     arms    = fetch_savant_arm_strength(year, fetch_url, csv_to_df)
@@ -1482,6 +1602,8 @@ def build_fielding(year: int, fetch_url, csv_to_df, http_headers: dict,
     catchp  = fetch_savant_of_catch_prob(year, fetch_url, csv_to_df)
     ofarm   = fetch_savant_of_arm(year, fetch_url, csv_to_df)
     fg      = fetch_fangraphs_fielding(year, http_headers)
+    if fg is None:
+        fg = fg_from_existing(year)
     inn_map = fetch_position_innings(year, http_headers)
 
     # Primary innings source: FanGraphs "Inn" per (player, position). The MLB
@@ -1651,7 +1773,21 @@ def build_fielding(year: int, fetch_url, csv_to_df, http_headers: dict,
                          team=str(r.get("team_fg") or ""))
             _put(cell, r, fg_cols)
 
-    merge_bp(year, stamp, pvals)
+    merge_bp(year, stamp, pvals, fetch_bp_api(year))
+
+    # Savant FRV by position, merged last so Savant's own numbers win over FanGraphs' FRP copies
+    if frv_pos is not None:
+        n = 0
+        for _, r in frv_pos.iterrows():
+            pid, pos = r.get("player_id"), r.get("position")
+            if pd.isna(pid) or not pos or inn_map.get(int(pid), {}).get(pos, 0) <= 0:
+                continue
+            cell = stamp(int(pid), pos, name=_nm(r))
+            _put(cell, r, ["frv_pos", "frv_arm", "frv_dp", "frv_throwing", "frv_receiving"])
+            if cell.get("frv_range") is None and _coerce(r.get("_sv_range_runs")) is not None:
+                cell["frv_range"] = _coerce(r.get("_sv_range_runs"))
+            n += 1
+        print(f"  Savant FRV by position on {n} player-position cells")
 
     # ABS: no ids in the CSV — match by name among players with a C cell,
     # breaking ties (two Will Smiths) by team.
@@ -1798,6 +1934,19 @@ if __name__ == "__main__":
             with open(p, "w") as f:
                 json.dump(data, f, indent=2, default=str)
             print(f"  → Wrote {p} ({len(data['fielders'])} fielders)")
+    elif len(args) >= 2 and args[0] == "--build":
+        # Fielding files only, without the rest of baseball_pipeline.py:
+        #   python3 fielding_pipeline.py --build ./public 2023 2024 2025 2026
+        from baseball_pipeline import HTTP_HEADERS, csv_to_df, fetch_mlb_team_map, fetch_url
+        out_dir, years = args[1], [int(y) for y in args[2:]]
+        team_map = fetch_mlb_team_map()
+        for y in years:
+            out = build_fielding(y, fetch_url, csv_to_df, HTTP_HEADERS, team_map=team_map)
+            p = os.path.join(out_dir, f"fielding_data_{y}.json")
+            with open(p, "w") as f:
+                json.dump(out, f, indent=2, default=str)
+            print(f"  → Wrote {p} ({len(out.get('fielders', []))} fielders)")
     else:
-        print("Usage: python3 fielding_pipeline.py --restructure <public_dir> <year> [<year> …]\n"
-              "(The full fetch runs from baseball_pipeline.py.)")
+        print("Usage: python3 fielding_pipeline.py --build <public_dir> <year> [<year> …]      (fielding files only)\n"
+              "       python3 fielding_pipeline.py --restructure <public_dir> <year> [<year> …]\n"
+              "(baseball_pipeline.py runs the fielding build too.)")

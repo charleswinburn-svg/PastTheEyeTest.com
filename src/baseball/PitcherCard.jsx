@@ -1,3 +1,4 @@
+import BadgeRow from "../badges/BadgeRow.jsx";
 import { useTheme } from "./ThemeContext.jsx";
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { PercentileBoxRow, PlayerHeader, saveCardAsPng, binColor, textOnBin, useBio, buildBioSubtitle, NUM_FONT, NUM_WEIGHT, adjSpread, projShow, projViewDef, projLine, useProjView, ProjViewSelect, useProjPools } from "./SharedComponents.jsx";
@@ -256,6 +257,7 @@ export default function PitcherCard({ player, season, allPitchers, isAAA = false
           playerId={player.player_id}
           subtitle={subtitle}
         />
+        <BadgeRow card="pitcher" season={season} playerId={isAAA ? null : player.player_id} />
         <ProBubblesRow data={pitchPlusData} theme={t} deltaSpreads={isProjection ? deltaSpreads : null} projView={projView}
           gradePools={projPools?.grades} />
         {/* Two fluid columns (no divider): percentile bars + pitch arsenal */}

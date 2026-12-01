@@ -13,7 +13,9 @@ season in the swings CSV, and update:
                                         50 PA, by month, date range)
     public/iswing_meta.json             which seasons are scored by the current model
     public/iswing_dist_{year}.json, iswing_swings_{year}.json, intercept_{year}.json
-                                        hitter-card files (current season only)
+                                        hitter-card files: the KDE curve, per-swing values and
+                                        contact points (the current season each run; past
+                                        seasons with --cards, or when their file is missing)
 
 No leakage across seasons (v9.1): as in the notebook, a season's features use only
 that season's swings — the speed-over-expected norms (fixed plate_x bins) are per
@@ -32,6 +34,11 @@ Add past seasons (one-time). Fetches each season from Savant into
 competitive_swings_{year}.csv unless --csv points at a swings CSV that already
 holds them (e.g. the notebook's competitive_swings_2023_2026.csv), then re-scores:
     python3 iswing_update.py --backfill 2023 2024 2025 [--csv PATH]
+
+Hitter-card files (KDE curve, per-swing values, contact points) for past seasons, without
+touching the published iSwing+ numbers (each curve is centered on the season's value in iswing.json).
+Uses competitive_swings_{year}.csv, or fetches the season the notebook's way and caches it there:
+    python3 iswing_update.py --cards 2023 2024 2025
 
 Cron (daily at 8 AM):
     0 8 * * * cd /path/to/PastTheEyeTest.com && python3 iswing_update.py >> logs/iswing_update.log 2>&1
@@ -887,6 +894,11 @@ def rescore_all(main_df, model, scaler, config, season):
         log('Building hitter-card distribution files...')
         write_iswing_dist(current, season, updated_json=updated_json)
         write_intercept(current, season)
+    # Past seasons only need their card files once (their swings don't change).
+    missing = [yr for yr in scores if yr != season and len(scores[yr]) > 0
+               and not os.path.exists(os.path.join(ROOT, 'public', f'iswing_dist_{yr}.json'))]
+    if missing:
+        log(f'Past seasons without hitter-card files: {missing} -- run --cards {" ".join(map(str, missing))}')
     write_meta([yr for yr, agg in scores.items() if len(agg) > 0])
     return updated_json
 
@@ -943,6 +955,45 @@ def run_resync(years, model, scaler, config):
     log('Done.')
 
 
+def run_cards(years, model, scaler, config):
+    """Hitter-card files (iswing_dist, iswing_swings, intercept) for these seasons only. Each season's swings come
+    from competitive_swings_{year}.csv, or are fetched the notebook's way (fetch_season_like_notebook) and cached
+    there. iswing.json, the waterfalls and the per-game files are left as they are; each KDE curve is centered on the
+    hitter's published iSwing+ for that season. Logs how closely the rescored season matches what's published, so a
+    different set of swings can't slip by unnoticed."""
+    log(f'=== iSwing+ hitter-card files ({MODEL_VERSION}): {sorted(set(years))} ===')
+    published = _load_iswing_json()
+    for yr in sorted(set(years)):
+        cache = _season_cache(yr)
+        if os.path.exists(cache):
+            swings = pd.read_csv(cache, low_memory=False)
+            log(f'  {yr}: {len(swings):,} swings from {cache}')
+        else:
+            swings = fetch_season_like_notebook(yr)
+            if len(swings) == 0:
+                log(f'  {yr}: Savant returned no swings -- skipping')
+                continue
+            swings.to_csv(cache, index=False)
+            log(f'  {yr}: cached {len(swings):,} swings -> {cache}')
+        scored = score_season(swings, model, scaler, config)
+        agg = season_scores(scored, yr)
+        nk = {_name_key(k): v.get(str(yr)) for k, v in published.items() if isinstance(v, dict)}
+        pairs = []
+        for _, r in agg.iterrows():
+            nm = str(r['batter_name'])
+            keys = [_name_key(nm)] + ([_name_key(' '.join(nm.split(', ', 1)[::-1]))] if ', ' in nm else [])
+            pub = next((nk[k] for k in keys if nk.get(k) is not None), None)
+            if pub is not None:
+                pairs.append((int(r['score']), int(pub)))
+        if pairs:
+            d = np.array([a - b for a, b in pairs])
+            log(f'  {yr}: rescored vs published iSwing+ for {len(pairs)} hitters: exact {np.mean(d == 0):.0%}, '
+                f'within 1 {np.mean(np.abs(d) <= 1):.0%}, mean |diff| {np.mean(np.abs(d)):.2f}')
+        write_iswing_dist(scored, yr, updated_json=published)
+        write_intercept(scored, yr)
+    log('Done.')
+
+
 def run_backfill(years, csv_path, model, scaler, config):
     """Make sure each requested past season has a swings file
     (competitive_swings_{year}.csv: from --csv, the existing file, or a Savant
@@ -987,12 +1038,18 @@ def main(argv=None):
     ap.add_argument('--resync', nargs='+', type=int, metavar='YEAR',
                     help="re-fetch these seasons exactly the way the notebook scrapes them "
                          "(its windows, game types and swing filter), replace them, then re-score")
+    ap.add_argument('--cards', nargs='+', type=int, metavar='YEAR',
+                    help='write only the hitter-card files (KDE curve, per-swing values, contact points) for '
+                         'these seasons, leaving the published iSwing+ numbers as they are')
     args = ap.parse_args(argv)
 
     check_models()
     log('Loading model...')
     model, scaler, config = load_models()
 
+    if args.cards:
+        run_cards(args.cards, model, scaler, config)
+        return
     if args.resync:
         run_resync(args.resync, model, scaler, config)
         return

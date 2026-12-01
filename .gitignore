@@ -19,3 +19,4 @@ venv/
 
 # Per-season swing caches written by `iswing_update.py --backfill` (large, regenerable)
 competitive_swings_20??.csv
+bp_cookies.txt

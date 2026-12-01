@@ -1,3 +1,4 @@
+import BadgeRow from "../badges/BadgeRow.jsx";
 import { useTheme } from "./ThemeContext.jsx";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { PercentileBoxRow, PlayerHeader, saveCardAsPng, NUM_FONT, NUM_WEIGHT } from "./SharedComponents.jsx";
@@ -268,6 +269,7 @@ export default function PitchModelingCard({ player, season, isAAA = false, dateF
             name={player.name} team={player.team} teamId={player.team_id}
             season={season} playerId={player.player_id} subtitle={subtitle}
           />
+          <BadgeRow card="pitch_modeling" season={season} playerId={isAAA ? null : player.player_id} />
 
           {unavailable ? (
             <div style={{ padding: 40, textAlign: "center", color: t.textMuted, fontSize: 12 }}>

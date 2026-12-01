@@ -1,3 +1,4 @@
+import BadgeRow from "../badges/BadgeRow.jsx";
 import { useTheme } from "./ThemeContext.jsx";
 import { useRef, useCallback, useMemo, useState, useEffect } from "react";
 import { PercentileBoxRow, PlayerHeader, saveCardAsPng, useBio, buildBioSubtitle } from "./SharedComponents.jsx";
@@ -145,13 +146,13 @@ export default function FielderCard({ player, season, fieldingData }) {
   const absChallenges = !isAll && pos === "C" ? posData.abs_challenges : null;
   const absSummary = !isAll && pos === "C" ? posData.abs : null;
 
-  // Catcher tabs carry the most rows (framing, ABS, BP, DRS, Savant), so they
-  // lay out 1040px wide like the hitter / pitcher cards: every percentile bar
-  // in two balanced columns on top, the diagrams side by side underneath.
-  const wide = !isAll && pos === "C";
-  const cardWidth = wide ? 1040 : 600;
-  const columns = wide ? splitColumns(sections, null) : [sections];
-  const diagrams = wide ? [
+  // Every fielder card lays out 1040px wide like the hitter / pitcher cards: the
+  // percentile bars in two balanced columns on top (one column when there is only
+  // one section); catchers add the framing / ABS diagrams side by side underneath.
+  const catcher = !isAll && pos === "C";
+  const cardWidth = 1040;
+  const columns = sections.length > 1 ? splitColumns(sections, null) : [sections];
+  const diagrams = catcher ? [
     zones && <FramingZoneDiagram key="frm" zones={zones} />,
     (absChallenges?.length || absSummary) && <ABSChallengeDiagram key="abs" challenges={absChallenges} summary={absSummary}
       aboveAvg={(cats.abs_raa ?? cats.frv_abs)?.value} />,
@@ -220,6 +221,7 @@ export default function FielderCard({ player, season, fieldingData }) {
           playerId={player.player_id}
           subtitle={buildBioSubtitle(bio, null) || `${season} | ${tabLabel} | ${innings.toFixed(0)} Innings`}
         />
+        <BadgeRow card="fielder" season={season} playerId={player.player_id} pos={isAll ? null : pos} />
         <div style={{
           padding: "8px 12px 4px",
           display: "grid", gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))`,
