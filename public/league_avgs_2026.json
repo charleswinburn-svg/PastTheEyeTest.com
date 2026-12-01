@@ -21,7 +21,7 @@
       "count": 1116,
       "velo": 45.4,
       "spin": 1144,
-      "zone_pct": 26.9,
+      "zone_pct": 26.8,
       "whiff_pct": 3.5,
       "extension": 4.13
     },
@@ -29,7 +29,7 @@
       "count": 795,
       "velo": 66.2,
       "spin": 1613,
-      "zone_pct": 34.5,
+      "zone_pct": 34.6,
       "whiff_pct": 6.3,
       "extension": 4.68
     },
@@ -98,5 +98,5 @@
       "extension": 6.12
     }
   },
-  "generated_at": "2026-11-30 15:54:51 UTC"
+  "generated_at": "2026-12-01 15:52:51 UTC"
 }
