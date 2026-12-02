@@ -60,8 +60,11 @@ function makeHeat(entry, stand) {
   const padX = (xMax - xMin) * 0.1 + 1, padY = (yMax - yMin) * 0.1 + 1;
   xMin -= padX; xMax += padX; yMin -= padY; yMax += padY;
   const incl = [[-8.5, 8.5], [8.5, -8.5], [comX + toeDir * 3 - fl, comY + sh + fw], [comX + toeDir * 3 + fl, comY - sh - fw], [comX, dashY]];
-  for (const [px, py] of incl) { xMin = Math.min(xMin, px); xMax = Math.max(xMax, px); yMin = Math.min(yMin, py); yMax = Math.max(yMax, py); }
-  yMin -= 3;
+  const M = 3;   // margin (in) so the feet / COM marker never touch the frame edge
+  for (const [px, py] of incl) { xMin = Math.min(xMin, px - M); xMax = Math.max(xMax, px + M); yMin = Math.min(yMin, py - M); yMax = Math.max(yMax, py + M); }
+  // Center the plate horizontally: mirror the wider side so plate center (x=0) is mid-frame.
+  const halfX = Math.max(-xMin, xMax);
+  xMin = -halfX; xMax = halfX;
 
   let spanX = xMax - xMin, spanY = yMax - yMin;
   const aspect = Math.min(1.35, Math.max(0.6, spanX / spanY));
