@@ -534,10 +534,14 @@
 "name": "Josh Donaldson"
 },
 "518633": {
+"bbref": "3ffc08be",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Danny Duffy"
+"name": "Danny Duffy",
+"status": "ok",
+"ver": "202610290"
 },
 "518692": {
 "bbref": "2c66b3f7",
@@ -874,10 +878,14 @@
 "ver": "202610290"
 },
 "543022": {
+"bbref": "0f6cd2cd",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Tyler Chatwood"
+"name": "Tyler Chatwood",
+"status": "ok",
+"ver": "202610290"
 },
 "543037": {
 "fg": "nobg_small_28513367.png",
@@ -1470,10 +1478,14 @@
 "name": "William Cuevas"
 },
 "571431": {
+"bbref": "0485ec7e",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Matt Adams"
+"name": "Matt Adams",
+"status": "ok",
+"ver": "202610290"
 },
 "571448": {
 "bbref": "4009314f",
@@ -1828,10 +1840,14 @@
 "name": "Corey Dickerson"
 },
 "572888": {
+"bbref": "b6f07a86",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Shane Greene"
+"name": "Shane Greene",
+"status": "ok",
+"ver": "202610290"
 },
 "572955": {
 "fg": "nobg_small_25777369.png",
@@ -1932,10 +1948,14 @@
 "ver": "202610290"
 },
 "578570": {
+"bbref": "9ff2e202",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Juniel Querecuto"
+"name": "Juniel Querecuto",
+"status": "ok",
+"ver": "202610290"
 },
 "579328": {
 "fg": "nobg_small_28516423.png",
@@ -1978,10 +1998,14 @@
 "name": "Cam Booser"
 },
 "592169": {
+"bbref": "0504c34c",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Austin Brice"
+"name": "Austin Brice",
+"status": "ok",
+"ver": "202610290"
 },
 "592178": {
 "fg": "nobg_small_25779672.png",
@@ -2096,10 +2120,14 @@
 "name": "Jon Gray"
 },
 "592390": {
+"bbref": "69c5c148",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Heath Hembree"
+"name": "Heath Hembree",
+"status": "ok",
+"ver": "202610290"
 },
 "592411": {
 "fg": null,
@@ -2198,10 +2226,14 @@
 "ver": "202610290"
 },
 "592656": {
+"bbref": "29550caa",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Henry Ramos"
+"name": "Henry Ramos",
+"status": "ok",
+"ver": "202610290"
 },
 "592660": {
 "fg": null,
@@ -2576,10 +2608,14 @@
 "name": "Zach Neal"
 },
 "594953": {
+"bbref": "cc0574cc",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Daniel Palka"
+"name": "Daniel Palka",
+"status": "ok",
+"ver": "202610290"
 },
 "594965": {
 "fg": null,
@@ -2902,10 +2938,14 @@
 "name": "Tyler Herb"
 },
 "600474": {
+"bbref": "e61c39e8",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Pedro Severino"
+"name": "Pedro Severino",
+"status": "ok",
+"ver": "202610290"
 },
 "600853": {
 "bbref": "c281f8ae_milb",
@@ -3118,10 +3158,14 @@
 "name": "Mike Clevinger"
 },
 "605195": {
+"bbref": "250718a8",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Kyle Crick"
+"name": "Kyle Crick",
+"status": "ok",
+"ver": "202610290"
 },
 "605196": {
 "fg": null,
@@ -3338,10 +3382,14 @@
 "name": "Brandon Woodruff"
 },
 "605548": {
+"bbref": "f2fb7bb4",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Bradley Zimmer"
+"name": "Bradley Zimmer",
+"status": "ok",
+"ver": "202610290"
 },
 "605612": {
 "fg": "nobg_small_20431432.png",
@@ -3350,10 +3398,14 @@
 "name": "Harold Castro"
 },
 "605795": {
+"bbref": "85189d60",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Angel Sánchez"
+"name": "Angel Sánchez",
+"status": "ok",
+"ver": "202610290"
 },
 "606019": {
 "bbref": "98715073",
@@ -3544,10 +3596,14 @@
 "name": "Joey Krehbiel"
 },
 "607219": {
+"bbref": "cef80531",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Sal Romano"
+"name": "Sal Romano",
+"status": "ok",
+"ver": "202610290"
 },
 "607229": {
 "bbref": "348ef7be",
@@ -3752,10 +3808,14 @@
 "ver": "202610290"
 },
 "608349": {
+"bbref": "b12533d5",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Corey Knebel"
+"name": "Corey Knebel",
+"status": "ok",
+"ver": "202610290"
 },
 "608360": {
 "fg": "nobg_small_22879264.png",
@@ -3900,10 +3960,14 @@
 "ver": "202610290"
 },
 "608703": {
+"bbref": "5ae83298",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Matt Reynolds"
+"name": "Matt Reynolds",
+"status": "ok",
+"ver": "202610290"
 },
 "608717": {
 "fg": "nobg_small_25787913.png",
@@ -4090,10 +4154,14 @@
 "name": "Daniel Robertson"
 },
 "621005": {
+"bbref": "cb82e593",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Tim Lopes"
+"name": "Tim Lopes",
+"status": "ok",
+"ver": "202610290"
 },
 "621006": {
 "fg": "nobg_small_28514152.png",
@@ -4190,10 +4258,14 @@
 "name": "James Kaprielian"
 },
 "621079": {
+"bbref": "1b430d9c",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Collin Wiles"
+"name": "Collin Wiles",
+"status": "ok",
+"ver": "202610290"
 },
 "621086": {
 "fg": null,
@@ -4250,10 +4322,14 @@
 "name": "Lance McCullers Jr."
 },
 "621129": {
+"bbref": "cae4292e",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Kyle Cody"
+"name": "Kyle Cody",
+"status": "ok",
+"ver": "202610290"
 },
 "621139": {
 "fg": "nobg_small_28493061.png",
@@ -4432,10 +4508,14 @@
 "ver": "202610290"
 },
 "621453": {
+"bbref": "b2e7dd48",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Steven Duggar"
+"name": "Steven Duggar",
+"status": "ok",
+"ver": "202610290"
 },
 "621458": {
 "bbref": "6e50937c",
@@ -4652,10 +4732,14 @@
 "ver": "202610290"
 },
 "622415": {
+"bbref": "4a3d9920_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Anthony Vizcaya"
+"name": "Anthony Vizcaya",
+"status": "ok",
+"ver": "202610290"
 },
 "622459": {
 "bbref": "1568c3b7",
@@ -4720,10 +4804,14 @@
 "name": "Johan Camargo"
 },
 "622682": {
+"bbref": "078fd3ec",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Victor Reyes"
+"name": "Victor Reyes",
+"status": "ok",
+"ver": "202610290"
 },
 "622694": {
 "fg": "nobg_small_28494121.png",
@@ -4828,10 +4916,14 @@
 "name": "Daniel Zamora"
 },
 "623364": {
+"bbref": "e39052e4",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Brad Wieck"
+"name": "Brad Wieck",
+"status": "ok",
+"ver": "202610290"
 },
 "623381": {
 "fg": "nobg_small_20407830.png",
@@ -4956,10 +5048,14 @@
 "ver": "202610290"
 },
 "624420": {
+"bbref": "4ad446a7",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Ian Clarkin"
+"name": "Ian Clarkin",
+"status": "ok",
+"ver": "202610290"
 },
 "624424": {
 "bbref": "8b2cf761",
@@ -5080,10 +5176,14 @@
 "name": "Reynaldo López"
 },
 "627392": {
+"bbref": "5ab8ea02_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Daniel Missaki"
+"name": "Daniel Missaki",
+"status": "ok",
+"ver": "202610290"
 },
 "628317": {
 "fg": "nobg_small_25782175.png",
@@ -5180,10 +5280,14 @@
 "name": "Kyle Finnegan"
 },
 "640449": {
+"bbref": "abec3bd3",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Clint Frazier"
+"name": "Clint Frazier",
+"status": "ok",
+"ver": "202610290"
 },
 "640451": {
 "fg": "nobg_small_28470486.png",
@@ -5402,10 +5506,14 @@
 "ver": "202610290"
 },
 "641470": {
+"bbref": "95c1bfe2",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Zack Collins"
+"name": "Zack Collins",
+"status": "ok",
+"ver": "202610290"
 },
 "641482": {
 "fg": "nobg_small_25789566.png",
@@ -5458,10 +5566,14 @@
 "name": "Edwin Díaz"
 },
 "641525": {
+"bbref": "1835ebcf",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Brandon Dixon"
+"name": "Brandon Dixon",
+"status": "ok",
+"ver": "202610290"
 },
 "641531": {
 "bbref": "3f75e7b2",
@@ -5496,10 +5608,14 @@
 "name": "Karl Ellison"
 },
 "641553": {
+"bbref": "57763c63",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Adam Engel"
+"name": "Adam Engel",
+"status": "ok",
+"ver": "202610290"
 },
 "641555": {
 "fg": "nobg_small_28513443.png",
@@ -5578,10 +5694,14 @@
 "ver": "202610290"
 },
 "641646": {
+"bbref": "0a3fc9b0",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Joe Gunkel"
+"name": "Joe Gunkel",
+"status": "ok",
+"ver": "202610290"
 },
 "641656": {
 "fg": "nobg_small_28493420.png",
@@ -5924,10 +6044,14 @@
 "name": "Tayler Saucedo"
 },
 "642060": {
+"bbref": "33e9ef3e",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Cody Sedlock"
+"name": "Cody Sedlock",
+"status": "ok",
+"ver": "202610290"
 },
 "642082": {
 "bbref": "4f823444",
@@ -6212,10 +6336,14 @@
 "name": "Freddy Peralta"
 },
 "642563": {
+"bbref": "10c48502",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Raffi Vizcaíno"
+"name": "Raffi Vizcaíno",
+"status": "ok",
+"ver": "202610290"
 },
 "642575": {
 "fg": "nobg_small_28515095.png",
@@ -6322,10 +6450,14 @@
 "name": "Javy Guerra"
 },
 "642834": {
+"bbref": "b4715081",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Jonathan Bermúdez"
+"name": "Jonathan Bermúdez",
+"status": "ok",
+"ver": "202610290"
 },
 "642840": {
 "fg": null,
@@ -6366,10 +6498,14 @@
 "name": "Garrett Cooper"
 },
 "643271": {
+"bbref": "57eeb0ce",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Narciso Crook"
+"name": "Narciso Crook",
+"status": "ok",
+"ver": "202610290"
 },
 "643289": {
 "bbref": "db8c395e",
@@ -6522,10 +6658,14 @@
 "name": "Tyler White"
 },
 "643615": {
+"bbref": "21100405",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "T.J. Zeuch"
+"name": "T.J. Zeuch",
+"status": "ok",
+"ver": "202610290"
 },
 "644374": {
 "fg": "nobg_small_20440107.png",
@@ -6730,10 +6870,14 @@
 "name": "Norge Ruiz"
 },
 "650331": {
+"bbref": "2c28236a",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Lewin Díaz"
+"name": "Lewin Díaz",
+"status": "ok",
+"ver": "202610290"
 },
 "650333": {
 "bbref": "136fd76e",
@@ -7156,10 +7300,14 @@
 "name": "Tommy Doyle"
 },
 "656388": {
+"bbref": "07a89a3a",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Joe Dunand"
+"name": "Joe Dunand",
+"status": "ok",
+"ver": "202610290"
 },
 "656403": {
 "bbref": "89435f0f",
@@ -7284,16 +7432,24 @@
 "ver": "202610290"
 },
 "656509": {
+"bbref": "27087048",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Monte Harrison"
+"name": "Monte Harrison",
+"status": "ok",
+"ver": "202610290"
 },
 "656514": {
+"bbref": "623e0e60",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Adam Haseley"
+"name": "Adam Haseley",
+"status": "ok",
+"ver": "202610290"
 },
 "656529": {
 "fg": "nobg_small_28473708.png",
@@ -7496,16 +7652,24 @@
 "name": "Corbin Martin"
 },
 "656695": {
+"bbref": "e9e787b0",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "J.J. Matijevic"
+"name": "J.J. Matijevic",
+"status": "ok",
+"ver": "202610290"
 },
 "656701": {
+"bbref": "697be0f9",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Kade McClure"
+"name": "Kade McClure",
+"status": "ok",
+"ver": "202610290"
 },
 "656716": {
 "bbref": "d358c925",
@@ -7612,10 +7776,14 @@
 "ver": "202610290"
 },
 "656814": {
+"bbref": "40160d22",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Luis F. Ortiz"
+"name": "Luis F. Ortiz",
+"status": "ok",
+"ver": "202610290"
 },
 "656818": {
 "fg": "nobg_small_20401935.png",
@@ -7822,10 +7990,14 @@
 "name": "Ryan Thompson"
 },
 "657047": {
+"bbref": "caa41b50_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Reagan Todd"
+"name": "Reagan Todd",
+"status": "ok",
+"ver": "202610290"
 },
 "657053": {
 "fg": "nobg_small_23166346.png",
@@ -7910,10 +8082,14 @@
 "name": "Kyle Wright"
 },
 "657144": {
+"bbref": "19ed0ef3",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Justin Yurchak"
+"name": "Justin Yurchak",
+"status": "ok",
+"ver": "202610290"
 },
 "657193": {
 "fg": "nobg_small_22869711.png",
@@ -8072,10 +8248,14 @@
 "name": "Tim Hill"
 },
 "657624": {
+"bbref": "439428c1",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Josh James"
+"name": "Josh James",
+"status": "ok",
+"ver": "202610290"
 },
 "657649": {
 "fg": "nobg_small_28508167.png",
@@ -8298,10 +8478,14 @@
 "name": "Shohei Ohtani"
 },
 "660294": {
+"bbref": "03cb8546",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Yoshi Tsutsugo"
+"name": "Yoshi Tsutsugo",
+"status": "ok",
+"ver": "202610290"
 },
 "660422": {
 "fg": null,
@@ -8450,10 +8634,14 @@
 "name": "Elvin Rodríguez"
 },
 "660756": {
+"bbref": "8ac77d95_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Eury Ramos"
+"name": "Eury Ramos",
+"status": "ok",
+"ver": "202610290"
 },
 "660757": {
 "fg": "nobg_small_25790696.png",
@@ -8568,16 +8756,24 @@
 "name": "Vladimir Gutierrez"
 },
 "661309": {
+"bbref": "3cfc5f48",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Adrián Martínez"
+"name": "Adrián Martínez",
+"status": "ok",
+"ver": "202610290"
 },
 "661332": {
+"bbref": "865a37f3_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Luke Westphal"
+"name": "Luke Westphal",
+"status": "ok",
+"ver": "202610290"
 },
 "661383": {
 "fg": "nobg_small_22878880.png",
@@ -8642,10 +8838,14 @@
 "name": "Brian Serven"
 },
 "661536": {
+"bbref": "21e02a31",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Melvin Adón"
+"name": "Melvin Adón",
+"status": "ok",
+"ver": "202610290"
 },
 "661563": {
 "fg": "nobg_small_28513397.png",
@@ -8712,10 +8912,14 @@
 "name": "Robert Suarez"
 },
 "663302": {
+"bbref": "c616921f_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no fangraphs id",
-"name": "John Murphy"
+"name": "John Murphy",
+"status": "ok",
+"ver": "202610290"
 },
 "663321": {
 "fg": "nobg_small_28492612.png",
@@ -8896,10 +9100,14 @@
 "name": "John Creel"
 },
 "663500": {
+"bbref": "39d8a6c9_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Hunter Parsons"
+"name": "Hunter Parsons",
+"status": "ok",
+"ver": "202610290"
 },
 "663503": {
 "fg": "nobg_small_28482839.png",
@@ -8920,10 +9128,14 @@
 "name": "Logan Allen"
 },
 "663534": {
+"bbref": "f9b83ae5",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Nash Walters"
+"name": "Nash Walters",
+"status": "ok",
+"ver": "202610290"
 },
 "663535": {
 "bbref": "d01ab15c_milb",
@@ -9056,10 +9268,14 @@
 "name": "Austin Riley"
 },
 "663587": {
+"bbref": "9cbde5e9",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Fitz Stadler"
+"name": "Fitz Stadler",
+"status": "ok",
+"ver": "202610290"
 },
 "663604": {
 "bbref": "88540d66",
@@ -9134,10 +9350,14 @@
 "name": "Ryan McKenna"
 },
 "663632": {
+"bbref": "351bd36f_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Troy Miller"
+"name": "Troy Miller",
+"status": "ok",
+"ver": "202610290"
 },
 "663647": {
 "fg": "nobg_small_25790074.png",
@@ -9216,10 +9436,14 @@
 "name": "Mike Salvatore"
 },
 "663684": {
+"bbref": "9557fe1a",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Adam Wolf"
+"name": "Adam Wolf",
+"status": "ok",
+"ver": "202610290"
 },
 "663687": {
 "fg": "nobg_small_28492884.png",
@@ -9444,10 +9668,14 @@
 "name": "Nate Pearson"
 },
 "663883": {
+"bbref": "da70cba2_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Brooks Crawford"
+"name": "Brooks Crawford",
+"status": "ok",
+"ver": "202610290"
 },
 "663884": {
 "bbref": "890ee641",
@@ -9690,16 +9918,24 @@
 "name": "Brandon Lowe"
 },
 "664041": {
+"bbref": "d4ce9313",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Jaylin Davis"
+"name": "Jaylin Davis",
+"status": "ok",
+"ver": "202610290"
 },
 "664042": {
+"bbref": "95c7d2bd",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Travis Lakins Sr."
+"name": "Travis Lakins Sr.",
+"status": "ok",
+"ver": "202610290"
 },
 "664048": {
 "bbref": "c8b93a73",
@@ -9788,16 +10024,24 @@
 "ver": "202610290"
 },
 "664082": {
+"bbref": "98b92781_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Michael Boyle"
+"name": "Michael Boyle",
+"status": "ok",
+"ver": "202610290"
 },
 "664092": {
+"bbref": "c8b61a7e",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Sean Poppen"
+"name": "Sean Poppen",
+"status": "ok",
+"ver": "202610290"
 },
 "664104": {
 "fg": null,
@@ -10214,10 +10458,14 @@
 "name": "Brett Sullivan"
 },
 "664966": {
+"bbref": "0fe824f0",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Jonathan Morales"
+"name": "Jonathan Morales",
+"status": "ok",
+"ver": "202610290"
 },
 "664983": {
 "fg": "nobg_small_28523710.png",
@@ -10276,10 +10524,14 @@
 "name": "Dean Kremer"
 },
 "665154": {
+"bbref": "6b405d14",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Ford Proctor"
+"name": "Ford Proctor",
+"status": "ok",
+"ver": "202610290"
 },
 "665155": {
 "fg": "nobg_small_25787590.png",
@@ -10404,10 +10656,14 @@
 "name": "Kervin Castro"
 },
 "665648": {
+"bbref": "e3e027a7",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Ricardo Genovés"
+"name": "Ricardo Genovés",
+"status": "ok",
+"ver": "202610290"
 },
 "665650": {
 "fg": null,
@@ -10586,10 +10842,14 @@
 "name": "Miguel Hernandez"
 },
 "665914": {
+"bbref": "bce8776b_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Daniel Montano"
+"name": "Daniel Montano",
+"status": "ok",
+"ver": "202610290"
 },
 "665922": {
 "bbref": "8d09aeda",
@@ -10624,10 +10884,14 @@
 "ver": "202610290"
 },
 "665959": {
+"bbref": "c5296272_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Abdiel Mendoza"
+"name": "Abdiel Mendoza",
+"status": "ok",
+"ver": "202610290"
 },
 "665966": {
 "fg": "nobg_small_28506476.png",
@@ -10722,10 +10986,14 @@
 "name": "Braxton Garrett"
 },
 "666130": {
+"bbref": "e8591d4e",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Jay Groome"
+"name": "Jay Groome",
+"status": "ok",
+"ver": "202610290"
 },
 "666134": {
 "fg": "nobg_small_28470858.png",
@@ -11248,10 +11516,14 @@
 "name": "Yennier Cano"
 },
 "667050": {
+"bbref": "bab80277_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Grant Gavin"
+"name": "Grant Gavin",
+"status": "ok",
+"ver": "202610290"
 },
 "667176": {
 "fg": null,
@@ -11308,16 +11580,24 @@
 "name": "Bryan Mata"
 },
 "667414": {
+"bbref": "a179ae68_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Cody Scroggins"
+"name": "Cody Scroggins",
+"status": "ok",
+"ver": "202610290"
 },
 "667421": {
+"bbref": "5fca42ab",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Blaine Knight"
+"name": "Blaine Knight",
+"status": "ok",
+"ver": "202610290"
 },
 "667427": {
 "fg": "nobg_small_20408440.png",
@@ -11412,10 +11692,14 @@
 "ver": "202610290"
 },
 "667563": {
+"bbref": "3d4f644b_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Jake Sommers"
+"name": "Jake Sommers",
+"status": "ok",
+"ver": "202610290"
 },
 "667652": {
 "bbref": "69c6c4c4",
@@ -11444,10 +11728,14 @@
 "name": "Brent Rooker"
 },
 "667677": {
+"bbref": "b9d4cd0a",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Zac Houston"
+"name": "Zac Houston",
+"status": "ok",
+"ver": "202610290"
 },
 "667690": {
 "fg": "nobg_small_28510122.png",
@@ -11610,10 +11898,14 @@
 "ver": "202610290"
 },
 "668687": {
+"bbref": "5bdac4e4",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Andre Scrubb"
+"name": "Andre Scrubb",
+"status": "ok",
+"ver": "202610290"
 },
 "668709": {
 "fg": "nobg_small_25778211.png",
@@ -12242,10 +12534,14 @@
 "ver": "202610290"
 },
 "669192": {
+"bbref": "2017ecf6_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Wil Jensen"
+"name": "Wil Jensen",
+"status": "ok",
+"ver": "202610290"
 },
 "669193": {
 "fg": "nobg_small_28503808.png",
@@ -12282,10 +12578,14 @@
 "name": "Corbin Burnes"
 },
 "669205": {
+"bbref": "4bc778c7",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Lincoln Henzman"
+"name": "Lincoln Henzman",
+"status": "ok",
+"ver": "202610290"
 },
 "669208": {
 "fg": "nobg_small_25769163.png",
@@ -12388,10 +12688,14 @@
 "name": "Chris Clarke"
 },
 "669251": {
+"bbref": "a72c07d0_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Tanner Myatt"
+"name": "Tanner Myatt",
+"status": "ok",
+"ver": "202610290"
 },
 "669256": {
 "fg": "nobg_small_28471261.png",
@@ -12610,10 +12914,14 @@
 "name": "Keston Hiura"
 },
 "669377": {
+"bbref": "54fe99ec_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Michael Gigliotti"
+"name": "Michael Gigliotti",
+"status": "ok",
+"ver": "202610290"
 },
 "669384": {
 "bbref": "46a4257c",
@@ -12758,10 +13066,14 @@
 "ver": "202610290"
 },
 "669443": {
+"bbref": "4db83072_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Aaron Hernandez"
+"name": "Aaron Hernandez",
+"status": "ok",
+"ver": "202610290"
 },
 "669445": {
 "fg": "nobg_small_28523659.png",
@@ -12858,10 +13170,14 @@
 "name": "Anthony Bender"
 },
 "669624": {
+"bbref": "6ac2ab47_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Michael Bienlien"
+"name": "Michael Bienlien",
+"status": "ok",
+"ver": "202610290"
 },
 "669639": {
 "bbref": "c97e5ac9_milb",
@@ -13176,10 +13492,14 @@
 "name": "Stephen Ridings"
 },
 "670056": {
+"bbref": "61e632b4",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Caleb Baragar"
+"name": "Caleb Baragar",
+"status": "ok",
+"ver": "202610290"
 },
 "670059": {
 "fg": "nobg_small_28470636.png",
@@ -13292,10 +13612,14 @@
 "name": "Nate Mondou"
 },
 "670154": {
+"bbref": "d503549a",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Nolan Blackwood"
+"name": "Nolan Blackwood",
+"status": "ok",
+"ver": "202610290"
 },
 "670156": {
 "fg": "nobg_small_28477324.png",
@@ -13354,10 +13678,14 @@
 "name": "Branden Fryman"
 },
 "670219": {
+"bbref": "357ddd1b",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Zac Kristofak"
+"name": "Zac Kristofak",
+"status": "ok",
+"ver": "202610290"
 },
 "670223": {
 "fg": "nobg_small_28510547.png",
@@ -13484,10 +13812,14 @@
 "name": "Jake Fishman"
 },
 "670298": {
+"bbref": "fa6dd181",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Kramer Robertson"
+"name": "Kramer Robertson",
+"status": "ok",
+"ver": "202610290"
 },
 "670329": {
 "fg": "nobg_small_28523184.png",
@@ -13514,10 +13846,14 @@
 "name": "Fred Villarreal"
 },
 "670389": {
+"bbref": "b615638e_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Nelson L. Alvarez"
+"name": "Nelson L. Alvarez",
+"status": "ok",
+"ver": "202610290"
 },
 "670391": {
 "bbref": "4d0b457e_milb",
@@ -13742,10 +14078,14 @@
 "ver": "202610290"
 },
 "671093": {
+"bbref": "83566547_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Kyle Whitten"
+"name": "Kyle Whitten",
+"status": "ok",
+"ver": "202610290"
 },
 "671096": {
 "fg": "nobg_small_26123049.png",
@@ -13784,10 +14124,14 @@
 "name": "Jackson Rutledge"
 },
 "671142": {
+"bbref": "f8f825e8_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Jaime Arias"
+"name": "Jaime Arias",
+"status": "ok",
+"ver": "202610290"
 },
 "671143": {
 "bbref": "5186daed",
@@ -14350,10 +14694,14 @@
 "ver": "202610290"
 },
 "672730": {
+"bbref": "3852f776",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Juan Then"
+"name": "Juan Then",
+"status": "ok",
+"ver": "202610290"
 },
 "672733": {
 "fg": null,
@@ -14418,10 +14766,14 @@
 "ver": "202610290"
 },
 "672839": {
+"bbref": "e80e7a64",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Francisco Morales"
+"name": "Francisco Morales",
+"status": "ok",
+"ver": "202610290"
 },
 "672841": {
 "fg": "nobg_small_28477065.png",
@@ -14514,10 +14866,14 @@
 "name": "Michel Baez"
 },
 "673316": {
+"bbref": "1173d44c",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Luke Barker"
+"name": "Luke Barker",
+"status": "ok",
+"ver": "202610290"
 },
 "673357": {
 "fg": "nobg_small_28487866.png",
@@ -14636,10 +14992,14 @@
 "ver": "202610290"
 },
 "673904": {
+"bbref": "7b826553",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Jake Walsh"
+"name": "Jake Walsh",
+"status": "ok",
+"ver": "202610290"
 },
 "673920": {
 "fg": null,
@@ -14692,10 +15052,14 @@
 "name": "Cody Bradford"
 },
 "674022": {
+"bbref": "33aaee89_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Jason Ruffcorn"
+"name": "Jason Ruffcorn",
+"status": "ok",
+"ver": "202610290"
 },
 "674072": {
 "fg": "nobg_small_28525131.png",
@@ -14830,10 +15194,14 @@
 "name": "Michael Plassmeyer"
 },
 "674810": {
+"bbref": "fc2a510d_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Victor Castaneda"
+"name": "Victor Castaneda",
+"status": "ok",
+"ver": "202610290"
 },
 "674841": {
 "fg": "nobg_small_28510624.png",
@@ -14964,10 +15332,14 @@
 "name": "Braden Zarbnisky"
 },
 "675649": {
+"bbref": "83fcb24b",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Brian Miller"
+"name": "Brian Miller",
+"status": "ok",
+"ver": "202610290"
 },
 "675650": {
 "fg": "nobg_small_28474731.png",
@@ -14976,16 +15348,24 @@
 "name": "Michael Mercado"
 },
 "675651": {
+"bbref": "0d0f202a_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Steven Jennings"
+"name": "Steven Jennings",
+"status": "ok",
+"ver": "202610290"
 },
 "675652": {
+"bbref": "9a27f732_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Matt Tabor"
+"name": "Matt Tabor",
+"status": "ok",
+"ver": "202610290"
 },
 "675656": {
 "fg": "nobg_small_20408356.png",
@@ -15110,10 +15490,14 @@
 "name": "Tyler Brown"
 },
 "675976": {
+"bbref": "ef3352db_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Mark Washington"
+"name": "Mark Washington",
+"status": "ok",
+"ver": "202610290"
 },
 "675977": {
 "bbref": "eba02b7e",
@@ -15378,10 +15762,14 @@
 "name": "Adisyn Coffey"
 },
 "676252": {
+"bbref": "31de0798_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Zach Haake"
+"name": "Zach Haake",
+"status": "ok",
+"ver": "202610290"
 },
 "676254": {
 "bbref": "33d9dc1b",
@@ -15741,10 +16129,14 @@
 "name": "Eric Wagaman"
 },
 "676595": {
+"bbref": "1dadb32a",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Jake Scheiner"
+"name": "Jake Scheiner",
+"status": "ok",
+"ver": "202610290"
 },
 "676596": {
 "fg": "nobg_small_28509816.png",
@@ -15771,10 +16163,14 @@
 "name": "José Caballero"
 },
 "676611": {
+"bbref": "8eb75ac0_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Max Roberts"
+"name": "Max Roberts",
+"status": "ok",
+"ver": "202610290"
 },
 "676614": {
 "fg": "nobg_small_28503931.png",
@@ -15883,10 +16279,14 @@
 "name": "Will Vest"
 },
 "676689": {
+"bbref": "f1a9abb6",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Ricky Karcher"
+"name": "Ricky Karcher",
+"status": "ok",
+"ver": "202610290"
 },
 "676694": {
 "fg": "nobg_small_28524255.png",
@@ -16039,10 +16439,14 @@
 "ver": "202610290"
 },
 "676769": {
+"bbref": "06ba626c_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Matt Givin"
+"name": "Matt Givin",
+"status": "ok",
+"ver": "202610290"
 },
 "676775": {
 "fg": "nobg_small_28473758.png",
@@ -16153,10 +16557,14 @@
 "name": "Chris Roller"
 },
 "676907": {
+"bbref": "8897c160",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Billy Sullivan"
+"name": "Billy Sullivan",
+"status": "ok",
+"ver": "202610290"
 },
 "676910": {
 "bbref": "f6249d76",
@@ -16329,10 +16737,14 @@
 "name": "Chad Stevens"
 },
 "677076": {
+"bbref": "b71caf8d",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Clayton Andrews"
+"name": "Clayton Andrews",
+"status": "ok",
+"ver": "202610290"
 },
 "677161": {
 "fg": "nobg_small_28506702.png",
@@ -16399,10 +16811,14 @@
 "ver": "202610290"
 },
 "677353": {
+"bbref": "8e6cbf52_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Patrick Wicklander"
+"name": "Patrick Wicklander",
+"status": "ok",
+"ver": "202610290"
 },
 "677354": {
 "bbref": "dec7e0fe_milb",
@@ -16529,10 +16945,14 @@
 "ver": "202610290"
 },
 "677604": {
+"bbref": "b5dc3385_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Damian Mendoza"
+"name": "Damian Mendoza",
+"status": "ok",
+"ver": "202610290"
 },
 "677605": {
 "bbref": "4fc86a62_milb",
@@ -16567,10 +16987,14 @@
 "name": "Luis Garcia"
 },
 "677690": {
+"bbref": "63bfe774_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Diosbel Arias"
+"name": "Diosbel Arias",
+"status": "ok",
+"ver": "202610290"
 },
 "677742": {
 "fg": null,
@@ -16923,10 +17347,14 @@
 "name": "Valente Bellozo"
 },
 "678371": {
+"bbref": "539f9bf7_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Ivan Armstrong"
+"name": "Ivan Armstrong",
+"status": "ok",
+"ver": "202610290"
 },
 "678391": {
 "bbref": "92309817",
@@ -17115,16 +17543,24 @@
 "ver": "202610290"
 },
 "678789": {
+"bbref": "1cc395ae_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Julio Robaina"
+"name": "Julio Robaina",
+"status": "ok",
+"ver": "202610290"
 },
 "678804": {
+"bbref": "14b86673",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "José Cruz"
+"name": "José Cruz",
+"status": "ok",
+"ver": "202610290"
 },
 "678821": {
 "fg": "nobg_small_25779568.png",
@@ -17221,10 +17657,14 @@
 "name": "Johan Rojas"
 },
 "679033": {
+"bbref": "d6c7665f_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Juan Zapata"
+"name": "Juan Zapata",
+"status": "ok",
+"ver": "202610290"
 },
 "679057": {
 "bbref": "04f7db93_milb",
@@ -17267,10 +17707,14 @@
 "ver": "202610290"
 },
 "679304": {
+"bbref": "a431de25_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Reid Birlingmair"
+"name": "Reid Birlingmair",
+"status": "ok",
+"ver": "202610290"
 },
 "679346": {
 "fg": "nobg_small_20432540.png",
@@ -17315,10 +17759,14 @@
 "name": "Tyler Beck"
 },
 "679622": {
+"bbref": "3738b16a_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no fangraphs id",
-"name": "Ryan Langford"
+"name": "Ryan Langford",
+"status": "ok",
+"ver": "202610290"
 },
 "679630": {
 "fg": null,
@@ -17423,10 +17871,14 @@
 "name": "Nick Mikolajchak"
 },
 "679780": {
+"bbref": "8c267477_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Gabriel Sequeira"
+"name": "Gabriel Sequeira",
+"status": "ok",
+"ver": "202610290"
 },
 "679788": {
 "bbref": "5d035b9b_milb",
@@ -17591,10 +18043,14 @@
 "name": "Tyler Cropley"
 },
 "680423": {
+"bbref": "d3c857ca",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Cole McDonald"
+"name": "Cole McDonald",
+"status": "ok",
+"ver": "202610290"
 },
 "680430": {
 "fg": null,
@@ -18009,10 +18465,14 @@
 "name": "Steven Kwan"
 },
 "680758": {
+"bbref": "275927dc_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Michael Byrne"
+"name": "Michael Byrne",
+"status": "ok",
+"ver": "202610290"
 },
 "680767": {
 "fg": "nobg_small_28523692.png",
@@ -18107,10 +18567,14 @@
 "ver": "202610290"
 },
 "680865": {
+"bbref": "bffe8015_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no fangraphs id",
-"name": "Jake Pfennigs"
+"name": "Jake Pfennigs",
+"status": "ok",
+"ver": "202610290"
 },
 "680868": {
 "fg": "nobg_small_28485661.png",
@@ -18131,10 +18595,14 @@
 "name": "Grant Holman"
 },
 "680881": {
+"bbref": "5d0aa202",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Niko Hulsizer"
+"name": "Niko Hulsizer",
+"status": "ok",
+"ver": "202610290"
 },
 "680885": {
 "fg": "nobg_small_25777373.png",
@@ -18217,10 +18685,14 @@
 "ver": "202610290"
 },
 "680961": {
+"bbref": "c4ea6857_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Chris Gau"
+"name": "Chris Gau",
+"status": "ok",
+"ver": "202610290"
 },
 "680963": {
 "fg": null,
@@ -18719,10 +19191,14 @@
 "ver": "202610290"
 },
 "681401": {
+"bbref": "51abd656",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Josh Green"
+"name": "Josh Green",
+"status": "ok",
+"ver": "202610290"
 },
 "681402": {
 "bbref": "6d5f96cf",
@@ -18917,10 +19393,14 @@
 "ver": "202610290"
 },
 "681555": {
+"bbref": "e288dc60",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Andrew Politi"
+"name": "Andrew Politi",
+"status": "ok",
+"ver": "202610290"
 },
 "681580": {
 "bbref": "512798a2_milb",
@@ -18999,10 +19479,14 @@
 "ver": "202610290"
 },
 "681738": {
+"bbref": "5906f018_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Jeffrey Colon"
+"name": "Jeffrey Colon",
+"status": "ok",
+"ver": "202610290"
 },
 "681739": {
 "bbref": "6832fe93_milb",
@@ -19015,10 +19499,14 @@
 "ver": "202610290"
 },
 "681740": {
+"bbref": "bb29f7f7",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Benito Garcia"
+"name": "Benito Garcia",
+"status": "ok",
+"ver": "202610290"
 },
 "681751": {
 "fg": "nobg_small_28510027.png",
@@ -19027,10 +19515,14 @@
 "name": "Lazaro Estrada"
 },
 "681753": {
+"bbref": "46da9408",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Adrian Hernandez"
+"name": "Adrian Hernandez",
+"status": "ok",
+"ver": "202610290"
 },
 "681792": {
 "fg": null,
@@ -19206,10 +19698,14 @@
 "name": "Evan Sisk"
 },
 "681896": {
+"bbref": "77c0589e_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Anthony Hoopii-Tuionetoa"
+"name": "Anthony Hoopii-Tuionetoa",
+"status": "ok",
+"ver": "202610290"
 },
 "681898": {
 "bbref": "632b2ccf_milb",
@@ -19222,10 +19718,14 @@
 "ver": "202610290"
 },
 "681902": {
+"bbref": "102845e4_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Brad Case"
+"name": "Brad Case",
+"status": "ok",
+"ver": "202610290"
 },
 "681909": {
 "bbref": "7f9c1810",
@@ -19264,10 +19764,14 @@
 "name": "R.J. Dabovich"
 },
 "681938": {
+"bbref": "0309d0a3_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Angel Reyes"
+"name": "Angel Reyes",
+"status": "ok",
+"ver": "202610290"
 },
 "681941": {
 "bbref": "3cf706d2_milb",
@@ -19318,10 +19822,14 @@
 "name": "John Valente"
 },
 "681979": {
+"bbref": "f7b126eb_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Daniel Martinez"
+"name": "Daniel Martinez",
+"status": "ok",
+"ver": "202610290"
 },
 "681982": {
 "fg": "nobg_small_28508310.png",
@@ -19404,10 +19912,14 @@
 "ver": "202610290"
 },
 "682040": {
+"bbref": "a0b6e84a",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Jordan Qsar"
+"name": "Jordan Qsar",
+"status": "ok",
+"ver": "202610290"
 },
 "682044": {
 "fg": "nobg_small_25790032.png",
@@ -19464,10 +19976,14 @@
 "ver": "202610290"
 },
 "682106": {
+"bbref": "46b2c3ba_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Austin Briggs"
+"name": "Austin Briggs",
+"status": "ok",
+"ver": "202610290"
 },
 "682109": {
 "fg": null,
@@ -19720,10 +20236,14 @@
 "name": "Roddery Muñoz"
 },
 "682615": {
+"bbref": "3a711936_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "John O'Reilly"
+"name": "John O'Reilly",
+"status": "ok",
+"ver": "202610290"
 },
 "682616": {
 "fg": "nobg_small_28473647.png",
@@ -20580,10 +21100,14 @@
 "name": "Jairo Iriarte"
 },
 "683583": {
+"bbref": "1d5abd81_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Yorlin Calderon"
+"name": "Yorlin Calderon",
+"status": "ok",
+"ver": "202610290"
 },
 "683609": {
 "bbref": "95e9a13a_milb",
@@ -20644,10 +21168,14 @@
 "name": "Jesus Rodriguez"
 },
 "683690": {
+"bbref": "c5188ad2",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Royber Salinas"
+"name": "Royber Salinas",
+"status": "ok",
+"ver": "202610290"
 },
 "683720": {
 "bbref": "8e959c52_milb",
@@ -21132,10 +21660,14 @@
 "ver": "202610290"
 },
 "685290": {
+"bbref": "eae4d315_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no fangraphs id",
-"name": "Diego Barrera"
+"name": "Diego Barrera",
+"status": "ok",
+"ver": "202610290"
 },
 "685298": {
 "bbref": "23c7ecc9_milb",
@@ -21264,10 +21796,14 @@
 "ver": "202610290"
 },
 "685401": {
+"bbref": "2d72c205_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Logan Gragg"
+"name": "Logan Gragg",
+"status": "ok",
+"ver": "202610290"
 },
 "685410": {
 "fg": "nobg_small_20434461.png",
@@ -21306,10 +21842,14 @@
 "ver": "202610290"
 },
 "685588": {
+"bbref": "98d55fd3_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Wander Guante"
+"name": "Wander Guante",
+"status": "ok",
+"ver": "202610290"
 },
 "685719": {
 "bbref": "78f7af4d_milb",
@@ -21787,10 +22327,14 @@
 "ver": "202610290"
 },
 "686759": {
+"bbref": "1c51cece",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "TJ Hopkins"
+"name": "TJ Hopkins",
+"status": "ok",
+"ver": "202610290"
 },
 "686762": {
 "fg": "nobg_small_25788815.png",
@@ -21923,16 +22467,24 @@
 "name": "Bryce Jarvis"
 },
 "686827": {
+"bbref": "4a1b4b73_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Logan Rinehart"
+"name": "Logan Rinehart",
+"status": "ok",
+"ver": "202610290"
 },
 "686830": {
+"bbref": "e4fd85a0",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Avery Weems"
+"name": "Avery Weems",
+"status": "ok",
+"ver": "202610290"
 },
 "686831": {
 "fg": "nobg_small_22881994.png",
@@ -21962,10 +22514,14 @@
 "status": "no photo"
 },
 "686846": {
+"bbref": "16133f7d",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no fangraphs id",
-"name": "Reggie Crawford"
+"name": "Reggie Crawford",
+"status": "ok",
+"ver": "202610290"
 },
 "686857": {
 "bbref": "b4fcbea6_milb",
@@ -22362,10 +22918,14 @@
 "ver": "202610290"
 },
 "687190": {
+"bbref": "2387f077_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Adam Leverett"
+"name": "Adam Leverett",
+"status": "ok",
+"ver": "202610290"
 },
 "687195": {
 "bbref": "4658685f_milb",
@@ -22668,10 +23228,14 @@
 "name": "Joey Ortiz"
 },
 "687423": {
+"bbref": "2eb53329_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Triston Polley"
+"name": "Triston Polley",
+"status": "ok",
+"ver": "202610290"
 },
 "687424": {
 "fg": "nobg_small_28524035.png",
@@ -23009,10 +23573,14 @@
 "name": "Cade Marlowe"
 },
 "687823": {
+"bbref": "4c8de927_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Aaron Shackelford"
+"name": "Aaron Shackelford",
+"status": "ok",
+"ver": "202610290"
 },
 "687825": {
 "bbref": "2c178998_milb",
@@ -23203,10 +23771,14 @@
 "ver": "202610290"
 },
 "687934": {
+"bbref": "f715928b",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Jimmy Robbins"
+"name": "Jimmy Robbins",
+"status": "ok",
+"ver": "202610290"
 },
 "687941": {
 "bbref": "f9212e66",
@@ -23299,10 +23871,14 @@
 "name": "Robert Gasser"
 },
 "688125": {
+"bbref": "f5a7b326_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Dylan Spain"
+"name": "Dylan Spain",
+"status": "ok",
+"ver": "202610290"
 },
 "688138": {
 "fg": "nobg_small_28477253.png",
@@ -23353,10 +23929,14 @@
 "name": "Peyton Alford"
 },
 "688274": {
+"bbref": "5b33be05",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no fangraphs id",
-"name": "Hayden Seig"
+"name": "Hayden Seig",
+"status": "ok",
+"ver": "202610290"
 },
 "688297": {
 "fg": "nobg_small_28515100.png",
@@ -23365,10 +23945,14 @@
 "name": "Chris Roycroft"
 },
 "688306": {
+"bbref": "a8acad33_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no fangraphs id",
-"name": "Tristan Stevens"
+"name": "Tristan Stevens",
+"status": "ok",
+"ver": "202610290"
 },
 "688311": {
 "bbref": "2a5f0f9a_milb",
@@ -23481,10 +24065,14 @@
 "ver": "202610290"
 },
 "688490": {
+"bbref": "de858e4b_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no fangraphs id",
-"name": "Mitch Myers"
+"name": "Mitch Myers",
+"status": "ok",
+"ver": "202610290"
 },
 "688497": {
 "fg": "nobg_small_28524907.png",
@@ -23529,10 +24117,14 @@
 "name": "Zach Agnos"
 },
 "688664": {
+"bbref": "3805c3ce_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no fangraphs id",
-"name": "Ryan Brown"
+"name": "Ryan Brown",
+"status": "ok",
+"ver": "202610290"
 },
 "688682": {
 "fg": "nobg_small_22878246.png",
@@ -23599,10 +24191,14 @@
 "ver": "202610290"
 },
 "688869": {
+"bbref": "45554665",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Justin Dirden"
+"name": "Justin Dirden",
+"status": "ok",
+"ver": "202610290"
 },
 "688875": {
 "bbref": "4f59410c_milb",
@@ -23631,10 +24227,14 @@
 "name": "Justin Courtney"
 },
 "688910": {
+"bbref": "213e7b2d_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Blake Goldsberry"
+"name": "Blake Goldsberry",
+"status": "ok",
+"ver": "202610290"
 },
 "688953": {
 "bbref": "1fe59db5",
@@ -23647,10 +24247,14 @@
 "ver": "202610290"
 },
 "688984": {
+"bbref": "a59f7b2a_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Robert Kwiatkowski"
+"name": "Robert Kwiatkowski",
+"status": "ok",
+"ver": "202610290"
 },
 "689017": {
 "fg": "nobg_small_28503690.png",
@@ -24005,10 +24609,14 @@
 "ver": "202610290"
 },
 "689852": {
+"bbref": "fd4a36ad_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Bernie Martinez"
+"name": "Bernie Martinez",
+"status": "ok",
+"ver": "202610290"
 },
 "689876": {
 "fg": null,
@@ -24059,10 +24667,14 @@
 "ver": "202610290"
 },
 "690103": {
+"bbref": "14ea9109_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no fangraphs id",
-"name": "Chris Jefferson"
+"name": "Chris Jefferson",
+"status": "ok",
+"ver": "202610290"
 },
 "690107": {
 "bbref": "45cc36b2_milb",
@@ -24167,10 +24779,14 @@
 "ver": "202610290"
 },
 "690345": {
+"bbref": "d5d66209_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Pedro Garcia"
+"name": "Pedro Garcia",
+"status": "ok",
+"ver": "202610290"
 },
 "690350": {
 "fg": null,
@@ -24690,10 +25306,14 @@
 "ver": "202610290"
 },
 "691171": {
+"bbref": "748e7339_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Manuel Veloz"
+"name": "Manuel Veloz",
+"status": "ok",
+"ver": "202610290"
 },
 "691172": {
 "fg": "nobg_small_28477274.png",
@@ -24910,10 +25530,14 @@
 "ver": "202610290"
 },
 "691526": {
+"bbref": "a1c2a1b1_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Spencer Stockton"
+"name": "Spencer Stockton",
+"status": "ok",
+"ver": "202610290"
 },
 "691548": {
 "bbref": "0893a4a4",
@@ -25004,10 +25628,14 @@
 "ver": "202610290"
 },
 "691711": {
+"bbref": "fbb365a2_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Jawilme Ramirez"
+"name": "Jawilme Ramirez",
+"status": "ok",
+"ver": "202610290"
 },
 "691718": {
 "fg": "nobg_small_28462495.png",
@@ -25556,10 +26184,14 @@
 "ver": "202610290"
 },
 "692983": {
+"bbref": "a9e5bd37_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no fangraphs id",
-"name": "Emailin Montilla"
+"name": "Emailin Montilla",
+"status": "ok",
+"ver": "202610290"
 },
 "693044": {
 "fg": null,
@@ -26841,10 +27473,14 @@
 "ver": "202610290"
 },
 "695071": {
+"bbref": "c86adfe3_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Zach Barnes"
+"name": "Zach Barnes",
+"status": "ok",
+"ver": "202610290"
 },
 "695076": {
 "fg": "nobg_small_25763533.png",
@@ -26957,10 +27593,14 @@
 "ver": "202610290"
 },
 "695318": {
+"bbref": "5d312aba_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no fangraphs id",
-"name": "Jamison Hill"
+"name": "Jamison Hill",
+"status": "ok",
+"ver": "202610290"
 },
 "695327": {
 "bbref": "d129fbe5_milb",
@@ -27876,10 +28516,13 @@
 "ver": "202610290"
 },
 "699212": {
+"bbref": null,
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Ivan Oviedo"
+"name": "Ivan Oviedo",
+"status": "no photo"
 },
 "699232": {
 "bbref": "2874acd6_milb",
@@ -28163,10 +28806,14 @@
 "name": "Yilber Díaz"
 },
 "700287": {
+"bbref": "fd8e4665",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no fangraphs id",
-"name": "Alfredo Zarraga"
+"name": "Alfredo Zarraga",
+"status": "ok",
+"ver": "202610290"
 },
 "700292": {
 "bbref": "1495503a_milb",
@@ -28415,10 +29062,14 @@
 "name": "Ethan Routzahn"
 },
 "701261": {
+"bbref": "c1766105_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no fangraphs id",
-"name": "Bryan Chi"
+"name": "Bryan Chi",
+"status": "ok",
+"ver": "202610290"
 },
 "701288": {
 "fg": "nobg_small_28506553.png",
@@ -28707,10 +29358,14 @@
 "ver": "202610290"
 },
 "701603": {
+"bbref": "6f8ca43b",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no fangraphs id",
-"name": "Tyler Stuart"
+"name": "Tyler Stuart",
+"status": "ok",
+"ver": "202610290"
 },
 "701617": {
 "bbref": "e38f798d_milb",
@@ -28845,10 +29500,14 @@
 "name": "Carlos Linarez"
 },
 "701803": {
+"bbref": "c8eeff8b_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "David Griffin"
+"name": "David Griffin",
+"status": "ok",
+"ver": "202610290"
 },
 "701807": {
 "bbref": "9aa2645d",
@@ -29212,10 +29871,14 @@
 "ver": "202610290"
 },
 "702471": {
+"bbref": "e49e5a55_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no photo",
-"name": "Hunter Dula"
+"name": "Hunter Dula",
+"status": "ok",
+"ver": "202610290"
 },
 "702474": {
 "bbref": "b6e03181_milb",
@@ -29554,10 +30217,14 @@
 "status": "no photo"
 },
 "703710": {
+"bbref": "66ab1a2c_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no fangraphs id",
-"name": "Darrell Thompson"
+"name": "Darrell Thompson",
+"status": "ok",
+"ver": "202610290"
 },
 "703725": {
 "bbref": "7c7ffb50",
@@ -30236,10 +30903,14 @@
 "ver": "202610290"
 },
 "802138": {
+"bbref": "537cdfbd_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no fangraphs id",
-"name": "Jacob Watters"
+"name": "Jacob Watters",
+"status": "ok",
+"ver": "202610290"
 },
 "802139": {
 "bbref": "609747a3",
@@ -30291,10 +30962,14 @@
 "ver": "202610290"
 },
 "802402": {
+"bbref": "dff8d044_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no fangraphs id",
-"name": "Ryan Hennen"
+"name": "Ryan Hennen",
+"status": "ok",
+"ver": "202610290"
 },
 "802407": {
 "bbref": "86e4d65f_milb",
@@ -30907,10 +31582,14 @@
 "name": "Nacho Alvarez Jr."
 },
 "805418": {
+"bbref": "d3c62912_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no fangraphs id",
-"name": "Drew Conover"
+"name": "Drew Conover",
+"status": "ok",
+"ver": "202610290"
 },
 "805427": {
 "bbref": "92150fcb",
@@ -31298,10 +31977,14 @@
 "ver": "202610290"
 },
 "806331": {
+"bbref": "8dee99d7_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no fangraphs id",
-"name": "Collin Lowe"
+"name": "Collin Lowe",
+"status": "ok",
+"ver": "202610290"
 },
 "806333": {
 "bbref": "ec113e81_milb",
@@ -31785,10 +32468,14 @@
 "ver": "202610290"
 },
 "809579": {
+"bbref": "9da04455_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no fangraphs id",
-"name": "Nick Payero"
+"name": "Nick Payero",
+"status": "ok",
+"ver": "202610290"
 },
 "809707": {
 "bbref": "111878e8",
@@ -32132,10 +32819,14 @@
 "ver": "202610290"
 },
 "813895": {
+"bbref": "1bf0e75d_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no fangraphs id",
-"name": "Corey Avant"
+"name": "Corey Avant",
+"status": "ok",
+"ver": "202610290"
 },
 "814005": {
 "fg": "nobg_small_28509995.png",
@@ -32194,10 +32885,14 @@
 "ver": "202610290"
 },
 "814300": {
+"bbref": "780fb52b",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no fangraphs id",
-"name": "Josimar Cousin"
+"name": "Josimar Cousin",
+"status": "ok",
+"ver": "202610290"
 },
 "814305": {
 "bbref": "6bd868e3",
@@ -32489,10 +33184,14 @@
 "ver": "202610290"
 },
 "815456": {
+"bbref": "3cfe0fdc_milb",
+"checked": "2026-12-02",
 "fg": null,
 "fg_checked": "2026-12-02",
 "fg_status": "no fangraphs id",
-"name": "Ben Shields"
+"name": "Ben Shields",
+"status": "ok",
+"ver": "202610290"
 },
 "815586": {
 "bbref": "5fde8f06_milb",
