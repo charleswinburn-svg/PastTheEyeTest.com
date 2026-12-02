@@ -33,7 +33,7 @@
     {
       "player_id": 669373,
       "name": "Tarik Skubal",
-      "team": "NYM",
+      "team": "LAD",
       "ip": 160.0,
       "gs": 26,
       "g": 26,
@@ -2961,7 +2961,7 @@
     {
       "player_id": 681402,
       "name": "Gus Varland",
-      "team": "NYM",
+      "team": "WSH",
       "ip": 33.4,
       "gs": 0,
       "g": 34,
@@ -6349,7 +6349,7 @@
     {
       "player_id": 665665,
       "name": "Reiver Sanmartin",
-      "team": "WSH",
+      "team": "SF",
       "ip": 22.0,
       "gs": 0,
       "g": 24,
@@ -7527,6 +7527,6 @@
     "min_ip": 20,
     "role_method": "starter_pct_gt_50",
     "total_pitches_analyzed": 716792,
-    "generated_at": "2026-11-30 14:59:46 UTC"
+    "generated_at": "2026-12-02 15:01:17 UTC"
   }
 }
