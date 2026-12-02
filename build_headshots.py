@@ -140,12 +140,20 @@ def fg_lookup(op, fg_id):
 def bbref_lookup(bbref, minors):
     page = (f"{BBREF}/players/{bbref[0]}/{bbref}.shtml" if bbref
             else f"{BBREF}/register/player.fcgi?id={urllib.parse.quote(minors)}")
-    try:
-        _, html = get(page)
-    except urllib.error.HTTPError as e:
-        if e.code == 429:
-            raise RateLimited()
-        return None, f"http {e.code}", None
+    for attempt in range(3):
+        try:
+            _, html = get(page)
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                raise RateLimited()
+            if e.code < 500:
+                return None, f"http {e.code}", None
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError):
+            pass
+        time.sleep(15 * (attempt + 1))
+    else:
+        return None, "error", None   # transient: left unchecked so the next run retries it
     imgs = IMG_RE.findall(html)
     if not imgs:
         return None, "no photo", None
@@ -278,9 +286,9 @@ def main():
                 else:
                     if args.max is not None and reads >= args.max:
                         break
-                    rec["checked"] = TODAY
                     path, status, ver = bbref_lookup(bb, mn)
-                    rec.update(bbref=path, status=status)
+                    if status != "error":
+                        rec.update(bbref=path, status=status, checked=TODAY)
                     if ver:
                         rec["ver"] = ver
                     reads += 1
