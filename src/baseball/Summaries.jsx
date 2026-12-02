@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { useTheme } from "./ThemeContext.jsx";
 import {
-  fetchSchedule, fetchPlayByPlay, fetchBoxscore, fetchAllPlayers, fetchWbcPlayers, fetchGameLog, fetchLeagueStatLeaders, fetchFclTeamIds,
+  fetchSchedule, fetchPlayByPlay, fetchBoxscore, fetchAllPlayers, fetchWbcPlayers, fetchGameLog, fetchLeagueStatLeaders, fetchFclTeamIds, fetchLidomPlayers, LIDOM_SPORT_ID, LIDOM_TEAM_PRIMARY,
   extractPitcherData, extractBatterData, aggregateByPitchType,
   fetchSavantGameData, enrichWithSavant, fetchSavantBulkXwoba,
   PITCH_COLORS, PITCH_NAMES, GAME_TYPE_LABELS, getWbcFlag, scorePitchCode,
@@ -23,7 +23,11 @@ const SEASON_TYPES = [
   { id: "R", label: "Regular Season" },
   { id: "P", label: "Postseason" },
   { id: "E", label: "Exhibition" },
+  { id: "D", label: "LIDOM" },
 ];
+
+// LIDOM playoff/special game types, tagged in the game selector.
+const LIDOM_GAME_TAGS = { L: "Round Robin", W: "Final", A: "All-Star", E: "Exhibition" };
 
 const fmtDate = (s) => {
   if (!s) return "";
@@ -50,7 +54,7 @@ export default function Summaries({ season, initialSubTab = "pitcher_game", urlS
     setSubTab(initialSubTab);
   }, [initialSubTab]);
 
-  const [seasonType, setSeasonType] = useState(() => (["S", "W", "R", "P", "E"].includes(urlState?.type) ? urlState.type : "S"));
+  const [seasonType, setSeasonType] = useState(() => (["S", "W", "R", "P", "E", "D"].includes(urlState?.type) ? urlState.type : "S"));
   // A linked game / player / date range is applied once the lists it needs have loaded.
   const pendingUrl = useRef(urlState && (urlState.player || urlState.game)
     ? { player: urlState.player || null, game: urlState.game || null, from: urlState.from || "", to: urlState.to || "" } : null);
@@ -148,7 +152,9 @@ export default function Summaries({ season, initialSubTab = "pitcher_game", urlS
   const isGame = subTab.endsWith("game");
   const isPlinko = subTab.endsWith("plinko");
   const currentSeason = parseInt(season) || 2026;
-  const sportId = isFCL ? 16 : isA ? 14 : isAAA ? 11 : 1;
+  // LIDOM is its own season type (not a level): Winter Leagues sport, league 131.
+  const isLidom = seasonType === "D";
+  const sportId = isLidom ? LIDOM_SPORT_ID : isFCL ? 16 : isA ? 14 : isAAA ? 11 : 1;
 
   // Fetch bulk Savant xwOBA for the season (RS/PS/AAA — Savant has no expected stats for ST/WBC)
   useEffect(() => {
@@ -180,6 +186,15 @@ export default function Summaries({ season, initialSubTab = "pitcher_game", urlS
         .catch(e => { setError(e.message); setLoadingPlayers(false); });
       return;
     }
+    if (seasonType === "D") {
+      // The season prop can settle a beat after mount (e.g. 2027 → 2026), and an
+      // empty off-season list must not land after the real one.
+      let stale = false;
+      fetchLidomPlayers(currentSeason)
+        .then(p => { if (!stale) { setPlayers(p); setLoadingPlayers(false); } })
+        .catch(e => { if (!stale) { setError(e.message); setLoadingPlayers(false); } });
+      return () => { stale = true; };
+    }
     // Fetch roster + MLB stats leaders in parallel. The stats endpoint
     // returns EVERYONE who threw a pitch / had a PA in the league this season,
     // including DFA'd, released, AAA-to-MLB guys. This is the source of truth.
@@ -209,7 +224,7 @@ export default function Summaries({ season, initialSubTab = "pitcher_game", urlS
   // After games load, scan boxscores to find players not on the roster
   const hasScannedBoxscores = useRef(false);
   useEffect(() => {
-    if (!games.length || !players || seasonType === "W" || hasScannedBoxscores.current) return;
+    if (!games.length || !players || seasonType === "W" || seasonType === "D" || hasScannedBoxscores.current) return;
     hasScannedBoxscores.current = true;
     // Per-group sets so a two-way player who's already a hitter can still be added as a pitcher
     const seenPitchers = new Set(players.pitchers.map(p => p.id));
@@ -305,6 +320,21 @@ export default function Summaries({ season, initialSubTab = "pitcher_game", urlS
     ])
       .then(([pbp, box, sav]) => { setPbpData(pbp); setBoxscoreData(box); setSavantData(sav); setLoadingPbp(false); })
       .catch(e => { setError(e.message); setLoadingPbp(false); });
+  }, [selectedGame, isGame]);
+
+  // Live games: re-pull play-by-play + boxscore every 60s so the summary keeps
+  // up with the game. Only swaps the data in place (the load above also clears
+  // the selected player, which a refresh must not do). Runs while a game that
+  // was live when the schedule loaded stays selected.
+  useEffect(() => {
+    if (!selectedGame?.isLive || !isGame) return;
+    const pk = selectedGame.gamePk;
+    const id = setInterval(() => {
+      Promise.all([fetchPlayByPlay(pk), fetchBoxscore(pk)])
+        .then(([pbp, box]) => { setPbpData(pbp); setBoxscoreData(box); })
+        .catch(() => { /* keep the last good snapshot */ });
+    }, 60000);
+    return () => clearInterval(id);
   }, [selectedGame, isGame]);
 
   const gamePlayers = useMemo(() => {
@@ -1131,7 +1161,8 @@ export default function Summaries({ season, initialSubTab = "pitcher_game", urlS
                 const homeName = g.homeFlag ? `${g.homeFlag} ${g.home?.teamName || g.home?.abbreviation || "?"}` : (g.home?.abbreviation || g.home?.teamName || "?");
                 const prefix = g.isLive ? "🔴 LIVE — " : g.isExhibition ? "⚾ " : "";
                 const score = g.awayScore != null ? ` (${g.awayScore}-${g.homeScore})` : "";
-                return <option key={g.gamePk} value={g.gamePk}>{prefix}{g.date} — {awayName} @ {homeName}{score}</option>;
+                const tag = LIDOM_GAME_TAGS[g.lidomGameType] ? ` · ${LIDOM_GAME_TAGS[g.lidomGameType]}` : "";
+                return <option key={g.gamePk} value={g.gamePk}>{prefix}{g.date} — {awayName} @ {homeName}{score}{tag}</option>;
               })}
             </select>
             {loadingGames && <span style={{ fontSize: 11, color: t.textMuted }}>Loading schedule...</span>}
@@ -1692,7 +1723,9 @@ function SummaryHeader({ player, subtitle, seasonType, isAAA }) {
   // isAAA here means "minor level" (isMinor). Color the header by the player's
   // MLB parent org, but keep the actual (minor-league) team logo. MLB unchanged.
   const parentOrgId = useParentOrgId(player, isAAA);
-  const parentColor = parentOrgId != null ? TEAM_ID_TO_PRIMARY[parentOrgId] : null;
+  // LIDOM clubs aren't in MLB_TEAM_PRIMARY, so they color by their own team id.
+  const parentColor = (parentOrgId != null ? TEAM_ID_TO_PRIMARY[parentOrgId] : null)
+    || LIDOM_TEAM_PRIMARY[player.teamId] || null;
   const logo = getLogoUrl(player.team, player.teamId);
   const flag = (!isAAA && seasonType === "W") ? getWbcFlag(player.team) : null;
   const showFlag = seasonType === "W" ? (flag || null) : null;

@@ -39,8 +39,35 @@ export const GAME_TYPES = {
 };
 export const GAME_TYPE_LABELS = {
   S: "Spring Training", R: "Regular Season", P: "Postseason", W: "World Baseball Classic",
-  E: "Exhibition",
+  E: "Exhibition", D: "LIDOM",
 };
+
+// ── LIDOM (Dominican winter league) ──
+// Lives in the Winter Leagues sport (sportId=17) alongside the AFL, LMP, LVBP,
+// PWL and ABL; leagueId=131 narrows it to the six Dominican clubs. A "season"
+// is the winter that starts in October of that year (season=2026 → 2026-27).
+// Every game since 2023 carries full Hawk-Eye/Trackman pitchData in the feed.
+export const LIDOM_SPORT_ID = 17;
+export const LIDOM_LEAGUE_ID = 131;
+// Game types LIDOM uses: regular season, round robin (L), final (W), plus the
+// odd exhibition and all-star game.
+const LIDOM_GAME_TYPES = "R,L,W,E,A";
+// Toros del Este's abbreviation is "TOR", which TEAM_IDS resolves to the Blue
+// Jays logo; swap in its team code so the logo lookup falls through to the id.
+const LIDOM_ABBR_FIX = { 668: "TDE" };
+// Club primary colors for the card header (team id → hex), like MLB_TEAM_PRIMARY.
+export const LIDOM_TEAM_PRIMARY = {
+  667: "#FDB913", // Águilas Cibaeñas — gold
+  668: "#F26522", // Toros del Este — orange
+  669: "#00843D", // Estrellas Orientales — green
+  670: "#7A1E3A", // Gigantes del Cibao — burgundy
+  671: "#C8102E", // Leones del Escogido — red
+  672: "#0033A0", // Tigres del Licey — blue
+};
+export function lidomTeam(t) {
+  if (!t || !LIDOM_ABBR_FIX[t.id]) return t;
+  return { ...t, abbreviation: LIDOM_ABBR_FIX[t.id] };
+}
 
 // ── MLB team IDs (for distinguishing MLB vs WBC teams) ──
 const MLB_IDS = new Set([108,109,110,111,112,113,114,115,116,117,118,119,120,121,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,158]);
@@ -310,6 +337,33 @@ export async function fetchSchedule(season, gameType = "S", sportId = null) {
     return allGames;
   }
 
+  // ── LIDOM: its own tab, every game type of the Dominican winter season ──
+  // Ascending; the caller reverses so the newest (and any live) game is on top.
+  if (gameType === "D") {
+    const d = await fetchJson(
+      `${API}/schedule?sportId=${LIDOM_SPORT_ID}&leagueId=${LIDOM_LEAGUE_ID}&season=${season}&gameType=${LIDOM_GAME_TYPES}&hydrate=team,probablePitcher`
+    );
+    // A suspended game is listed on both its original and resume dates under
+    // the same gamePk; keep one (the later listing, which has the final score)
+    // so the season view doesn't load and count it twice.
+    const byPk = new Map();
+    for (const date of (d.dates || [])) {
+      for (const g of date.games) {
+        const patched = {
+          ...g,
+          teams: {
+            away: { ...g.teams?.away, team: lidomTeam(g.teams?.away?.team) },
+            home: { ...g.teams?.home, team: lidomTeam(g.teams?.home?.team) },
+          },
+        };
+        byPk.set(g.gamePk, parseGame(patched, date.date, { lidomGameType: g.gameType }));
+      }
+    }
+    const allGames = [...byPk.values()];
+    allGames.sort((a, b) => a.date.localeCompare(b.date));
+    return allGames;
+  }
+
   // ── REGULAR SEASON / POSTSEASON ──
   // Postseason is scoped by season rather than a date window: the Wild Card
   // round can start in late September (e.g. 2026-09-29), and the F/D/L/W
@@ -347,8 +401,11 @@ export async function fetchBoxscore(gamePk) {
 
 // ── Get game log for a player ──
 export async function fetchGameLog(playerId, season, group = "pitching", sportId = 1) {
+  // Winter leagues (sportId=17) need L (round robin) and A as well; the caller
+  // intersects with its own schedule, so other winter leagues drop out there.
+  const gameTypes = sportId === LIDOM_SPORT_ID ? LIDOM_GAME_TYPES : "S,E,R,P,W";
   const d = await fetchJson(
-    `${API}/people/${playerId}/stats?stats=gameLog&group=${group}&season=${season}&gameType=S,E,R,P,W&sportId=${sportId}`
+    `${API}/people/${playerId}/stats?stats=gameLog&group=${group}&season=${season}&gameType=${gameTypes}&sportId=${sportId}`
   );
   return d.stats?.[0]?.splits || [];
 }
@@ -437,6 +494,49 @@ export async function fetchAllPlayers(season, sportId = 1, teamIdFilter = null) 
   players.pitchers.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
   players.hitters.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
   return players;
+}
+
+// ── LIDOM players: the six club rosters plus everyone with a LIDOM stat line ──
+// Rosters only hold the current group, so the league stats endpoint (filtered
+// to leagueId=131) fills in released / departed players and past seasons.
+export async function fetchLidomPlayers(season) {
+  const pitchers = new Map(), hitters = new Map();
+  const add = (map, p, team, position) => {
+    if (!p?.id || map.has(p.id)) return;
+    const t = lidomTeam(team) || {};
+    map.set(p.id, {
+      id: p.id, name: p.fullName || p.nameFirstLast || "",
+      team: t.abbreviation || "", teamId: t.id, position,
+    });
+  };
+
+  const teams = await fetchJson(
+    `${API}/teams?sportId=${LIDOM_SPORT_ID}&leagueIds=${LIDOM_LEAGUE_ID}&season=${season}`
+  ).catch(() => ({ teams: [] }));
+  const lidomTeams = (teams.teams || []).filter(t => t.league?.id === LIDOM_LEAGUE_ID);
+  await Promise.all(lidomTeams.map(async (team) => {
+    try {
+      const d = await fetchJson(`${API}/teams/${team.id}/roster?season=${season}&rosterType=fullRoster`);
+      for (const r of (d.roster || [])) {
+        add(r.position?.type === "Pitcher" ? pitchers : hitters, r.person, team, r.position?.abbreviation);
+      }
+    } catch { /* skip */ }
+  }));
+
+  for (const [group, map] of [["pitching", pitchers], ["hitting", hitters]]) {
+    try {
+      const d = await fetchJson(
+        `${API}/stats?stats=season&sportIds=${LIDOM_SPORT_ID}&leagueIds=${LIDOM_LEAGUE_ID}&season=${season}` +
+        `&group=${group}&gameType=R,L,W&limit=2000&playerPool=All`
+      );
+      for (const sp of (d.stats || []).flatMap(s => s.splits || [])) {
+        add(map, sp.player, sp.team, sp.position?.abbreviation);
+      }
+    } catch { /* skip */ }
+  }
+
+  const byName = (a, b) => (a.name || "").localeCompare(b.name || "");
+  return { pitchers: [...pitchers.values()].sort(byName), hitters: [...hitters.values()].sort(byName) };
 }
 
 // ── FCL (Florida Complex League) team ids ──
