@@ -4,22 +4,29 @@ Why: during the MLB lockout (from 2026-12-02) img.mlbstatic.com serves the same
 placeholder for every player, so the site can't use MLB's own headshots.
 
 Sources, in order:
-  1. Baseball-Reference. Its player pages link a copy of the MLB (or MiLB) studio
-     headshot. The image file name is a hash, so each player page is read once
-     (MLBAM -> bbref id via the Chadwick register) and the result is cached.
-  2. ESPN's image CDN, for players Baseball-Reference has no photo for. ESPN ids
-     come from Wikidata (P3571) and the MLB Stats API's "espn" xref; each candidate
-     is checked with a HEAD request because the xref is often a different number.
-Players with neither get no entry and the site shows their initials.
+  1. FanGraphs: 250x250 studio headshots with the background removed, on
+     images.fangraphs.com (served to the site through the /fg-photos rewrite, since
+     that host sends no CORS header and the PNG export needs one). The file number
+     comes from FanGraphs' player API (one call per player), which only answers with
+     logged-in FanGraphs cookies, so this step is skipped when there are none
+     (e.g. in GitHub Actions). FanGraphs ids: Stats API xref, then Chadwick.
+  2. Baseball-Reference, for players FanGraphs has no photo for. Its player pages
+     link a copy of the MLB (or MiLB) studio headshot. The file name is a hash, so
+     each player page is read once (MLBAM -> bbref id via the Chadwick register).
+  3. ESPN's image CDN, for players neither has a photo for. ESPN ids come from
+     Wikidata (P3571) and the MLB Stats API's "espn" xref; each candidate is checked
+     with a HEAD request because the xref is often a different number.
+Players with none get no entry and the site shows their initials.
 
-Incremental: data/headshot_cache.json remembers every lookup, so a run only reads
-pages for new players (and re-checks misses older than RECHECK_DAYS).
-Sports Reference blocks clients that go over ~20 requests a minute, so pages are
+Incremental: data/headshot_cache.json remembers every lookup, so a run only looks up
+new players (and re-checks misses older than RECHECK_DAYS).
+Sports Reference blocks clients that go over ~20 requests a minute, so its pages are
 read one at a time, PAGE_DELAY seconds apart, and the run stops on a 429.
 
 Usage:
-  python3 build_headshots.py              # everything that needs a lookup
-  python3 build_headshots.py --max 200    # at most 200 page reads this run
+  python3 build_headshots.py                        # FanGraphs cookies from fangraphs_cookies.txt, if present
+  python3 build_headshots.py --fg-cookies FILE      # Netscape cookie file from a logged-in FanGraphs browser
+  python3 build_headshots.py --max 200              # at most 200 Baseball-Reference page reads this run
 """
 import argparse
 import csv
@@ -41,8 +48,14 @@ CACHE = os.path.join(ROOT, "data", "headshot_cache.json")
 OUT = os.path.join(ROOT, "src", "baseball", "headshotMap.json")
 
 PAGE_DELAY = 4.0          # seconds between Baseball-Reference page reads (~15/min)
+FG_DELAY = 0.7            # seconds between FanGraphs API calls
 RECHECK_DAYS = 30         # re-read a page that had no photo after this many days
 UA = "Mozilla/5.0 (compatible; PastTheEyeTest headshot lookup; low rate)"
+FG_UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
+         "Chrome/120.0.0.0 Safari/537.36")
+FG_API = "https://www.fangraphs.com/api/players/stats?playerid={}"
+FG_IMG_RE = re.compile(r'"urlHeadshot"\s*:\s*"https://images\.fangraphs\.com/([^"]+)"')
+FG_COOKIE_FILES = [os.path.join(ROOT, "fangraphs_cookies.txt"), os.path.expanduser("~/project/fangraphs_cookies.txt")]
 CHADWICK = "https://raw.githubusercontent.com/chadwickbureau/register/master/data/people-{}.csv"
 BBREF = "https://www.baseball-reference.com"
 IMG_RE = re.compile(r'<img src="https://www\.baseball-reference\.com/req/(\d+)/images/headshots/([0-9a-z])/([0-9a-f]+)_([A-Za-z0-9]+)\.jpg"')
@@ -70,19 +83,58 @@ def site_player_ids():
         for m in re.finditer(ID_KEYS, txt):
             ids.append(m.group(1))
         for m in re.finditer(r'"name"\s*:\s*"([^"]+)"\s*,\s*"player_id"\s*:\s*(\d+)', txt):
-            names.setdefault(m.group(2), m.group(1))
+            names.setdefault(m.group(2), json.loads(f'"{m.group(1)}"'))
     return list(dict.fromkeys(ids)), names
 
 
 def load_chadwick(need):
-    """MLBAM -> (bbref, bbref_minors) for the ids in `need`."""
+    """MLBAM -> (bbref, bbref_minors, fangraphs) for the ids in `need`."""
     out = {}
+    if not need:
+        return out
     for x in "0123456789abcdef":
         _, txt = get(CHADWICK.format(x), timeout=120)
         for r in csv.DictReader(io.StringIO(txt)):
             if r["key_mlbam"] in need:
-                out[r["key_mlbam"]] = (r["key_bbref"], r["key_bbref_minors"])
+                out[r["key_mlbam"]] = (r["key_bbref"], r["key_bbref_minors"], r["key_fangraphs"])
     return out
+
+
+def stats_api_xrefs(ids, xref_type):
+    """MLBAM -> xref id of the given type from the MLB Stats API (batched)."""
+    out = {}
+    for k in range(0, len(ids), 150):
+        url = f"https://statsapi.mlb.com/api/v1/people?hydrate=xrefId&personIds={','.join(ids[k:k + 150])}"
+        try:
+            _, txt = get(url, timeout=60)
+            for p in json.loads(txt)["people"]:
+                for x in p.get("xrefIds", []):
+                    if x.get("xrefType") == xref_type:
+                        out.setdefault(str(p["id"]), str(x["xrefId"]))
+        except Exception as e:
+            print(f"  stats api xref lookup failed: {e}", flush=True)
+    return out
+
+
+def fg_opener(cookie_file):
+    from http.cookiejar import MozillaCookieJar
+    jar = MozillaCookieJar(cookie_file)
+    jar.load(ignore_discard=True, ignore_expires=True)
+    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+    op.addheaders = [("User-Agent", FG_UA), ("Accept", "application/json")]
+    return op
+
+
+def fg_lookup(op, fg_id):
+    """FanGraphs headshot file name (e.g. 'nobg_small_28476808.png'), or None."""
+    try:
+        txt = op.open(FG_API.format(urllib.parse.quote(fg_id)), timeout=40).read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        if e.code in (403, 429):
+            raise RateLimited(f"FanGraphs answered {e.code}")
+        return None, f"http {e.code}"
+    m = FG_IMG_RE.search(txt)
+    return (m.group(1), "ok") if m else (None, "no photo")
 
 
 def bbref_lookup(bbref, minors):
@@ -118,16 +170,8 @@ def espn_candidates(ids):
                 cand[b["mlb"]["value"]].append(b["espn"]["value"])
         except Exception as e:
             print(f"  wikidata lookup failed: {e}", flush=True)
-    for k in range(0, len(ids), 150):
-        url = f"https://statsapi.mlb.com/api/v1/people?hydrate=xrefId&personIds={','.join(ids[k:k + 150])}"
-        try:
-            _, txt = get(url, timeout=60)
-            for p in json.loads(txt)["people"]:
-                for x in p.get("xrefIds", []):
-                    if x.get("xrefType") == "espn":
-                        cand[str(p["id"])].append(str(x["xrefId"]))
-        except Exception as e:
-            print(f"  stats api xref lookup failed: {e}", flush=True)
+    for i, e in stats_api_xrefs(ids, "espn").items():
+        cand[i].append(e)
     return {i: list(dict.fromkeys(c)) for i, c in cand.items()}
 
 
@@ -138,11 +182,15 @@ def espn_image_ok(espn_id):
         return False
 
 
-def stale(rec):
-    if rec.get("status") == "ok":
+def stale(rec, prefix=""):
+    """Should this source ("" = Baseball-Reference, "fg_" = FanGraphs) be looked up again?"""
+    status = rec.get(prefix + "status")
+    if status == "ok":
         return False
-    days = (dt.date.fromisoformat(TODAY) - dt.date.fromisoformat(rec.get("checked", "2000-01-01"))).days
-    return days >= (1 if rec.get("status", "").startswith(("http", "error")) else RECHECK_DAYS)
+    if status is None:
+        return True
+    days = (dt.date.fromisoformat(TODAY) - dt.date.fromisoformat(rec.get(prefix + "checked", "2000-01-01"))).days
+    return days >= (1 if status.startswith(("http", "error")) else RECHECK_DAYS)
 
 
 def save(cache):
@@ -155,10 +203,14 @@ def save(cache):
 
 def write_map(cache, ids):
     vers = [r["ver"] for r in cache.values() if r.get("ver")]
-    out = {"v": max(vers) if vers else "1", "b": {}, "e": {}}
+    out = {"v": max(vers) if vers else "1", "f": {}, "b": {}, "e": {}}
     for i in sorted(ids, key=int):
         r = cache.get(i, {})
-        if r.get("bbref"):
+        if r.get("fg"):
+            f = r["fg"]
+            m = re.fullmatch(r"nobg_small_(\d+)\.png", f)
+            out["f"][i] = m.group(1) if m else f
+        elif r.get("bbref"):
             out["b"][i] = r["bbref"]
         elif r.get("espn"):
             out["e"][i] = r["espn"]
@@ -171,26 +223,62 @@ def write_map(cache, ids):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=None, help="max Baseball-Reference pages to read this run")
+    ap.add_argument("--fg-cookies", default=None, help="Netscape cookie file for a logged-in FanGraphs session")
     args = ap.parse_args()
 
     cache = json.load(open(CACHE, encoding="utf-8")) if os.path.exists(CACHE) else {}
     ids, names = site_player_ids()
-    todo = [i for i in ids if i not in cache or stale(cache[i])]
-    print(f"{len(ids)} players on the site, {len(cache)} cached, {len(todo)} need a Baseball-Reference lookup", flush=True)
+    for i in ids:
+        rec = cache.setdefault(i, {})
+        if names.get(i):
+            rec["name"] = names[i]
+    cookie_file = args.fg_cookies or next((f for f in FG_COOKIE_FILES if os.path.exists(f)), None)
+    fg_todo = [i for i in ids if stale(cache.get(i, {}), "fg_")] if cookie_file else []
+    print(f"{len(ids)} players on the site; {len(fg_todo)} need a FanGraphs lookup"
+          + ("" if cookie_file else " (no FanGraphs cookies: skipped)"), flush=True)
+    chad = None
 
+    # 1. FanGraphs
+    if fg_todo:
+        fg_ids = stats_api_xrefs(fg_todo, "fangraphs")
+        missing = [i for i in fg_todo if i not in fg_ids]
+        if missing:
+            chad = load_chadwick(set(missing) | set(ids))
+            fg_ids.update({i: chad[i][2] for i in missing if i in chad and chad[i][2]})
+        op = fg_opener(cookie_file)
+        try:
+            for n, i in enumerate(fg_todo, 1):
+                rec = cache.setdefault(i, {})
+                rec["fg_checked"] = TODAY
+                if i not in fg_ids:
+                    rec.update(fg=None, fg_status="no fangraphs id")
+                else:
+                    rec["fg"], rec["fg_status"] = fg_lookup(op, fg_ids[i])
+                    time.sleep(FG_DELAY)
+                if n % 100 == 0:
+                    save(cache)
+                    print(f"  FanGraphs {n}/{len(fg_todo)}, {sum(bool(cache[j].get('fg')) for j in fg_todo[:n])} with photo", flush=True)
+        except RateLimited as e:
+            print(f"{e}: stopping FanGraphs lookups (cookies expired or rate limited).", flush=True)
+        save(cache)
+
+    # 2. Baseball-Reference, for players without a FanGraphs photo
+    todo = [i for i in ids if not cache.get(i, {}).get("fg") and stale(cache.get(i, {}))]
+    print(f"{len(todo)} need a Baseball-Reference lookup", flush=True)
     if todo:
-        chad = load_chadwick(set(todo))
+        if chad is None:
+            chad = load_chadwick(set(todo))
         reads = 0
         try:
             for n, i in enumerate(todo, 1):
-                rec = cache.get(i, {})
-                rec.update(name=names.get(i, rec.get("name")), checked=TODAY)
-                bb, mn = chad.get(i, ("", ""))
+                rec = cache.setdefault(i, {})
+                bb, mn, _ = chad.get(i, ("", "", ""))
                 if not (bb or mn):
-                    rec.update(bbref=None, status="no bbref id")
+                    rec.update(bbref=None, status="no bbref id", checked=TODAY)
                 else:
                     if args.max is not None and reads >= args.max:
                         break
+                    rec["checked"] = TODAY
                     path, status, ver = bbref_lookup(bb, mn)
                     rec.update(bbref=path, status=status)
                     if ver:
@@ -205,11 +293,12 @@ def main():
             print("Baseball-Reference answered 429 (rate limited): stopping; run again in an hour.", flush=True)
         save(cache)
 
-    # ESPN for players Baseball-Reference has no photo for (checked once per RECHECK_DAYS)
-    need = [i for i in ids if i in cache and not cache[i].get("bbref")
+    # 3. ESPN for players with neither (checked once per RECHECK_DAYS)
+    # (only players whose Baseball-Reference lookup has actually happened)
+    need = [i for i in ids if cache[i].get("status") and not cache[i].get("fg") and not cache[i].get("bbref")
             and not cache[i].get("espn") and cache[i].get("espn_checked", "2000-01-01") <= (dt.date.fromisoformat(TODAY) - dt.timedelta(days=RECHECK_DAYS)).isoformat()]
     if need:
-        print(f"Checking ESPN for {len(need)} players without a Baseball-Reference photo", flush=True)
+        print(f"Checking ESPN for {len(need)} players without a FanGraphs or Baseball-Reference photo", flush=True)
         cand = espn_candidates(need)
         for i in need:
             cache[i]["espn"] = next((e for e in cand.get(i, []) if espn_image_ok(e)), None)
@@ -217,8 +306,9 @@ def main():
         save(cache)
 
     out = write_map(cache, ids)
-    print(f"Wrote {os.path.relpath(OUT, ROOT)}: {len(out['b'])} Baseball-Reference, {len(out['e'])} ESPN, "
-          f"{len(ids) - len(out['b']) - len(out['e'])} without a photo (of {len(ids)})", flush=True)
+    have = len(out["f"]) + len(out["b"]) + len(out["e"])
+    print(f"Wrote {os.path.relpath(OUT, ROOT)}: {len(out['f'])} FanGraphs, {len(out['b'])} Baseball-Reference, "
+          f"{len(out['e'])} ESPN, {len(ids) - have} without a photo (of {len(ids)})", flush=True)
 
 
 if __name__ == "__main__":

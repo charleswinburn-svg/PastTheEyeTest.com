@@ -473,14 +473,18 @@ const MLB_PHOTOS_LIVE = false;
 // `px`: requested image size (213 default; the big card headers ask for 300 so the
 // headshot stays sharp on high-DPI screens). Only MLB and ESPN images scale; the
 // Baseball-Reference copies are a fixed 120×180.
-// Without MLB: Baseball-Reference's copy of the studio headshot, else ESPN's, else
-// null (callers show initials). The map is built by build_headshots.py.
+// Without MLB: FanGraphs' 250×250 headshot (through the /fg-photos rewrite, since that
+// host sends no CORS header and the PNG export fetches images), else Baseball-Reference's
+// copy of the studio headshot, else ESPN's, else null (callers show initials). The map
+// is built by build_headshots.py.
 export function getHeadshotUrl(playerId, px = 213) {
   if (!playerId) return null;
   if (MLB_PHOTOS_LIVE) {
     return `/mlb-photos/mlb-photos/image/upload/d_people:generic:headshot:67:current.png/w_${px},h_${px},c_thumb,g_face,q_auto:best/v1/people/${playerId}/headshot/67/current`;
   }
   const id = String(playerId);
+  const f = HEADSHOTS.f?.[id];
+  if (f) return `/fg-photos/${/^\d+$/.test(f) ? `nobg_small_${f}.png` : f}`;
   const b = HEADSHOTS.b[id];
   if (b) {
     // "hash" | "hash_suffix" | "dir/hash[_suffix]"; the folder is normally the hash's first character
@@ -699,7 +703,9 @@ export function PlayerHeader({ name, team, teamId, season, playerId, subtitle, s
           {name ? name.split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 2) : ""}
         </span>
         {headshot && (
-          <img src={headshot} alt=""
+          // key: a new <img> per player, so the previous player's photo never lingers
+          // while the next one loads (the initials show instead)
+          <img key={headshot} src={headshot} alt=""
             style={{ ...HEADSHOT_IMG_STYLE, position: "relative", zIndex: 1 }}
             onError={e => { e.target.style.display = "none"; }}
           />

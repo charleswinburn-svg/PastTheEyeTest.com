@@ -182,7 +182,7 @@ function Headshot({ pid, name, t, size = 34 }) {
       <span style={{ fontSize: Math.round(size / 3), fontWeight: 700, color: t.textFaint, position: "absolute" }}>
         {name ? name.split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 2) : ""}
       </span>
-      {url && <img src={url} alt="" style={{ ...HEADSHOT_IMG_STYLE, position: "relative", zIndex: 1 }} onError={e => { e.target.style.display = "none"; }} />}
+      {url && <img key={url} src={url} alt="" style={{ ...HEADSHOT_IMG_STYLE, position: "relative", zIndex: 1 }} onError={e => { e.target.style.display = "none"; }} />}
     </div>
   );
 }
