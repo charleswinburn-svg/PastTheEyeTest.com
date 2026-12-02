@@ -1,0 +1,607 @@
+name,mlbam_id,team,level,role,pa,ip,reason,has_commons_photo
+Julio Rodríguez,677594,SEA,MLB,hitter,249,0,ESPN id(s) found but image 404,yes
+JJ Wetherholt,802139,STL,MLB,hitter,245,0,no ESPN id anywhere,yes
+Miguel Vargas,678246,CWS,MLB,hitter,235,0,ESPN id(s) found but image 404,yes
+Riley Greene,682985,DET,MLB,hitter,232,0,ESPN id(s) found but image 404,yes
+Andy Pages,681624,LAD,MLB,hitter,228,0,ESPN id(s) found but image 404,yes
+Brice Turang,668930,MIL,MLB,hitter,227,0,ESPN id(s) found but image 404,no
+Ryan Waldschmidt,814439,AZ,MLB,hitter,223,0,no ESPN id anywhere,no
+Corbin Carroll,682998,AZ,MLB,hitter,222,0,ESPN id(s) found but image 404,yes
+Konnor Griffin,804606,PIT,MLB,hitter,220,0,no ESPN id anywhere,no
+José Soriano,667755,LAA,MLB,pitcher,0,71.1,ESPN id(s) found but image 404,no
+Josh Jung,673962,TEX,MLB,hitter,207,0,ESPN id(s) found but image 404,no
+Brayan Rocchio,677587,CLE,MLB,hitter,205,0,ESPN id(s) found but image 404,no
+Carson Benge,701807,NYM,MLB,hitter,203,0,no ESPN id anywhere,yes
+Nick Sogard,686765,BOS,MLB,hitter,199,0,ESPN id(s) found but image 404,no
+Angel Martínez,682657,CLE,MLB,hitter,194,0,ESPN id(s) found but image 404,yes
+Foster Griffin,656492,WSN,MLB,pitcher,0,62.0,ESPN id(s) found but image 404,yes
+Wenceel Pérez,672761,DET,MLB,hitter,183,0,ESPN id(s) found but image 404,no
+Connelly Early,813349,BOS,MLB,pitcher,0,61.0,no ESPN id anywhere,yes
+Jac Caglianone,695506,KC,MLB,hitter,182,0,no ESPN id anywhere,no
+Noelvi Marte,682622,,MLB,hitter,181,0,ESPN id(s) found but image 404,yes
+Matt Wallner,670242,,MLB,hitter,180,0,ESPN id(s) found but image 404,yes
+Isaac Collins,686555,KC,MLB,hitter,180,0,ESPN id(s) found but image 404,no
+Joey Cantillo,676282,CLE,MLB,pitcher,0,58.0,ESPN id(s) found but image 404,no
+Jeremiah Jackson,669236,BAL,MLB,hitter,171,0,ESPN id(s) found but image 404,no
+Andrés Chaparro,665953,WSH,MLB,hitter,168,0,ESPN id(s) found but image 404,no
+Justin Wrobleski,680736,LAD,MLB,pitcher,0,55.2,no ESPN id anywhere,yes
+MacKenzie Gore,669022,TEX,MLB,pitcher,0,55.0,ESPN id(s) found but image 404,yes
+Daniel Schneemann,682177,CLE,MLB,hitter,164,0,ESPN id(s) found but image 404,yes
+Oswald Peraza,672724,LAA,MLB,hitter,160,0,ESPN id(s) found but image 404,no
+Taj Bradley,671737,MIN,MLB,pitcher,0,52.0,ESPN id(s) found but image 404,no
+Jake Irvin,663623,WSN,MLB,pitcher,0,51.2,ESPN id(s) found but image 404,no
+Carlos Cortes,666126,ATH,MLB,hitter,153,0,ESPN id(s) found but image 404,yes
+Rece Hinds,677956,,MLB,hitter,151,0,ESPN id(s) found but image 404,yes
+David Hamilton,666152,MIL,MLB,hitter,144,0,ESPN id(s) found but image 404,no
+Leo Rivas,660844,,MLB,hitter,140,0,ESPN id(s) found but image 404,no
+Simeon Woods Richardson,680573,MIN,MLB,pitcher,0,45.0,ESPN id(s) found but image 404,yes
+Sung-Mun Song,823550,SD,MLB,hitter,134,0,no ESPN id anywhere,yes
+Adrian Del Castillo,680728,AZ,MLB,hitter,133,0,ESPN id(s) found but image 404,no
+Logan O'Hoppe,681351,LAA,MLB,hitter,133,0,ESPN id(s) found but image 404,no
+Ben Brown,676962,CHC,MLB,pitcher,0,44.2,ESPN id(s) found but image 404,no
+Heriberto Hernández,681715,MIA,MLB,hitter,131,0,ESPN id(s) found but image 404,no
+Blaze Alexander,677942,BAL,MLB,hitter,130,0,ESPN id(s) found but image 404,no
+Pedro Pagés,686780,STL,MLB,hitter,125,0,ESPN id(s) found but image 404,yes
+Brenton Doyle,686668,,MLB,hitter,122,0,ESPN id(s) found but image 404,no
+Gabriel Moreno,672515,AZ,MLB,hitter,121,0,ESPN id(s) found but image 404,yes
+Zach McKinstry,656716,DET,MLB,hitter,120,0,ESPN id(s) found but image 404,yes
+Walbert Ureña,700712,LAA,MLB,pitcher,0,38.1,no ESPN id anywhere,no
+Darell Hernaiz,687231,ATH,MLB,hitter,113,0,ESPN id(s) found but image 404,no
+A.J. Ewing,805999,NYM,MLB,hitter,113,0,no ESPN id anywhere,no
+José Tena,677588,WSH,MLB,hitter,112,0,ESPN id(s) found but image 404,yes
+Jesse Scholtens,669947,TBR,MLB,pitcher,0,37.2,ESPN id(s) found but image 404,no
+Payton Tolle,801139,BOS,MLB,pitcher,0,36.2,no ESPN id anywhere,no
+Freddy Fermin,666023,SD,MLB,hitter,108,0,ESPN id(s) found but image 404,yes
+Cole Ragans,666142,KCR,MLB,pitcher,0,35.1,ESPN id(s) found but image 404,yes
+Braden Shewmake,669699,HOU,MLB,hitter,105,0,ESPN id(s) found but image 404,yes
+Brendan Donovan,680977,,MLB,hitter,101,0,ESPN id(s) found but image 404,yes
+AJ Blubaugh,805123,HOU,MLB,pitcher,0,33.2,no ESPN id anywhere,no
+Spencer Miles,693686,TOR,MLB,pitcher,0,33.1,no ESPN id anywhere,no
+Tobias Myers,668964,NYM,MLB,pitcher,0,32.1,ESPN id(s) found but image 404,no
+Tanner Gordon,685299,COL,MLB,pitcher,0,32.1,no ESPN id anywhere,no
+Brandon Lockridge,663604,,MLB,hitter,96,0,ESPN id(s) found but image 404,no
+Jorge Barrosa,678489,AZ,MLB,hitter,96,0,ESPN id(s) found but image 404,no
+Trey Yesavage,702056,TOR,MLB,pitcher,0,32.0,no ESPN id anywhere,no
+Will Benson,666181,CIN,MLB,hitter,95,0,ESPN id(s) found but image 404,no
+Dane Myers,667472,CIN,MLB,hitter,95,0,ESPN id(s) found but image 404,no
+Weston Wilson,642215,BAL,MLB,hitter,92,0,ESPN id(s) found but image 404,no
+Andruw Monasterio,655316,BOS,MLB,hitter,91,0,ESPN id(s) found but image 404,no
+Braydon Fisher,680755,TOR,MLB,pitcher,0,30.2,ESPN id(s) found but image 404,no
+Bo Naylor,666310,,MLB,hitter,90,0,ESPN id(s) found but image 404,yes
+David Fry,681807,CLE,MLB,hitter,89,0,ESPN id(s) found but image 404,yes
+Sebastián Rivero,665861,LAA,MLB,hitter,87,0,ESPN id(s) found but image 404,yes
+Anthony Volpe,683011,NYY,MLB,hitter,86,0,ESPN id(s) found but image 404,no
+Blake Perkins,663368,MIL,MLB,hitter,80,0,ESPN id(s) found but image 404,no
+Lake Bachar,669199,MIA,MLB,pitcher,0,26.2,ESPN id(s) found but image 404,no
+Bradgley Rodriguez,699134,SDP,MLB,pitcher,0,26.2,no ESPN id anywhere,no
+Everson Pereira,677592,,MLB,hitter,76,0,ESPN id(s) found but image 404,no
+Anthony Nunez,689296,BAL,MLB,pitcher,0,25.2,no ESPN id anywhere,no
+Brant Hurter,676428,DET,MLB,pitcher,0,25.1,no ESPN id anywhere,no
+Jack Perkins,678022,ATH,MLB,pitcher,0,25.0,ESPN id(s) found but image 404,no
+CJ Kayfus,692216,,MLB,hitter,73,0,no ESPN id anywhere,no
+Tyler Alexander,641302,TEX,MLB,pitcher,0,24.0,ESPN id(s) found but image 404,yes
+Bryan King,687911,HOU,MLB,pitcher,0,23.2,no ESPN id anywhere,no
+Connor Wong,657136,BOS,MLB,hitter,67,0,ESPN id(s) found but image 404,yes
+James Outman,681546,MIN,MLB,hitter,67,0,ESPN id(s) found but image 404,yes
+Andrew Morris,702193,MIN,MLB,pitcher,0,22.1,no ESPN id anywhere,no
+Nathan Lukes,664770,TOR,MLB,hitter,65,0,ESPN id(s) found but image 404,no
+Lucas Erceg,668674,KCR,MLB,pitcher,0,21.1,ESPN id(s) found but image 404,yes
+Luinder Avila,679883,KCR,MLB,pitcher,0,21.1,no ESPN id anywhere,no
+Gus Varland,681402,WSN,MLB,pitcher,0,21.1,ESPN id(s) found but image 404,no
+Tommy Nance,667297,TOR,MLB,pitcher,0,21.0,ESPN id(s) found but image 404,no
+Alex Call,669743,LAD,MLB,hitter,63,0,ESPN id(s) found but image 404,yes
+Erik Sabrowski,681870,CLE,MLB,pitcher,0,21.0,no ESPN id anywhere,no
+Tanner Banks,621383,PHI,MLB,pitcher,0,19.2,ESPN id(s) found but image 404,yes
+Mitch Farris,815083,LAA,MLB,pitcher,0,19.2,no ESPN id anywhere,no
+Edgardo Henriquez,683618,LAD,MLB,pitcher,0,19.1,no ESPN id anywhere,no
+Hunter Bigge,685801,TBR,MLB,pitcher,0,19.1,ESPN id(s) found but image 404,no
+Alex Vesia,681911,LAD,MLB,pitcher,0,18.2,ESPN id(s) found but image 404,yes
+Jeremiah Estrada,669093,SDP,MLB,pitcher,0,18.0,ESPN id(s) found but image 404,no
+Leo Jiménez,677870,,MLB,hitter,52,0,ESPN id(s) found but image 404,no
+Jonathan Bowlan,680742,PHI,MLB,pitcher,0,17.1,ESPN id(s) found but image 404,yes
+Jhoan Duran,661395,PHI,MLB,pitcher,0,16.2,ESPN id(s) found but image 404,no
+Ryan Rolison,669020,CHC,MLB,pitcher,0,16.2,ESPN id(s) found but image 404,no
+Jose Franco,683742,CIN,MLB,pitcher,0,16.2,no ESPN id anywhere,no
+Tyler Davis,699823,CHW,MLB,pitcher,0,15.2,no ESPN id anywhere,no
+Ryan Walker,676254,SFG,MLB,pitcher,0,15.1,ESPN id(s) found but image 404,no
+Peyton Gray,682608,TEX,MLB,pitcher,0,15.0,no ESPN id anywhere,no
+Gavin Collyer,686560,TEX,MLB,pitcher,0,15.0,no ESPN id anywhere,no
+Parker Meadows,678009,,MLB,hitter,39,0,ESPN id(s) found but image 404,yes
+Elmer Rodríguez,695684,NYY,MLB,pitcher,0,13.0,no ESPN id anywhere,no
+Andrew Alvarez,674841,WSN,MLB,pitcher,0,12.2,no ESPN id anywhere,no
+Trey Gibson,694346,BAL,MLB,pitcher,0,12.1,no ESPN id anywhere,no
+Alex Hoppe,695380,SEA,MLB,pitcher,0,11.1,no ESPN id anywhere,no
+Gabriel Arias,672356,,MLB,hitter,32,0,ESPN id(s) found but image 404,yes
+Wilber Dotel,696062,PIT,MLB,pitcher,0,10.2,no ESPN id anywhere,no
+Brenan Hanifee,669724,DET,MLB,pitcher,0,10.1,ESPN id(s) found but image 404,no
+Griffin Conine,665052,,MLB,hitter,25,0,ESPN id(s) found but image 404,no
+James Tibbs III,696486,LAD,AAA only,hitter,227,0,no ESPN id anywhere,no
+Ryan Fitzgerald,680837,LAD,AAA only,hitter,222,0,ESPN id(s) found but image 404,no
+Noah Miller,695653,LAD,AAA only,hitter,219,0,ESPN id(s) found but image 404,no
+Kaelen Culpepper,701785,MIN,AAA only,hitter,217,0,no ESPN id anywhere,no
+Brock Rodden,801126,SEA,AAA only,hitter,215,0,no ESPN id anywhere,no
+Michael Toglia,669911,CIN,AAA only,hitter,207,0,ESPN id(s) found but image 404,yes
+Charlie Condon,809707,COL,AAA only,hitter,207,0,no ESPN id anywhere,no
+Ben Malgeri,701162,DET,AAA only,hitter,204,0,ESPN id(s) found but image 404,no
+Charles McAdoo,807727,TOR,AAA only,hitter,202,0,no ESPN id anywhere,no
+Kameron Misner,670224,KCR,AAA only,hitter,198,0,ESPN id(s) found but image 404,no
+Zach Ehrhard,701394,LAD,AAA only,hitter,198,0,no ESPN id anywhere,no
+RJ Schreck,702302,TOR,AAA only,hitter,196,0,no ESPN id anywhere,no
+Raynel Delgado,669384,TBR,AAA only,hitter,195,0,ESPN id(s) found but image 404,no
+Samad Taylor,669392,SDP,AAA only,hitter,195,0,ESPN id(s) found but image 404,no
+Jase Bowen,687749,SDP,AAA only,hitter,194,0,ESPN id(s) found but image 404,yes
+Aaron Schunk,668845,ATL,AAA only,hitter,193,0,ESPN id(s) found but image 404,no
+Brennen Davis,680695,SEA,AAA only,hitter,192,0,ESPN id(s) found but image 404,no
+Mason McCoy,669200,SDP,AAA only,hitter,189,0,ESPN id(s) found but image 404,no
+Logan Davidson,669722,TBR,AAA only,hitter,187,0,ESPN id(s) found but image 404,no
+Victor Bericoto,682674,SFG,AAA only,hitter,186,0,ESPN id(s) found but image 404,no
+Kevin Alcántara,682634,CHC,AAA only,hitter,180,0,ESPN id(s) found but image 404,no
+Corey Julks,667452,DET,AAA only,hitter,179,0,ESPN id(s) found but image 404,no
+Jack Winkler,676466,HOU,AAA only,hitter,179,0,ESPN id(s) found but image 404,no
+Junior Perez,678577,CHW,AAA only,hitter,179,0,ESPN id(s) found but image 404,no
+Nelson Rada,703185,LAA,AAA only,hitter,179,0,no ESPN id anywhere,no
+Andrew Pintar,801464,MIA,AAA only,hitter,179,0,no ESPN id anywhere,no
+Kody Huff,687627,CLE,AAA only,hitter,177,0,no ESPN id anywhere,no
+Davis Wendzel,673995,PIT,AAA only,hitter,176,0,ESPN id(s) found but image 404,yes
+Colton Ledbetter,807742,STL,AAA only,hitter,172,0,ESPN id(s) found but image 404,no
+Drew Swift,669439,ATH,AAA only,hitter,170,0,ESPN id(s) found but image 404,no
+DaShawn Keirsey Jr.,680577,ATL,AAA only,hitter,170,0,ESPN id(s) found but image 404,no
+Andrew Pinckney,687605,WSN,AAA only,hitter,168,0,no ESPN id anywhere,no
+Abimelec Ortiz,694673,WSN,AAA only,hitter,167,0,no ESPN id anywhere,no
+Matthew Etzel,803033,MIA,AAA only,hitter,166,0,no ESPN id anywhere,no
+James Nelson,663445,HOU,AAA only,hitter,162,0,ESPN id(s) found but image 404,no
+Christian Moore,695681,LAA,AAA only,hitter,161,0,no ESPN id anywhere,no
+Jacob Amaya,676070,ARI,AAA only,hitter,157,0,ESPN id(s) found but image 404,yes
+Carlos Rodríguez,677578,SDP,AAA only,hitter,157,0,ESPN id(s) found but image 404,no
+Anderdson Rojas,699232,ARI,AAA only,hitter,156,0,no ESPN id anywhere,no
+Jake Holton,687724,SFG,AAA only,hitter,152,0,ESPN id(s) found but image 404,no
+Jax Biggers,680890,HOU,AAA only,hitter,151,0,ESPN id(s) found but image 404,no
+Bryan Ramos,682868,BAL,AAA only,hitter,149,0,ESPN id(s) found but image 404,no
+Riley Unroe,624523,HOU,AAA only,hitter,146,0,ESPN id(s) found but image 404,no
+Osleivis Basabe,678545,SFG,AAA only,hitter,146,0,ESPN id(s) found but image 404,no
+Rikuu Nishida,807747,CHW,AAA only,hitter,146,0,ESPN id(s) found but image 404,no
+Jackson Cluff,687714,NYM,AAA only,hitter,142,0,ESPN id(s) found but image 404,no
+Brody Moore,690914,STL,AAA only,hitter,139,0,no ESPN id anywhere,no
+Mario Camilletti,680519,CHW,AAA only,hitter,136,0,ESPN id(s) found but image 404,no
+Phillip Glasser,701298,WSN,AAA only,hitter,136,0,no ESPN id anywhere,no
+Jared Serna,691858,MIA,AAA only,hitter,135,0,no ESPN id anywhere,no
+Max Burt,661733,DET,AAA only,hitter,134,0,ESPN id(s) found but image 404,no
+Rafael Lantigua,672463,TOR,AAA only,hitter,134,0,ESPN id(s) found but image 404,no
+Ethan O'Donnell,807751,MIA,AAA only,hitter,134,0,no ESPN id anywhere,no
+Will Banfield,677943,CIN,AAA only,hitter,130,0,ESPN id(s) found but image 404,no
+Francisco Urbaez,688005,CIN,AAA only,hitter,129,0,ESPN id(s) found but image 404,no
+Luke Williams,663897,ATL,AAA only,hitter,128,0,ESPN id(s) found but image 404,yes
+Johnathan Rodríguez,671286,BAL,AAA only,hitter,128,0,ESPN id(s) found but image 404,no
+Nick Schnell,678010,SDP,AAA only,hitter,125,0,ESPN id(s) found but image 404,no
+Brett Bateman,703520,CHC,AAA only,hitter,123,0,no ESPN id anywhere,no
+Caden Connor,804645,CHW,AAA only,hitter,123,0,no ESPN id anywhere,no
+Cooper Ingle,694876,CLE,AAA only,hitter,120,0,no ESPN id anywhere,no
+Homer Bush Jr.,683344,TBR,AAA only,hitter,119,0,ESPN id(s) found but image 404,no
+Dru Baker,681333,CHW,AAA only,hitter,118,0,ESPN id(s) found but image 404,no
+Cooper Johnson,666194,TEX,AAA only,hitter,117,0,ESPN id(s) found but image 404,no
+Jhonkensy Noel,678877,BAL,AAA only,hitter,117,0,ESPN id(s) found but image 404,no
+Nick Cimillo,701177,PIT,AAA only,hitter,117,0,no ESPN id anywhere,no
+Clay Dungan,687867,SDP,AAA only,hitter,116,0,ESPN id(s) found but image 404,yes
+Jair Camargo,665856,ATL,AAA only,hitter,112,0,ESPN id(s) found but image 404,no
+Ethan Murray,696140,MIL,AAA only,hitter,110,0,ESPN id(s) found but image 404,no
+Tyler Fitzgerald,666149,LAD,AAA only,hitter,109,0,ESPN id(s) found but image 404,no
+Ben Ross,805346,MIN,AAA only,hitter,109,0,ESPN id(s) found but image 404,no
+Brock Jones,677342,,AAA only,hitter,107,0,ESPN id(s) found but image 404,no
+Michael Siani,672279,BAL,AAA only,hitter,106,0,ESPN id(s) found but image 404,no
+Ramón Rodríguez,670232,MIL,AAA only,hitter,105,0,ESPN id(s) found but image 404,no
+Anthony Seigler,678011,BOS,AAA only,hitter,105,0,ESPN id(s) found but image 404,no
+Thomas Gavello,687284,SFG,AAA only,hitter,103,0,no ESPN id anywhere,no
+Tommy White,695720,ATH,AAA only,hitter,103,0,no ESPN id anywhere,no
+Jack Hurley,694815,ARI,AAA only,hitter,102,0,ESPN id(s) found but image 404,no
+Rodolfo Durán,660710,SDP,AAA only,hitter,99,0,ESPN id(s) found but image 404,no
+Cal Stevenson,670276,DET,AAA only,hitter,99,0,ESPN id(s) found but image 404,no
+Turner Hill,806367,SFG,AAA only,hitter,98,0,no ESPN id anywhere,no
+Diego Castillo,660636,TEX,AAA only,hitter,96,0,ESPN id(s) found but image 404,yes
+Payton Eeles,823356,BAL,AAA only,hitter,96,0,no ESPN id anywhere,no
+Ryan Galanie,814436,CHW,AAA only,hitter,95,0,no ESPN id anywhere,no
+Robert Moore,691001,PHI,AAA only,hitter,93,0,ESPN id(s) found but image 404,no
+Anthony Vilar,681036,SDP,AAA only,hitter,87,0,ESPN id(s) found but image 404,no
+Eric Yang,687066,CHC,AAA only,hitter,86,0,ESPN id(s) found but image 404,no
+Freddy Zamora,668965,MIL,AAA only,hitter,84,0,ESPN id(s) found but image 404,no
+Ryan Noda,676116,BAL,AAA only,hitter,84,0,ESPN id(s) found but image 404,no
+Jakson Reetz,656883,SEA,AAA only,hitter,83,0,ESPN id(s) found but image 404,yes
+Paul McIntosh,682192,PHI,AAA only,hitter,83,0,ESPN id(s) found but image 404,no
+Colin Davis,695342,SEA,AAA only,hitter,82,0,ESPN id(s) found but image 404,no
+Braden Montgomery,695731,CHW,AAA only,hitter,82,0,no ESPN id anywhere,no
+William Simoneit,686766,TOR,AAA only,hitter,80,0,ESPN id(s) found but image 404,no
+Nate Mondou,670148,SDP,AAA only,hitter,78,0,ESPN id(s) found but image 404,no
+Alejo Lopez,664670,SEA,AAA only,hitter,77,0,ESPN id(s) found but image 404,yes
+Matt O'Neill,690841,ARI,AAA only,hitter,77,0,ESPN id(s) found but image 404,no
+Nic Kent,684715,COL,AAA only,hitter,73,0,ESPN id(s) found but image 404,no
+Angel Genao,694197,CLE,AAA only,hitter,73,0,no ESPN id anywhere,no
+Maximo Acosta,691185,MIA,AAA only,hitter,72,0,ESPN id(s) found but image 404,no
+César Salazar,663967,HOU,AAA only,hitter,69,0,ESPN id(s) found but image 404,no
+Andrew Navigato,685382,DET,AAA only,hitter,67,0,ESPN id(s) found but image 404,no
+Jean Walters,695078,ARI,AAA only,hitter,66,0,ESPN id(s) found but image 404,no
+Dustin Dickerson,815039,KCR,AAA only,hitter,66,0,no ESPN id anywhere,no
+Matt Lloyd,651016,BOS,AAA only,hitter,64,0,ESPN id(s) found but image 404,no
+Je'Von Ward,669219,TOR,AAA only,hitter,64,0,ESPN id(s) found but image 404,no
+Jose Cordova,682276,COL,AAA only,hitter,64,0,no ESPN id anywhere,no
+Brian Navarreto,640459,MIA,AAA only,hitter,63,0,ESPN id(s) found but image 404,yes
+Carlos Colmenarez,694181,TBR,AAA only,hitter,63,0,ESPN id(s) found but image 404,no
+Luke Ritter,682239,DET,AAA only,hitter,61,0,ESPN id(s) found but image 404,no
+Jared Dickey,801406,ATH,AAA only,hitter,56,0,no ESPN id anywhere,no
+Fernando Peguero,800387,BAL,AAA only,hitter,55,0,no ESPN id anywhere,no
+Brett Squires,689531,KCR,AAA only,hitter,52,0,no ESPN id anywhere,no
+Juan Benjamin,691405,CLE,AAA only,hitter,51,0,ESPN id(s) found but image 404,no
+Luke Adams,702726,MIL,AAA only,hitter,51,0,ESPN id(s) found but image 404,no
+Connor Kaiser,663731,KCR,AAA only,hitter,50,0,ESPN id(s) found but image 404,no
+P.J. Higgins,664731,CIN,AAA only,hitter,48,0,ESPN id(s) found but image 404,yes
+Riley Adams,656180,WSN,AAA only,hitter,47,0,ESPN id(s) found but image 404,yes
+Ryan McCarty,806005,TOR,AAA only,hitter,47,0,ESPN id(s) found but image 404,no
+Dominic Fletcher,666150,PIT,AAA only,hitter,46,0,ESPN id(s) found but image 404,no
+Maick Collado,691408,CLE,AAA only,hitter,46,0,ESPN id(s) found but image 404,no
+Drew Cavanaugh,701852,SFG,AAA only,hitter,45,0,no ESPN id anywhere,no
+Cody Morissette,681357,MIA,AAA only,hitter,44,0,ESPN id(s) found but image 404,no
+Tommy Sacco Jr.,690474,HOU,AAA only,hitter,43,0,ESPN id(s) found but image 404,no
+Hayden Cantrelle,676463,CHC,AAA only,hitter,42,0,ESPN id(s) found but image 404,no
+Parker Chavers,685091,,AAA only,hitter,41,0,ESPN id(s) found but image 404,no
+Aeverson Arteaga,692348,SFG,AAA only,hitter,40,0,ESPN id(s) found but image 404,no
+Dayne Leonard,802143,,AAA only,hitter,39,0,no ESPN id anywhere,no
+Tony Santa Maria,811948,TBR,AAA only,hitter,39,0,no ESPN id anywhere,no
+Will Robertson,683770,BAL,AAA only,hitter,36,0,ESPN id(s) found but image 404,no
+Ryan Ritter,690022,COL,AAA only,hitter,36,0,no ESPN id anywhere,no
+Colby Halter,690985,ATH,AAA only,hitter,36,0,no ESPN id anywhere,no
+Mike Jarvis,690448,PIT,AAA only,hitter,34,0,ESPN id(s) found but image 404,no
+Miguel Villarroel,692446,STL,AAA only,hitter,34,0,ESPN id(s) found but image 404,no
+Elih Marrero,663503,KCR,AAA only,hitter,33,0,ESPN id(s) found but image 404,no
+Shawn Ross,676566,PIT,AAA only,hitter,33,0,no ESPN id anywhere,no
+Brayan Buelvas,683454,ATH,AAA only,hitter,30,0,ESPN id(s) found but image 404,no
+Josh Breaux,677007,CHW,AAA only,hitter,29,0,ESPN id(s) found but image 404,no
+Levi Jordan,682119,WSN,AAA only,hitter,29,0,ESPN id(s) found but image 404,no
+Scott Bandura,814154,SFG,AAA only,hitter,28,0,no ESPN id anywhere,yes
+Cade Fergus,681495,PHI,AAA only,hitter,27,0,ESPN id(s) found but image 404,no
+Seaver King,814409,WSN,AAA only,hitter,27,0,no ESPN id anywhere,no
+David Bañuelos,675915,MIN,AAA only,hitter,24,0,ESPN id(s) found but image 404,yes
+Tre' Morgan,691003,TBR,AAA only,hitter,24,0,no ESPN id anywhere,no
+Jason Matthews,667240,CHW,AAA only,hitter,23,0,ESPN id(s) found but image 404,no
+Onix Vega,681974,NYM,AAA only,hitter,23,0,ESPN id(s) found but image 404,no
+Maikol Hernández,694204,BAL,AAA only,hitter,21,0,ESPN id(s) found but image 404,no
+Austin Hendrick,690988,CIN,AAA only,hitter,20,0,ESPN id(s) found but image 404,no
+Victor Duarte,683609,SDP,AAA only,hitter,19,0,ESPN id(s) found but image 404,no
+Conner Capel,668843,COL,AAA only,hitter,18,0,ESPN id(s) found but image 404,no
+Trace Willhoite,688875,,AAA only,hitter,17,0,no ESPN id anywhere,no
+Matt Rudick,689822,NYM,AAA only,hitter,17,0,ESPN id(s) found but image 404,no
+Colton Becker,813851,KCR,AAA only,hitter,17,0,no ESPN id anywhere,no
+Kevin Rivas,691422,CLE,AAA only,hitter,16,0,no ESPN id anywhere,no
+René Pinto,650907,PHI,AAA only,hitter,15,0,ESPN id(s) found but image 404,no
+Dominic Pitelli,694689,CIN,AAA only,hitter,15,0,no ESPN id anywhere,no
+Reylin Perez,800139,HOU,AAA only,hitter,15,0,no ESPN id anywhere,no
+Tyler Hardman,676205,NYY,AAA only,hitter,12,0,ESPN id(s) found but image 404,no
+Danny Serretti,681400,ARI,AAA only,hitter,12,0,ESPN id(s) found but image 404,no
+Keshawn Ogans,687248,ATL,AAA only,hitter,10,0,ESPN id(s) found but image 404,no
+Jheremy Vargas,691621,MIL,AAA only,hitter,9,0,ESPN id(s) found but image 404,no
+Axel Sanchez,692046,SEA,AAA only,hitter,9,0,ESPN id(s) found but image 404,no
+Duncan Pastore,804603,NYY,AAA only,hitter,9,0,no ESPN id anywhere,no
+Andy Weber,681581,CHW,AAA only,hitter,8,0,ESPN id(s) found but image 404,no
+Wyatt Hendrie,689134,PIT,AAA only,hitter,8,0,ESPN id(s) found but image 404,no
+Colton Vincent,694294,SDP,AAA only,hitter,8,0,no ESPN id anywhere,no
+Bryant Betancourt,700164,COL,AAA only,hitter,7,0,no ESPN id anywhere,no
+Bryan Broecker,802541,TBR,AAA only,hitter,7,0,no ESPN id anywhere,no
+Zach Morgan,681439,SFG,AAA only,hitter,6,0,no ESPN id anywhere,no
+Andrick Nava,682774,MIL,AAA only,hitter,6,0,ESPN id(s) found but image 404,no
+T.J. McCants,690996,CHW,AAA only,hitter,6,0,no ESPN id anywhere,no
+Harry Genth,702025,MIN,AAA only,hitter,6,0,no ESPN id anywhere,no
+Nick Goodwin,800959,TOR,AAA only,hitter,5,0,no ESPN id anywhere,no
+Kyle McCann,668832,COL,AAA only,hitter,4,0,ESPN id(s) found but image 404,no
+Jesus Valdez,678232,ARI,AAA only,hitter,4,0,ESPN id(s) found but image 404,no
+P.J. Hilson,680713,PIT,AAA only,hitter,4,0,no ESPN id anywhere,no
+Jeremiah Boyd,681317,ARI,AAA only,hitter,4,0,no ESPN id anywhere,no
+Arol Vera,691186,LAA,AAA only,hitter,4,0,ESPN id(s) found but image 404,no
+Angel Ortiz,691292,ARI,AAA only,hitter,4,0,ESPN id(s) found but image 404,no
+Johan Macias,691571,LAA,AAA only,hitter,4,0,no ESPN id anywhere,no
+Ty Hanchey,800643,SFG,AAA only,hitter,4,0,no ESPN id anywhere,no
+Alberto Rios,814362,LAA,AAA only,hitter,4,0,no ESPN id anywhere,no
+Tevin Tucker,686683,COL,AAA only,hitter,3,0,no ESPN id anywhere,no
+Vincent Perozo,691710,NYM,AAA only,hitter,3,0,no ESPN id anywhere,no
+Kevin Villavicencio,692944,NYM,AAA only,hitter,3,0,ESPN id(s) found but image 404,no
+Alex Stone,694565,TOR,AAA only,hitter,3,0,no ESPN id anywhere,no
+Edinson Duran,702750,NYY,AAA only,hitter,3,0,no ESPN id anywhere,no
+Nicandro Aybar,800384,TBR,AAA only,hitter,3,0,no ESPN id anywhere,no
+Andrew Thurman,592806,SDP,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Ofreidy Gómez,628709,NYM,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Patrick Murphy,641907,TEX,AAA only,pitcher,0,0,ESPN id(s) found but image 404,yes
+Gerson Moreno,642575,STL,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Daniel Duarte,650960,NYM,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Bennett Sousa,656986,HOU,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Trey Supak,657022,TEX,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Cam Hill,657611,TBR,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Seth Martinez,661527,BOS,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Nick Hernandez,663321,ATH,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Brandon Waddell,663399,NYM,AAA only,pitcher,0,0,ESPN id(s) found but image 404,yes
+Konnor Pilkington,663455,DET,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Jarod Bayless,663681,PIT,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Joe Corbett,663782,,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Brendon Little,663893,TOR,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Tristan Beck,663941,SFG,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Carlos Guzman,664346,NYM,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Anthony Misiewicz,664948,CIN,AAA only,pitcher,0,0,ESPN id(s) found but image 404,yes
+Elvis Alvarado,665660,ATH,AAA only,pitcher,0,0,ESPN id(s) found but image 404,yes
+Austin Bergner,666123,TEX,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Chuck King,666155,PHI,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Anderson Pilar,666768,ATL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Tyson Miller,668338,,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Ryan Webb,669067,CLE,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Jack Little,669193,DET,AAA only,pitcher,0,0,no ESPN id anywhere,yes
+Dan Hammer,669285,NYM,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Paul Campbell,669294,CHC,AAA only,pitcher,0,0,ESPN id(s) found but image 404,yes
+TJ Shook,669298,COL,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Blayne Enlow,669416,ATL,AAA only,pitcher,0,0,ESPN id(s) found but image 404,yes
+Stevie Emanuels,669434,ATH,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Chandler Champlain,669441,WSN,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Adam Laskey,669445,COL,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Kirby Snead,669912,PHI,AAA only,pitcher,0,0,ESPN id(s) found but image 404,yes
+Julian Garcia,670062,CIN,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Seth Shuman,670234,WSN,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Ben Anderson,670391,TEX,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Edwin Uceta,670955,TBR,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Trenton Denholm,671143,CLE,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Jason Foley,671345,SFG,AAA only,pitcher,0,0,ESPN id(s) found but image 404,yes
+Cameron Foster,671382,BAL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Sam Carlson,672277,HOU,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Kaleb Ort,672391,LAA,AAA only,pitcher,0,0,ESPN id(s) found but image 404,yes
+Yovanny Cruz,672442,NYY,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Gerardo Carrillo,672629,ARI,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Luis Palacios,672712,MIA,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Robinson Ortiz,673662,SEA,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Jack Weisenburger,674073,NYM,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Houston Roth,674175,SEA,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Eduarniel Núñez,674384,BAL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Michael Plassmeyer,674681,TOR,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Troy Melton,675512,DET,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Michael Mercado,675650,PHI,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Nick Raquet,675919,BAL,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Seth Lonsway,675920,SFG,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Gerald Ogando,676012,BAL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Holden Powell,676026,WSN,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Adisyn Coffey,676249,CHW,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Brendan Cellucci,676454,TOR,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Nolan Hoffman,676510,PHI,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Ricky Vanasco,676568,DET,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Max Lazar,676661,PHI,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Matt Turner,676666,NYM,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Bryce Conley,676785,NYM,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Garrett Schoenle,676881,CHW,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Matt Seelinger,676910,DET,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Pete Hansen,677337,STL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Brandon Neeck,677957,PIT,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Lenny Torres Jr.,678013,,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Seth Halvorsen,678020,COL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Wilkin Ramos,678576,SFG,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Luis Peralta,678821,CHC,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Jeisson Cabrera,678922,BAL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Mason Green,679057,COL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Carson Coleman,679693,NYY,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Daniel Harper,679702,PHI,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Lael Lockhart,679712,DET,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Noah Song,679977,BOS,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Conor Larkin,680212,TOR,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Sam Benschoter,680397,CIN,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Adam Kloffenstein,680572,NYY,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Lyon Richardson,680689,CIN,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+John Rooney,680701,TBR,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Joey Gerber,680702,NYM,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Erik Tolman,680899,WSN,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Joander Suarez,680933,NYM,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Andrew Pérez,680970,KCR,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Andrew Walling,681003,PHI,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Jack Carey,681004,CLE,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Michael Knorr,681077,HOU,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Jack Anderson,681252,,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Christian MacLeod,681306,MIA,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Jake Miller,681313,CLE,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Chazz Martinez,681324,KCR,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Jonny Cuevas,681328,TBR,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Brandon White,681449,MIA,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Antoine Kelly,681520,LAD,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Shawn Dubin,681869,,AAA only,pitcher,0,0,ESPN id(s) found but image 404,yes
+Eli Villalobos,681871,SDP,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Josh Hendrickson,681973,HOU,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Sean Boyle,682044,SDP,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Gabe Mosser,682077,SEA,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Antonio Knowles,682087,LAD,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Jayvien Sandridge,682144,BAL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Joe Jacques,682175,NYM,AAA only,pitcher,0,0,ESPN id(s) found but image 404,yes
+Angel Bastardo,682785,BOS,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Steven Pérez,682897,CLE,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Devin Sweet,682967,BOS,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Daniel Espino,682982,CLE,AAA only,pitcher,0,0,ESPN id(s) found but image 404,yes
+Erik Rivera,682992,BOS,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Will Childers,682999,MIL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Riley Cornelio,683000,WSN,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Zach Penrod,683068,WSN,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Jared Southard,683177,LAA,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Brandan Bidois,684049,PIT,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Reidis Sena,684128,BOS,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Chase Plymell,684384,CHW,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Kohl Drake,684442,ARI,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Zach Messinger,684725,NYY,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Zac Leigh,684949,CHC,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Carlos Peña,685329,DET,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Misael Tamarez,685377,SDP,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Nate Peterson,685396,CIN,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Cade Winquest,685464,STL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Fernando Sanchez,685719,MIN,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Joey Mancini,686223,HOU,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Juan Burgos,686228,ARI,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Chase Solesky,686678,TBR,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Zach Peek,686745,NYM,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Seth Johnson,686751,PHI,AAA only,pitcher,0,0,ESPN id(s) found but image 404,yes
+Gunner Mayer,686763,SEA,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+James Gonzalez,686857,ATH,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Nick Zwack,686873,SFG,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Mason Barnett,686930,ATH,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Zack Lee,687033,,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Blake Adams,687060,COL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Marcus Johnson,687189,TBR,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Zach Maxwell,687209,CIN,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Carson Palmquist,687223,WSN,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Trace Bright,687238,BAL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Ben Peoples,687239,CHW,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Luke Bell,687259,CHW,AAA only,pitcher,0,0,no ESPN id anywhere,no
+K.C. Hunt,687268,TBR,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Stu Flesland III,687317,COL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+William Kempner,687531,MIA,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Ryan Ramsey,687547,KCR,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Cameron Weston,687721,BAL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Tyler Santana,687825,CHC,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Kenten Egbert,687881,CHC,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Jack Jasiak,687916,CLE,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Julian Aguiar,687924,CIN,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Josh White,687985,MIA,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Chris Roycroft,688297,STL,AAA only,pitcher,0,0,no ESPN id anywhere,yes
+Jake Walkinshaw,688445,MIA,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Hunter Parks,688609,CIN,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Marques Johnson,688730,SFG,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Henry Williams,689275,KCR,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Kaleb Bowman,689337,MIL,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Aidan Anderson,689379,TEX,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Luke Taggart,689450,DET,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Jace Beck,689476,CHC,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Cody Laweryson,689520,MIN,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+David Sandlin,689818,CHW,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Andrew Walters,689958,CLE,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Matt Pushard,690155,STL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+C.J. Culpepper,690217,MIN,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Shane Murphy,690294,CHW,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Ricky Castro,690462,MIN,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Connor Noland,690939,CHC,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Max Rajcic,691008,STL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Dylan Ray,691009,ARI,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Jason Savacool,691013,STL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Tanner Witt,691027,NYM,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Josh Hejka,691196,,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Andry Lara,691251,WSN,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Alejandro Hidalgo,691576,MIN,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Will Sanders,691739,CHC,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Philip Abner,691769,ARI,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Jean Cabrera,691893,PHI,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Carter Baumler,691945,TEX,AAA only,pitcher,0,0,no ESPN id anywhere,no
+George Klassen,691946,LAA,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Sam Aldegheri,691951,LAA,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Alex Carrillo,692024,NYM,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Thomas Ireland,692179,TEX,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Victor Juarez,692589,COL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Pat Gallagher,693483,TOR,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Nick Garcia,694356,SEA,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Trey McLoughlin,694381,HOU,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Jaxon Wiggins,694393,CHC,AAA only,pitcher,0,0,no ESPN id anywhere,yes
+Ty Johnson,694494,TBR,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Collin Baumgartner,694677,,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Trevor Martin,694680,TBR,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Josh Ekness,694795,MIA,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Braxton Roxby,694820,SFG,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Ryan Murphy,694885,STL,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Alimber Santa,695001,HOU,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Kade Morris,695034,ATH,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Sean Hunley,695038,DET,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Brett Kerry,695049,LAA,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Najer Victor,695402,LAA,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Gage Jump,695611,ATH,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Josh Stephan,695776,TEX,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Nicolo Pinazzi,695950,LAD,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Eric Silva,696150,DET,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Samy Natera Jr.,696519,LAA,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Dylan Ross,697811,NYM,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Christian Romero,699071,LAD,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Brandon Johnson,699489,KCR,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Houston Harding,699613,LAA,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Yaqui Rivera,700072,BAL,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Blake Holub,700183,MIL,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Yilber Díaz,700270,ARI,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Welinton Herrera,700327,COL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Tyler Uberstine,700413,BOS,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Ben Sears,700786,KCR,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Frankie Scalzo Jr.,700794,CHC,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Eduardo Rivera,700842,BOS,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Nick Hull,701314,SEA,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Fisher Jameson,701404,COL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Duncan Davitt,701474,CHW,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Dylan Phillips,701488,LAA,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Travis Adams,701519,MIN,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Justin Meis,701568,PIT,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Magnus Ellerts,701884,CLE,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Will Dion,702021,CLE,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Rorik Maltrud,702045,CLE,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Alex Cook,702047,TBR,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Aaron Rozek,702065,MIN,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Zach Franklin,702103,CHW,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Alex Pham,702129,BAL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Danny Watson,702130,NYY,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Brian Fitzpatrick,702153,MIL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Carson Skipper,702297,COL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Chris Campos,702318,LAD,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Ryan Long,702465,BAL,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Mike Paredes,702474,MIN,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Caden Dana,702674,LAA,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Jonathan Pintaro,702752,NYM,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Luis Gastelum,703725,STL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Chen Zhong-Ao Zhuang,800018,ATH,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Jose Fleury,800067,HOU,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Miguel Cienfuegos,800550,SDP,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Jackson Kent,800600,WSN,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Matt Jachec,801367,CLE,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Eric Reyzelman,801432,NYY,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Paul Gervase,801434,LAD,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Cole Stasio,801453,,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Spencer Giesting,801517,ARI,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Izaak Martinez,801555,CLE,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Ryan Gallagher,801594,MIN,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Owen Wild,801643,TBR,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Carlos Lagrange,801739,NYY,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Jordan Geber,802363,NYM,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+John Michael Bertrand,802609,SFG,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Riley Gowens,803035,CHW,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Tate Kuehner,804249,MIL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Zach Thornton,804267,NYM,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Braden Nett,804556,ATH,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Jonah Tong,804636,NYM,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Austin Peterson,804926,CLE,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Luke Young,805272,WSN,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Brandyn Garcia,805299,ARI,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Nick Sando,805311,,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Trevor Kuncl,805321,CIN,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Tyler Schweitzer,805326,CHW,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Trent Harris,805345,SFG,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Chris Clark,805363,TBR,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Drew Sommers,805427,DET,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Jackson Kelley,805958,CHW,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Isaac Coffey,806190,BOS,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Michael Sansone,806333,,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Ty Langenberg,807716,MIN,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Jay Driver,807718,CLE,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Sean Sullivan,807743,COL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Joshua Quezada,808350,MIL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Jack Young,808865,CHW,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Roman Angelo,809109,ARI,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Morris Austin,809459,CHW,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Francis Texido,809814,LAA,AAA only,pitcher,0,0,ESPN id(s) found but image 404,no
+Bryson Van Sickle,809819,,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Dakota Hawkins,809950,NYM,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Jack Wenninger,811307,NYM,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Brody Hopkins,811315,TBR,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Jake Curtis,813268,,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Skylar Hales,813766,STL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Brady Choban,813882,LAA,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Yunior Tur,814305,ATH,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Lucas Braun,814351,ATL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Cade Feeney,814366,BOS,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Hayden Snelsire,814388,TBR,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Ethan Pecko,814490,HOU,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Grant Rogers,814804,TOR,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Ethan Bosacker,815073,KCR,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Ben Simon,815084,NYM,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Nestor German,815148,BAL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Christian Herberholz,815179,BAL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Ryan Lambert,822038,NYM,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Brett Sears,822412,ATL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Sean Matson,822483,CLE,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Dominic Niman,823116,TBR,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Tyson Hardin,824620,MIL,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Shinnosuke Ogasawara,829272,WSN,AAA only,pitcher,0,0,no ESPN id anywhere,no
+Brandon McPherson,835483,HOU,AAA only,pitcher,0,0,no ESPN id anywhere,no

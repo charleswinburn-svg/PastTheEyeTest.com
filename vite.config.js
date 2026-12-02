@@ -24,6 +24,7 @@ const API_ROUTES = {
   '/flag-assets': 'https://flagcdn.com',
   '/mlb-api':     'https://statsapi.mlb.com',
   '/mlb-photos':  'https://img.mlbstatic.com',
+  '/fg-photos':   'https://images.fangraphs.com',
   '/mlb-logos':   'https://midfield.mlbstatic.com',
   '/mlb-static':  'https://www.mlbstatic.com',
   '/savant-api':  'https://baseballsavant.mlb.com',

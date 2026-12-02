@@ -3,6 +3,7 @@ import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Refe
 import { useTheme } from "./ThemeContext.jsx";
 import { pctHex, pctInk, readableOnCard } from "../ui/colorScale.js";
 import PercentileBoxes from "../ui/PercentileBoxes.jsx";
+import HEADSHOTS from "./headshotMap.json";
 
 // ── Percentile colors ──
 // Built on the site-wide scale in src/ui/colorScale.js. `binColor` is smooth (it
@@ -464,12 +465,40 @@ export const TEAM_IDS = {
 // Normalize: trim, uppercase, strip dots ("S.F." → "SF").
 const normAbbr = (s) => (s || "").toString().trim().toUpperCase().replace(/\./g, "");
 
-// `px`: requested image size (213 default; the big card headers ask for 360 so the
-// 128 px headshot stays sharp on high-DPI screens).
+// MLB's own headshots. During the lockout (from 2026-12-02) img.mlbstatic.com answers
+// 200 with the same placeholder for every player, so <img onError> never fires and the
+// initials stay hidden. Flip back to true once MLB restores player photos.
+const MLB_PHOTOS_LIVE = false;
+
+// `px`: requested image size (213 default; the big card headers ask for 300 so the
+// headshot stays sharp on high-DPI screens). Only MLB and ESPN images scale; the
+// Baseball-Reference copies are a fixed 120×180.
+// Without MLB: FanGraphs' 250×250 headshot (through the /fg-photos rewrite, since that
+// host sends no CORS header and the PNG export fetches images), else Baseball-Reference's
+// copy of the studio headshot, else ESPN's, else null (callers show initials). The map
+// is built by build_headshots.py.
 export function getHeadshotUrl(playerId, px = 213) {
   if (!playerId) return null;
-  return `/mlb-photos/mlb-photos/image/upload/d_people:generic:headshot:67:current.png/w_${px},h_${px},c_thumb,g_face,q_auto:best/v1/people/${playerId}/headshot/67/current`;
+  if (MLB_PHOTOS_LIVE) {
+    return `/mlb-photos/mlb-photos/image/upload/d_people:generic:headshot:67:current.png/w_${px},h_${px},c_thumb,g_face,q_auto:best/v1/people/${playerId}/headshot/67/current`;
+  }
+  const id = String(playerId);
+  const f = HEADSHOTS.f?.[id];
+  if (f) return `/fg-photos/${/^\d+$/.test(f) ? `nobg_small_${f}.png` : f}`;
+  const b = HEADSHOTS.b[id];
+  if (b) {
+    // "hash" | "hash_suffix" | "dir/hash[_suffix]"; the folder is normally the hash's first character
+    const [dir, file] = b.includes("/") ? b.split("/") : [b[0], b];
+    return `https://www.baseball-reference.com/req/${HEADSHOTS.v}/images/headshots/${dir}/${file.includes("_") ? file : `${file}_mlbam`}.jpg`;
+  }
+  const e = HEADSHOTS.e[id];
+  if (e) return `https://a.espncdn.com/combiner/i?img=/i/headshots/mlb/players/full/${e}.png&w=${px}`;
+  return null;
 }
+
+// Keeps the face in frame when a portrait (Baseball-Reference) or wide (ESPN) photo
+// is cropped into a round avatar.
+export const HEADSHOT_IMG_STYLE = { width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 0%" };
 
 // Resolve a team logo URL. Tries the abbreviation map first, then falls back
 // to teamId — which works for ANY team id (MLB, AAA, WBC) since the logo
@@ -674,8 +703,10 @@ export function PlayerHeader({ name, team, teamId, season, playerId, subtitle, s
           {name ? name.split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 2) : ""}
         </span>
         {headshot && (
-          <img src={headshot} alt=""
-            style={{ width: "100%", height: "100%", objectFit: "cover", position: "relative", zIndex: 1 }}
+          // key: a new <img> per player, so the previous player's photo never lingers
+          // while the next one loads (the initials show instead)
+          <img key={headshot} src={headshot} alt=""
+            style={{ ...HEADSHOT_IMG_STYLE, position: "relative", zIndex: 1 }}
             onError={e => { e.target.style.display = "none"; }}
           />
         )}
@@ -946,7 +977,7 @@ function OptionAvatar({ src, label, t }) {
     <span style={box}>
       {src && !bad
         ? <img src={src} alt="" loading="lazy" onError={() => setBad(true)}
-            style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            style={HEADSHOT_IMG_STYLE} />
         : <span style={{ fontSize: 10, fontWeight: 700, color: t.textMuted }}>{initialsOf(label)}</span>}
     </span>
   );

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTheme } from "./ThemeContext.jsx";
-import { binColor, textOnBin, getHeadshotUrl, saveCardAsPng, NUM_FONT, NUM_WEIGHT } from "./SharedComponents.jsx";
+import { binColor, textOnBin, getHeadshotUrl, HEADSHOT_IMG_STYLE, saveCardAsPng, NUM_FONT, NUM_WEIGHT } from "./SharedComponents.jsx";
 import { loadSimilarityPool, rankComps, featureRows, fmtValue, SIMILARITY_SEASONS } from "./similarity.js";
 import { PitcherCompareFigures, FIGURE_FOR_COMPONENT } from "./SimilarityFigures.jsx";
 import { PITCH_COLORS, PITCH_NAMES } from "./mlbApi.js";
@@ -182,7 +182,7 @@ function Headshot({ pid, name, t, size = 34 }) {
       <span style={{ fontSize: Math.round(size / 3), fontWeight: 700, color: t.textFaint, position: "absolute" }}>
         {name ? name.split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 2) : ""}
       </span>
-      {url && <img src={url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", position: "relative", zIndex: 1 }} onError={e => { e.target.style.display = "none"; }} />}
+      {url && <img key={url} src={url} alt="" style={{ ...HEADSHOT_IMG_STYLE, position: "relative", zIndex: 1 }} onError={e => { e.target.style.display = "none"; }} />}
     </div>
   );
 }
