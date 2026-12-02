@@ -34,11 +34,17 @@ jobs:
       - name: Update iSwing+
         run: python3 iswing_update.py
 
+      # New players only (the cache remembers everyone looked up); capped so a big batch
+      # can't run long or trip Baseball-Reference's rate limit. Never fails the job.
+      - name: Update player headshots
+        continue-on-error: true
+        run: python3 build_headshots.py --max 300
+
       - name: Commit updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/*.json competitive_swings_2023_2026.csv
+          git add public/*.json competitive_swings_2023_2026.csv data/headshot_cache.json src/baseball/headshotMap.json
           git diff --staged --quiet || git commit -m "Auto-update data $(date -u +%Y-%m-%d)"
           git pull --rebase origin main
           git push
