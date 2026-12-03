@@ -106,6 +106,27 @@ the baseball update uses, and commits only `public/nhl/`.
 - **The ratings notebook still chooses its own shrinkage and weights each run**, as it does in
   Colab. When a choice differs from the previous run the log says so (`NOTE settings ...`).
 
+## Team pages and the line tool
+
+`nhl/team_site.py` writes `public/nhl/team_{season}.json` during the export stage, for the Teams and
+Lines pages:
+
+- **League ranks** on ten team numbers: goals and expected goals for and against per game,
+  penalty differential per game, power play and penalty kill goals per 60, the same expected
+  (power play adjusted for who shot, penalty kill adjusted for who was in goal), and team GSAx.
+- **Every unit that played together**: 5v5 forward lines and D pairs, five-man power play units and
+  four-man penalty kill units, with ice time, goals and expected goals for and against.
+- **An optimal lineup** from the players who dressed in the team's last 10 games: four lines, three
+  pairs, two goalies, two power play and two penalty kill units, with typical minutes per game for
+  each slot (measured from real usage). Each unit is scored by a model fitted on how real units did,
+  with the players' previous-season ratings as inputs. The run compares a straight sum of ratings,
+  gradient-boosted decision trees on the unit's skill mix, and a blend, on seasons each model has not
+  seen, and uses the best. The log shows the comparison (`unit model f xgf60: … using …`).
+
+The first run builds every season (a few extra minutes); after that only the current season is
+rebuilt. If this step fails, the log says `WARNING team pages not rebuilt` and everything else
+still publishes.
+
 ## Flags
 
 `players.json` and every ratings row carry a two-letter `flag` code, from the NHL's country of
