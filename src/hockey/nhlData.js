@@ -67,3 +67,15 @@ export const NHL_TEAM_PRIMARY = {
   STL: "#002F87", TBL: "#002868", TOR: "#00205B", UTA: "#71B2C9",
   VAN: "#00205B", VGK: "#B4975A", WPG: "#041E42", WSH: "#C8102E",
 };
+
+// Secondary colors (the Christmas Santa hats' fur trim; src/holiday/Christmas.jsx).
+export const NHL_TEAM_SECONDARY = {
+  ANA: "#B9975B", ARI: "#E2D6B5", BOS: "#000000", BUF: "#FFB81C", CAR: "#A2AAAD",
+  CBJ: "#CE1126", CGY: "#F1BE48", CHI: "#000000", COL: "#236192",
+  DAL: "#8F8F8C", DET: "#FFFFFF", EDM: "#041E42", FLA: "#C8102E",
+  LAK: "#A2AAAD", MIN: "#A6192E", MTL: "#192168", NJD: "#000000",
+  NSH: "#041E42", NYI: "#FC4C02", NYR: "#CE1126", OTT: "#C2912C",
+  PHI: "#000000", PIT: "#000000", SEA: "#99D9D9", SJS: "#EA7200",
+  STL: "#FCB514", TBL: "#FFFFFF", TOR: "#FFFFFF", UTA: "#090909",
+  VAN: "#00843D", VGK: "#333F42", WPG: "#AC162C", WSH: "#041E42",
+};
