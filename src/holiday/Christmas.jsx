@@ -21,6 +21,8 @@ function christmasSeason() {
   return d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
 }
 export const CHRISTMAS = christmasSeason();
+// The frame (px, each side) a lit card gets around its content; FitToWidth allows for it.
+export const XMAS_FRAME = 20;
 
 const REDUCED_MOTION = (() => {
   try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return true; }
@@ -116,7 +118,7 @@ function analyze(img, square) {
   for (let y = bt; y < H && y < bt + H * 0.45; y++) {
     const w = wAt(y);
     if (w > pk) { pk = w; pkY = y; }
-    else if (y > bt + H * 0.05 && w < 0.94 * pk) { brim = pkY; break; }
+    else if (y > bt + H * 0.05 && w < 0.96 * pk) { brim = pkY; break; }
   }
   let cap = null;
   if (brim != null) {
@@ -290,11 +292,11 @@ export function HolidayHeadshot({ src, height, initials, ring, onError, tilt = 0
   } else if (capped && f.cap) {         // on the cap's brim, as wide as the cap (and its bill)
     bandPx = Math.max(f.cap.w, f.cap.brimW * 0.92) * Dw;
     cx = X(f.cap.cx);
-    bandCy = Y(f.cap.brim) - bandPx * 0.04;
+    bandCy = Y(f.cap.brim) - bandPx * 0.1;     // the band's bottom edge rests on the brim
   } else {                              // no cap found: across the forehead (ears left out)
     bandPx = f.headW * Dw * 0.92;
     cx = X(f.cx);
-    bandCy = Y(f.top) + bandPx * (capped ? 0.5 : 0.32);
+    bandCy = Y(f.top) + bandPx * (capped ? 0.4 : 0.32);
   }
   const hs = hatStyle(cx, bandCy, bandPx, tilt);
   const room = Math.max(0, -hs.top) + 2;   // headroom so the hat isn't cut off by the card
@@ -384,10 +386,10 @@ function lightsAlong(edges, spacing, sag) {
 function BorderLightsSvg({ w, h }) {
   const gid = useId().replace(/:/g, "");
   const { d, bulbs } = useMemo(() => {
-    const i = 5;
+    const i = 4;
     // clockwise: top (left→right), right (top→bottom), bottom (right→left), left (bottom→top)
     const tl = [i, i], tr = [w - i, i], br = [w - i, h - i], bl = [i, h - i];
-    return lightsAlong([[tl, tr], [tr, br], [br, bl], [bl, tl]], 44, 4);
+    return lightsAlong([[tl, tr], [tr, br], [br, bl], [bl, tl]], 40, 2.5);
   }, [w, h]);
   return (
     <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true"
@@ -395,32 +397,39 @@ function BorderLightsSvg({ w, h }) {
       <BulbDefs gid={gid} />
       <path d={d} fill="none" stroke="#174d2c" strokeWidth="2.2" strokeLinecap="round" />
       <path d={d} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="0.7" />
-      {bulbs.map((b, k) => <Bulb key={k} {...b} i={k} gid={gid} color={BULB_COLORS[k % BULB_COLORS.length]} size={0.9} />)}
+      {bulbs.map((b, k) => <Bulb key={k} {...b} i={k} gid={gid} color={BULB_COLORS[k % BULB_COLORS.length]} size={0.78} />)}
     </svg>
   );
 }
 
 // Drop this inside a card header: it finds the card around it (the nearest rounded,
-// clipped ancestor) and draws a string of lights around that card's border.
-export function CardBorderLights() {
+// clipped ancestor) and draws a string of lights around that card's border. With
+// `parent`, the lights go around the element it is placed in (for cards that don't clip).
+export function CardBorderLights({ parent = false }) {
   const probe = useRef(null);
   const [card, setCard] = useState(null);
   const [size, setSize] = useState(null);
   useLayoutEffect(() => {
     let el = probe.current?.parentElement;
-    for (let n = 0; el && n < 8; n++, el = el.parentElement) {
+    for (let n = 0; el && !parent && n < 8; n++, el = el.parentElement) {
       const cs = getComputedStyle(el);
       if (cs.overflow === "hidden" && parseFloat(cs.borderTopLeftRadius) >= 8) break;
     }
     if (!el || el.dataset.ptetLights) return;   // no card, or another header already lit it
     el.dataset.ptetLights = "1";
     if (getComputedStyle(el).position === "static") el.style.position = "relative";
+    // A frame for the lights: XMAS_FRAME px of padding around the content, the content
+    // keeping its width (content-box), so the bulbs hang over the frame, not the numbers.
+    const cs = getComputedStyle(el);
+    const prev = { boxSizing: el.style.boxSizing, padding: el.style.padding };
+    el.style.boxSizing = "content-box";
+    el.style.padding = ["Top", "Right", "Bottom", "Left"].map(k => `${parseFloat(cs[`padding${k}`]) + XMAS_FRAME}px`).join(" ");
     setCard(el);
     const measure = () => setSize({ w: el.clientWidth, h: el.clientHeight });
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
-    return () => { ro.disconnect(); delete el.dataset.ptetLights; };
+    return () => { ro.disconnect(); delete el.dataset.ptetLights; el.style.boxSizing = prev.boxSizing; el.style.padding = prev.padding; };
   }, []);
   return (
     <>
@@ -475,4 +484,28 @@ export function HolidayLogo({ src, size, alt, onError, tilt = 0, hatColor, hatTr
       {src && <SantaHat style={hatStyle(cx, cy, bandPx, tilt)} color={hatColor} trim={hatTrim} />}
     </div>
   );
+}
+
+// ─── Hat for a small round avatar ──────────────────────────
+// For a headshot cropped into a `size`-px circle (object-fit: cover, top-aligned, as
+// HEADSHOT_IMG_STYLE does): returns the hat to put over it, fitted the same way as on the
+// big headers. Place it in a position: relative box the size of the circle.
+export function AvatarHat({ src, size, color, trim }) {
+  const fit = useImageFit(src);
+  if (!src || fit === undefined) return null;
+  const f = fit || DEFAULT_FIT.cutout;
+  // cover into a square: the shorter side fills it; centered across, top-aligned
+  const Dw = f.aspect >= 1 ? size * f.aspect : size, Dh = f.aspect >= 1 ? size : size / f.aspect;
+  const offX = (size - Dw) / 2;
+  let cx, bandCy, bandPx;
+  if (f.cap) {
+    bandPx = Math.max(f.cap.w, f.cap.brimW * 0.92) * Dw;
+    cx = offX + f.cap.cx * Dw;
+    bandCy = f.cap.brim * Dh - bandPx * 0.1;
+  } else {
+    bandPx = f.headW * Dw * 0.92;
+    cx = offX + f.cx * Dw;
+    bandCy = f.top * Dh + bandPx * 0.4;
+  }
+  return <SantaHat style={hatStyle(cx, bandCy, bandPx, 0)} color={color} trim={trim} />;
 }

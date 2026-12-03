@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTheme } from "./ThemeContext.jsx";
 import { binColor, textOnBin, getHeadshotUrl, HEADSHOT_IMG_STYLE, saveCardAsPng, NUM_FONT, NUM_WEIGHT } from "./SharedComponents.jsx";
+import { CHRISTMAS, AvatarHat, CardBorderLights } from "../holiday/Christmas.jsx";
 import { loadSimilarityPool, rankComps, featureRows, fmtValue, SIMILARITY_SEASONS } from "./similarity.js";
 import { PitcherCompareFigures, FIGURE_FOR_COMPONENT } from "./SimilarityFigures.jsx";
 import { PITCH_COLORS, PITCH_NAMES } from "./mlbApi.js";
@@ -177,12 +178,20 @@ function Note({ t, children }) {
 
 function Headshot({ pid, name, t, size = 34 }) {
   const url = getHeadshotUrl(pid);
-  return (
+  const circle = (
     <div style={{ width: size, height: size, borderRadius: "50%", overflow: "hidden", background: t.inputBg, border: `1px solid ${t.divider}`, flexShrink: 0, position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
       <span style={{ fontSize: Math.round(size / 3), fontWeight: 700, color: t.textFaint, position: "absolute" }}>
         {name ? name.split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 2) : ""}
       </span>
       {url && <img key={url} src={url} alt="" style={{ ...HEADSHOT_IMG_STYLE, position: "relative", zIndex: 1 }} onError={e => { e.target.style.display = "none"; }} />}
+    </div>
+  );
+  if (!CHRISTMAS) return circle;
+  // Christmas season: a Santa hat over the avatar (it pokes out above the circle)
+  return (
+    <div style={{ position: "relative", width: size, height: size, flexShrink: 0 }}>
+      {circle}
+      <AvatarHat key={url || "none"} src={url} size={size} />
     </div>
   );
 }
@@ -264,6 +273,7 @@ function FeatureTable({ target, other, t, isolate = null, isolatedLabel = null, 
   return (
     <div style={{ padding: "4px 14px 12px 64px" }}>
     <div ref={captureRef} style={{ background: t.cardBg, borderRadius: 10, border: `1px solid ${t.divider}`, padding: "12px 14px 10px" }}>
+      {CHRISTMAS && <CardBorderLights parent />}
       {/* header: who vs whom, with the scores */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
         <Who p={target} season={target.season} name={target.name} color={t.accent} align="left" />
