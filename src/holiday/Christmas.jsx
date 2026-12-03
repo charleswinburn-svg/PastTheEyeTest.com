@@ -83,6 +83,7 @@ function analyze(img, square) {
   // Logos drawn on a disc (MLB "spot" logos): the artwork is what differs from the disc's
   // fill, so the logo's own box is found by color, not by the disc's outline.
   const outer = { l: bl / W, t: bt / H, r: (br + 1) / W, b: (bb + 1) / H };   // outline incl. any disc
+  let disc = false;
   if (square) {
     const mx = Math.round((bl + br) / 2), my = Math.round((bt + bb) / 2), inset = Math.round((bb - bt) * 0.05);
     const probes = [[mx, bt + inset], [bl + inset, my], [mx, bb - inset], [br - inset, my]];
@@ -97,7 +98,7 @@ function analyze(img, square) {
           if (atp < 0) atp = y; ab = y; al = Math.min(al, x); ar = Math.max(ar, x);
         }
       }
-      if (atp >= 0 && ar - al > W * 0.1) { bl = al; br = ar; bt = atp; bb = ab; }
+      if (atp >= 0 && ar - al > W * 0.1) { bl = al; br = ar; bt = atp; bb = ab; disc = true; }
     }
   }
 
@@ -121,13 +122,31 @@ function analyze(img, square) {
     else if (y > bt + H * 0.05 && w < 0.96 * pk) { brim = pkY; break; }
   }
   let cap = null;
-  if (brim != null) {
+  // a cap is between about a quarter and four-fifths of a head-width tall; anything else
+  // is a misread (a bald head, a hood of hair), and the forehead fallback is used instead
+  if (brim != null && m > 0 && brim - bt >= 0.25 * m && brim - bt <= 0.8 * m) {
     const yc = Math.round(bt + 0.75 * (brim - bt));
     const s = rows[yc] || rows[brim];
     cap = { brim: brim / H, brimW: pk / W, w: wAt(yc) / W, cx: (s[0] + s[1] + 1) / 2 / W };
   }
+  // Hairline (no cap): the first rows where the middle of the head is mostly skin (YCbCr
+  // skin range, which covers light to dark skin), held for three rows.
+  let skinTop = null;
+  if (!square && m > 0) {
+    const half = Math.max(2, Math.round(m * 0.18)), x0 = Math.max(0, Math.round(cx - half)), x1 = Math.min(W, Math.round(cx + half));
+    const isSkin = (x, y) => {
+      const i = at(x, y), r = px[i], g = px[i + 1], b = px[i + 2];
+      if (px[i + 3] < 60) return false;
+      const Y = 0.299 * r + 0.587 * g + 0.114 * b, cb = 128 - 0.1687 * r - 0.3313 * g + 0.5 * b, cr = 128 + 0.5 * r - 0.4187 * g - 0.0813 * b;
+      return Y > 35 && cb >= 77 && cb <= 130 && cr >= 133 && cr <= 180;
+    };
+    const rowSkin = y => { let n = 0; for (let x = x0; x < x1; x++) if (isSkin(x, y)) n++; return n >= 0.5 * (x1 - x0); };
+    for (let y = bt; y < Math.min(H - 3, bt + H * 0.6); y++) {
+      if (rowSkin(y) && rowSkin(y + 1) && rowSkin(y + 2)) { skinTop = y / H; break; }
+    }
+  }
   return {
-    aspect: square ? 1 : W / H, transparent, cap, outer,
+    aspect: square ? 1 : W / H, transparent, cap, outer, disc, skinTop,
     top: bt / H, cx: cx / W, headW: Math.min(m, W) / W,
     box: { l: bl / W, t: bt / H, r: (br + 1) / W, b: (bb + 1) / H },
   };
@@ -251,6 +270,34 @@ function hatStyle(cx, cy, bandPx, tilt) {
   };
 }
 
+// ─── Where the hat goes on a head ──────────────────────────
+// The fur (band + its fuzzy edge + shadow) reaches this far below the band's center, as a
+// fraction of the band's width (see hatSvg: center y 81, fur bottom ~96, band 108 wide).
+const FUR_BELOW = (96 - 81) / 108;
+// `f`: the image fit; X / Y map image fractions to px; Dw: the image's drawn width (px).
+// The band is as wide as the head and its fur ends ABOVE the eyes:
+//   cap found (MLB): fur bottom on the brim (eyes are ~12-15% of a head-width below it)
+//   no cap (NHL):    fur bottom on the hairline found by skin color, or, if the hairline
+//                    can't be told from the hair, 30% of a head-width below the top
+function placeHat(f, capped, X, Y, Dw) {
+  const headPx = f.headW * Dw, top = Y(f.top);
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  if (capped && f.cap) {
+    // Across hundreds of studio headshots the cap's bottom edge sits 42-61% of a head-width
+    // below the top of the head, and the eyes ~15% below that; a reading outside that range
+    // (ears or hair widening the outline under the cap) is pulled back into it.
+    const drop = clamp((Y(f.cap.brim) - top) / headPx, 0.38, 0.58);
+    const bandPx = Math.max(f.cap.w, f.cap.brimW * 0.92) * Dw;
+    return { bandPx, cx: X(f.cap.cx), bandCy: top + (drop + 0.035) * headPx - bandPx * FUR_BELOW };
+  }
+  const bandPx = headPx * 0.92;
+  // no cap: the hairline found by skin color, kept between 12% and 36% of a head-width
+  // below the top (NHL eyes sit ~50% down); if it can't be found, 30% (42% with a cap)
+  let drop = capped ? 0.42 : 0.3;
+  if (f.skinTop != null) drop = clamp((Y(f.skinTop) - top) / headPx + 0.02, 0.12, capped ? 0.5 : 0.36);
+  return { bandPx, cx: X(f.cx), bandCy: top + drop * headPx - bandPx * FUR_BELOW };
+}
+
 // ─── Big headshot with a hat ───────────────────────────────
 // Cutouts (FanGraphs / ESPN / NHL, transparent) stand on the header's bottom edge, with no
 // frame. Photos on a backdrop (Baseball-Reference) get a rounded frame. The hat follows the
@@ -289,14 +336,8 @@ export function HolidayHeadshot({ src, height, initials, ring, onError, tilt = 0
   let cx, bandCy, bandPx;
   if (!show) {                          // initials circle
     bandPx = w * 0.8; cx = w / 2; bandCy = h * 0.2;
-  } else if (capped && f.cap) {         // on the cap's brim, as wide as the cap (and its bill)
-    bandPx = Math.max(f.cap.w, f.cap.brimW * 0.92) * Dw;
-    cx = X(f.cap.cx);
-    bandCy = Y(f.cap.brim) - bandPx * 0.1;     // the band's bottom edge rests on the brim
-  } else {                              // no cap found: across the forehead (ears left out)
-    bandPx = f.headW * Dw * 0.92;
-    cx = X(f.cx);
-    bandCy = Y(f.top) + bandPx * (capped ? 0.4 : 0.32);
+  } else {
+    ({ cx, bandCy, bandPx } = placeHat(f, capped, X, Y, Dw));
   }
   const hs = hatStyle(cx, bandCy, bandPx, tilt);
   const room = Math.max(0, -hs.top) + 2;   // headroom so the hat isn't cut off by the card
@@ -443,45 +484,54 @@ export function CardBorderLights({ parent = false }) {
 export function HolidayLogo({ src, size, alt, onError, tilt = 0, hatColor, hatTrim, imgStyle }) {
   const gid = useId().replace(/:/g, "");
   const fit = useImageFit(src, true);
-  const box = fit?.box || { l: 0.08, t: 0.08, r: 0.92, b: 0.92 };
-  const pad = Math.round(size * 0.2);            // room for the ring around the logo
+  const pad = Math.round(size * 0.22);           // room for the ring around the logo
   const outer = size + pad * 2;
-  // the ring hugs the artwork (NHL logos are wide and short inside their square box)
-  const ob = fit?.outer || box;
-  const art = Math.max(ob.r - ob.l, ob.b - ob.t) * size;
-  const R = Math.min(size / 2 + pad * 0.55, art / 2 + 10), c = outer / 2;
+  // The ring must clear the whole logo: a disc logo (MLB) needs its radius, any other
+  // shape its half-diagonal (a wide NHL logo's corners stick out past a width-sized ring).
+  // If that won't fit the room around it, the logo is drawn a little smaller instead.
+  const ob = fit?.outer || { l: 0.06, t: 0.06, r: 0.94, b: 0.94 };
+  const ow = (ob.r - ob.l) * size, oh = (ob.b - ob.t) * size;
+  const need = fit?.disc ? Math.max(ow, oh) / 2 : Math.hypot(ow, oh) / 2;
+  const Rmax = size / 2 + pad * 0.7, gap = 5;
+  const k = fit === undefined ? 1 : Math.min(1, (Rmax - gap) / need);   // logo scale
+  const R = Math.min(Rmax, need * k + gap);
+  const L = pad + (size * (1 - k)) / 2, S = size * k;                   // the drawn logo box
+  const rcx = L + ((ob.l + ob.r) / 2) * S, rcy = L + ((ob.t + ob.b) / 2) * S;   // ring center: the logo's
   const n = Math.max(10, Math.round((2 * Math.PI * R) / 26));
   const ring = useMemo(() => {
     let d = "";
     const bulbs = [];
-    for (let k = 0; k < n; k++) {
-      const a0 = (k / n) * Math.PI * 2 - Math.PI / 2, a1 = ((k + 1) / n) * Math.PI * 2 - Math.PI / 2, am = (a0 + a1) / 2;
-      const p0 = [c + R * Math.cos(a0), c + R * Math.sin(a0)], p1 = [c + R * Math.cos(a1), c + R * Math.sin(a1)];
+    for (let i = 0; i < n; i++) {
+      const a0 = (i / n) * Math.PI * 2 - Math.PI / 2, a1 = ((i + 1) / n) * Math.PI * 2 - Math.PI / 2, am = (a0 + a1) / 2;
+      const p0 = [rcx + R * Math.cos(a0), rcy + R * Math.sin(a0)], p1 = [rcx + R * Math.cos(a1), rcy + R * Math.sin(a1)];
       const sag = R + 7;   // the wire droops outward between clips; bulbs hang outward
-      if (!k) d = `M${p0[0].toFixed(1)},${p0[1].toFixed(1)}`;
-      d += ` Q${(c + sag * Math.cos(am)).toFixed(1)},${(c + sag * Math.sin(am)).toFixed(1)} ${p1[0].toFixed(1)},${p1[1].toFixed(1)}`;
-      bulbs.push({ x: c + (R + 3.5) * Math.cos(am), y: c + (R + 3.5) * Math.sin(am), a: am });
+      if (!i) d = `M${p0[0].toFixed(1)},${p0[1].toFixed(1)}`;
+      d += ` Q${(rcx + sag * Math.cos(am)).toFixed(1)},${(rcy + sag * Math.sin(am)).toFixed(1)} ${p1[0].toFixed(1)},${p1[1].toFixed(1)}`;
+      bulbs.push({ x: rcx + (R + 3.5) * Math.cos(am), y: rcy + (R + 3.5) * Math.sin(am), a: am });
     }
     return { d, bulbs };
-  }, [n, R, c]);
+  }, [n, R, rcx, rcy]);
 
+  // The hat sits ON the artwork (for a disc logo, the art inside the disc), its fur just
+  // overlapping the artwork's top edge, centered, about two-thirds of the artwork's width.
+  const box = fit?.box || ob;
   const bw = box.r - box.l, bh = box.b - box.t;
-  // on top of the artwork itself (not the disc behind it), centered, band across its top edge
-  const bandPx = Math.min(0.7, Math.max(0.3, bw * 0.75)) * size;
-  const cx = pad + (box.l + bw / 2) * size, cy = pad + (box.t + bh * 0.04) * size;
+  const bandPx = Math.min(0.62, Math.max(0.3, bw * 0.68)) * S;
+  const hs = hatStyle(L + (box.l + bw / 2) * S, L + (box.t + bh * 0.06) * S - bandPx * FUR_BELOW, bandPx, tilt);
+  const lift = Math.max(0, -hs.top - pad * 0.6 + 2);   // grow upward if the hat needs the room
 
   return (
-    <div style={{ position: "relative", width: outer, height: outer, flexShrink: 0, margin: -pad * 0.6 }}>
+    <div style={{ position: "relative", width: outer, height: outer, flexShrink: 0, margin: -pad * 0.6, marginTop: -pad * 0.6 + lift }}>
       <svg width={outer} height={outer} viewBox={`0 0 ${outer} ${outer}`} aria-hidden="true"
            style={{ position: "absolute", inset: 0, overflow: "visible", pointerEvents: "none", zIndex: 2 }}>
         <BulbDefs gid={gid} />
         <path d={ring.d} fill="none" stroke="#174d2c" strokeWidth="2" strokeLinecap="round" />
-        {ring.bulbs.map((b, k) => <Bulb key={k} {...b} i={k + 3} gid={gid} color={BULB_COLORS[k % BULB_COLORS.length]} size={0.8} />)}
+        {ring.bulbs.map((b, i) => <Bulb key={i} {...b} i={i + 3} gid={gid} color={BULB_COLORS[i % BULB_COLORS.length]} size={0.8} />)}
       </svg>
       {src && <img src={src} alt={alt} onError={onError}
-        style={{ position: "absolute", left: pad, top: pad, width: size, height: size, objectFit: "contain", zIndex: 1,
+        style={{ position: "absolute", left: L, top: L, width: S, height: S, objectFit: "contain", zIndex: 1,
                  filter: "drop-shadow(0 2px 8px rgba(0,0,0,0.4))", ...imgStyle }} />}
-      {src && <SantaHat style={hatStyle(cx, cy, bandPx, tilt)} color={hatColor} trim={hatTrim} />}
+      {src && fit !== undefined && <SantaHat style={hs} color={hatColor} trim={hatTrim} />}
     </div>
   );
 }
@@ -497,15 +547,6 @@ export function AvatarHat({ src, size, color, trim }) {
   // cover into a square: the shorter side fills it; centered across, top-aligned
   const Dw = f.aspect >= 1 ? size * f.aspect : size, Dh = f.aspect >= 1 ? size : size / f.aspect;
   const offX = (size - Dw) / 2;
-  let cx, bandCy, bandPx;
-  if (f.cap) {
-    bandPx = Math.max(f.cap.w, f.cap.brimW * 0.92) * Dw;
-    cx = offX + f.cap.cx * Dw;
-    bandCy = f.cap.brim * Dh - bandPx * 0.1;
-  } else {
-    bandPx = f.headW * Dw * 0.92;
-    cx = offX + f.cx * Dw;
-    bandCy = f.top * Dh + bandPx * 0.4;
-  }
+  const { cx, bandCy, bandPx } = placeHat(f, true, fx => offX + fx * Dw, fy => fy * Dh, Dw);
   return <SantaHat style={hatStyle(cx, bandCy, bandPx, 0)} color={color} trim={trim} />;
 }

@@ -60,11 +60,11 @@ export function CardHeader({ name, team, flag, subtitle, playerId, season, k }) 
                   padding: `${k.pad - 4}px ${k.pad}px ${k.pad - 6}px`, background: bg, fontFamily: SITE_FONT }}>
       {CHRISTMAS && <CardBorderLights />}
       {CHRISTMAS && team ? (
-        <HolidayLogo src={logoUrl(team)} alt={team} size={Math.round(k.img * 1.3)} onError={e => { e.currentTarget.style.display = "none"; }}
+        <HolidayLogo src={logoUrl(team, light ? "light" : "dark")} alt={team} size={Math.round(k.img * 1.3)} onError={e => { e.currentTarget.style.display = "none"; }}
           hatColor={NHL_TEAM_PRIMARY[team]} hatTrim={NHL_TEAM_SECONDARY[team]} />
       ) : (
       <div style={{ width: k.img, height: k.img, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
-        {team && <img src={logoUrl(team)} alt={team} style={{ width: k.img, height: k.img, objectFit: "contain", filter: "drop-shadow(0 2px 8px rgba(0,0,0,0.4))" }}
+        {team && <img src={logoUrl(team, light ? "light" : "dark")} alt={team} style={{ width: k.img, height: k.img, objectFit: "contain", filter: "drop-shadow(0 2px 8px rgba(0,0,0,0.4))" }}
           onError={e => { e.currentTarget.style.display = "none"; }} />}
       </div>
       )}
