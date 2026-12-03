@@ -1,3 +1,4 @@
+import { useId } from "react";
 // ═══════════════════════════════════════════════════════════
 // BADGE DRAWINGS (viewBox 0 0 100 100, drawn in about 24..76). Full-colour illustrations: wood bats with grain and
 // grip tape, leather gloves with laces, pocket and webbing, baseballs with red stitching. Props:
@@ -35,12 +36,20 @@ export function Ball({ g, cx, cy, r, stitches = true }) {
     }
   }
   const seamW = Math.max(.7, r * (vs.length ? .07 : .11));
+  const outline = Math.max(.8, r * .1);
+  const clip = `${g}bc${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   return (
     <g>
-      <circle cx={cx} cy={cy} r={r} fill={`url(#${g}ball)`} stroke={OL} strokeWidth={f(Math.max(.8, r * .1))} />
-      {[-1, 1].map(s => { const P = seam(s).map(p => p.map(f).join(" ")); return <path key={s} d={`M${P[0]} C${P[1]} ${P[2]} ${P[3]}`} fill="none" stroke={SEAM_RED} strokeWidth={f(seamW)} strokeLinecap="round" />; })}
-      {vs}
-      <ellipse cx={f(cx - r * .35)} cy={f(cy - r * .4)} rx={f(r * .28)} ry={f(r * .16)} fill="#fff" opacity=".75" transform={`rotate(-30 ${f(cx - r * .35)} ${f(cy - r * .4)})`} />
+      <clipPath id={clip}><circle cx={cx} cy={cy} r={f(r - outline / 2)} /></clipPath>
+      <circle cx={cx} cy={cy} r={r} fill={`url(#${g}ball)`} />
+      {/* shine first, so it sits under the seams (white over red turned pink) */}
+      <ellipse cx={f(cx - r * .38)} cy={f(cy - r * .42)} rx={f(r * .24)} ry={f(r * .14)} fill="#fff" opacity=".8" transform={`rotate(-30 ${f(cx - r * .38)} ${f(cy - r * .42)})`} />
+      {/* seams and stitches stay inside the ball (the end stitches used to poke out) */}
+      <g clipPath={`url(#${clip})`}>
+        {[-1, 1].map(s => { const P = seam(s).map(p => p.map(f).join(" ")); return <path key={s} d={`M${P[0]} C${P[1]} ${P[2]} ${P[3]}`} fill="none" stroke={SEAM_RED} strokeWidth={f(seamW)} strokeLinecap="round" />; })}
+        {vs}
+      </g>
+      <circle cx={cx} cy={cy} r={r} fill="none" stroke={OL} strokeWidth={f(outline)} />
     </g>
   );
 }
