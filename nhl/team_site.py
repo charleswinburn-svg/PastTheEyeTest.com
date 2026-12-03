@@ -195,7 +195,30 @@ def season_tables(D, y, xg_all, pos, ratings, gratings):
     t["pen_taken"] = pen.groupby("team").n.sum()
     t["pen_drawn"] = pen.groupby("drawn_by").n.sum()
     t = t.fillna(0)
+    t.attrs["record"] = records(D, games)
     return units, t, st
+
+
+def records(D, games):
+    """{team: [wins, losses, overtime/shootout losses, points]} from the cached play-by-play: the final
+    score there includes the shootout winner, and gameOutcome says how the game ended."""
+    rec = {}
+    for gid, home, away in games.itertuples(name=None):
+        f = Path(D) / "nhl_cache" / f"pbp_{gid}.json"
+        if not f.exists():
+            continue
+        try:
+            d = json.loads(f.read_text())
+            hs, as_ = d["homeTeam"]["score"], d["awayTeam"]["score"]
+            extra = d.get("gameOutcome", {}).get("lastPeriodType") in ("OT", "SO")
+        except (KeyError, TypeError, ValueError):
+            continue
+        if hs == as_:
+            continue
+        win, lose = (home, away) if hs > as_ else (away, home)
+        rec.setdefault(win, [0, 0, 0])[0] += 1
+        rec.setdefault(lose, [0, 0, 0])[2 if extra else 1] += 1
+    return {t: [w, l, o, 2 * w + o] for t, (w, l, o) in rec.items()}
 
 
 # ════════════════════════════════════════════════════════════
@@ -554,6 +577,7 @@ def build_all(D, seasons_to_write, every_season_list, log_prefix=""):
             row = t.loc[team]
             teams_out[team] = {
                 "gp": int(row.gp), "gf": int(row.gf), "ga": int(row.ga),
+                "record": t.attrs.get("record", {}).get(team),          # [W, L, OTL, points]
                 "pp_min": _num(row.pp_min, 1), "pk_min": _num(row.pk_min, 1),
                 "lines": lines, "optimal": opt,
             }

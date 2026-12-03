@@ -180,7 +180,8 @@ export default function TeamPage({ data, team, season, inProgress, wide }) {
   const players = data.players || {};
   const name = TEAM_NAMES[team] || team;
   const seasonText = seasonLabel(season) + (inProgress ? " (in progress)" : "");
-  const subtitle = `${seasonText} | ${td.gp} GP | GF ${td.gf} · GA ${td.ga}`;
+  const rec = td.record;                                    // [W, L, OTL, points]
+  const subtitle = rec ? `${seasonText} | ${rec[0]}-${rec[1]}-${rec[2]} | ${rec[3]} PTS` : `${seasonText} | ${td.gp} GP`;
   const opt = td.optimal || {};
   const usedWord = kind => MODEL_WORDS[data.model?.[`${kind}_xgf60`]?.used || data.model?.[`${kind}_xga60`]?.used] || MODEL_WORDS.linear;
 
