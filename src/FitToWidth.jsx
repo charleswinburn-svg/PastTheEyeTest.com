@@ -1,4 +1,5 @@
 import { useRef, useState, useLayoutEffect } from "react";
+import { CHRISTMAS, XMAS_FRAME } from "./holiday/Christmas.jsx";
 
 // Scales a fixed-width "card" down to fit the available width so nothing is ever
 // clipped on mobile / at high zoom, while leaving the card's own layout untouched.
@@ -13,7 +14,10 @@ import { useRef, useState, useLayoutEffect } from "react";
 //
 // When the available width >= designWidth the scale is 1 and the card renders at
 // its natural size, centered — pixel-identical to a plain `margin: 0 auto` card.
-export default function FitToWidth({ designWidth, children }) {
+export default function FitToWidth({ designWidth: baseWidth, children }) {
+  // Christmas season: lit cards get a frame for their lights (src/holiday/Christmas.jsx),
+  // XMAS_FRAME px each side plus the 1px border the card's width no longer includes.
+  const designWidth = baseWidth + (CHRISTMAS ? 2 * (XMAS_FRAME + 1) : 0);
   const outerRef = useRef(null);
   const innerRef = useRef(null);
   const [{ scale, left, height }, set] = useState({ scale: 1, left: 0, height: undefined });

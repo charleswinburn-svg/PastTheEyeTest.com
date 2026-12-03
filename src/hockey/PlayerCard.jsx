@@ -9,7 +9,8 @@ import {
   skaterRows, goalieRows, rawValue, SKATER_PARTS, GOALIE_PARTS, skaterZ, goalieZ, zScores,
   GOALIE_TOTALS, MEASURES, POSITION_NAME, GROUP_NAME, VERSIONS, fixed, whole,
 } from "./rows.js";
-import { seasonLabel, periodLabel, logoUrl, headshotUrl, headshotFallback, flagUrl, NHL_TEAM_PRIMARY } from "./nhlData.js";
+import { seasonLabel, periodLabel, logoUrl, headshotUrl, headshotFallback, flagUrl, NHL_TEAM_PRIMARY, NHL_TEAM_SECONDARY } from "./nhlData.js";
+import { CHRISTMAS, HolidayHeadshot, HolidayLogo, CardBorderLights } from "../holiday/Christmas.jsx";
 
 // The card header keeps the site's type (the same face the MLB card headers use);
 // everything under it is set in Pliant.
@@ -29,10 +30,15 @@ const SIZES = {
 // ═══════════════════════════════════════════════════════════
 // HEADER
 // ═══════════════════════════════════════════════════════════
-function Headshot({ id, team, season, ring, size }) {
+function Headshot({ id, team, season, ring, size, initials }) {
   const first = headshotUrl(id, team, season);
   const [src, setSrc] = useState(first);
   useEffect(() => { setSrc(first); }, [first]);
+  if (CHRISTMAS) {
+    return <HolidayHeadshot src={src} height={Math.round(size * 1.75)} initials={initials} ring={ring} capped={false}
+      hatColor={NHL_TEAM_PRIMARY[team]} hatTrim={NHL_TEAM_SECONDARY[team]}
+      onError={() => setSrc(s => (s && s !== headshotFallback(id) ? headshotFallback(id) : null))} />;
+  }
   return (
     <div style={{ width: size, height: size, borderRadius: "50%", background: ring, overflow: "hidden",
                   border: `2px solid ${ring}`, flexShrink: 0, position: "relative" }}>
@@ -48,13 +54,20 @@ export function CardHeader({ name, team, flag, subtitle, playerId, season, k }) 
   const ink = light ? "#111111" : "#ffffff";
   const sub = light ? "rgba(0,0,0,0.62)" : "rgba(255,255,255,0.74)";
   const ring = light ? "rgba(0,0,0,0.2)" : "rgba(255,255,255,0.25)";
+  const initials = name ? name.split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 2) : "";
   return (
-    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16,
+    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, position: "relative",
                   padding: `${k.pad - 4}px ${k.pad}px ${k.pad - 6}px`, background: bg, fontFamily: SITE_FONT }}>
+      {CHRISTMAS && <CardBorderLights />}
+      {CHRISTMAS && team ? (
+        <HolidayLogo src={logoUrl(team)} alt={team} size={Math.round(k.img * 1.3)} onError={e => { e.currentTarget.style.display = "none"; }}
+          hatColor={NHL_TEAM_PRIMARY[team]} hatTrim={NHL_TEAM_SECONDARY[team]} />
+      ) : (
       <div style={{ width: k.img, height: k.img, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
         {team && <img src={logoUrl(team)} alt={team} style={{ width: k.img, height: k.img, objectFit: "contain", filter: "drop-shadow(0 2px 8px rgba(0,0,0,0.4))" }}
           onError={e => { e.currentTarget.style.display = "none"; }} />}
       </div>
+      )}
       <div style={{ flex: 1, textAlign: "center", minWidth: 0 }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 9 }}>
           <span style={{ fontSize: k.name, fontWeight: 800, color: ink, letterSpacing: "-0.02em" }}>{name}</span>
@@ -66,7 +79,11 @@ export function CardHeader({ name, team, flag, subtitle, playerId, season, k }) 
           {subtitle}
         </div>
       </div>
-      <Headshot id={playerId} team={team} season={season} ring={ring} size={k.img} />
+      {CHRISTMAS ? (
+        <div style={{ alignSelf: "flex-end", marginBottom: -(k.pad - 6), display: "flex", alignItems: "flex-end" }}>
+          <Headshot id={playerId} team={team} season={season} ring={ring} size={k.img} initials={initials} />
+        </div>
+      ) : <Headshot id={playerId} team={team} season={season} ring={ring} size={k.img} />}
     </div>
   );
 }

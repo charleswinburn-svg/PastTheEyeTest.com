@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { CHRISTMAS, CardBorderLights } from "../holiday/Christmas.jsx";
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, ReferenceLine, Tooltip } from "recharts";
 import { useTheme } from "./ThemeContext.jsx";
 import { fetchGameLog, fetchSavantPlayerSeasonCached } from "./mlbApi.js";
@@ -544,6 +545,7 @@ export default function RollingChart({ playerId, playerName, season, type, cardM
       background: t.cardBg, borderRadius: 12, border: `1px solid ${t.cardBorder}`,
       width: maxWidth, margin: "0 auto", padding: "14px 0 10px", boxSizing: "border-box",
     }}>
+      {CHRISTMAS && <CardBorderLights parent />}
       <div style={{
         fontSize: 12, fontWeight: 700, color: t.text,
         textAlign: "center", width: "100%", marginBottom: 6,
