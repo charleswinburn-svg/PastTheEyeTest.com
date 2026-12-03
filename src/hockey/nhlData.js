@@ -51,7 +51,9 @@ export function periodLabel(y, v, inProgressSeason) {
 }
 
 // ── NHL assets, through the site's existing proxies ──
-export const logoUrl = team => (team ? `/nhl-assets/logos/nhl/svg/${team}_light.svg` : null);
+// "light" = the logo for light backgrounds, "dark" = for dark ones (white outlines, so a
+// navy logo doesn't vanish on a navy header).
+export const logoUrl = (team, variant = "light") => (team ? `/nhl-assets/logos/nhl/svg/${team}_${variant}.svg` : null);
 export const headshotUrl = (id, team, season) =>
   (id && team ? `/nhl-assets/mugs/nhl/${season}${season + 1}/${team}/${id}.png` : null);
 export const headshotFallback = id => `/nhl-assets/mugs/nhl/latest/${id}.png`;
