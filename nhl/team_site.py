@@ -182,6 +182,9 @@ def season_tables(D, y, xg_all, pos, ratings, gratings):
         pk_xg = pk_xg + part[f"xg_{s}"].groupby(pk_team).sum().reindex(teams).fillna(0)
         pk_gxg = pk_gxg + part[f"gxg_{s}"].groupby(pk_team).sum().reindex(teams).fillna(0)
     t["pp_min"], t["pk_min"] = pp_sec / 60, pk_sec / 60
+    s5_ = st[st.state == "5v5"]
+    t["min5"] = (s5_.groupby("home_team").seconds.sum().reindex(teams).fillna(0)
+                 + s5_.groupby("away_team").seconds.sum().reindex(teams).fillna(0)) / 60
     t["pp_gf"], t["pp_xgf"], t["pp_sxgf"] = pp_g, pp_xg, pp_sxg
     t["pk_ga"], t["pk_xga"], t["pk_gxga"] = pk_g, pk_xg, pk_gxg
 
@@ -490,6 +493,7 @@ def build_all(D, seasons_to_write, every_season_list, log_prefix=""):
     adjust, synergy_models, model_note = train_adjustments(list(tables), latest, info, units_by_season, tables,
                                                            ratings, fo_by_season)
     fo_value = faceoff_value(D, list(tables), xg_all)
+
     model_note["faceoff_win_xg"] = {k: (round(v_, 4) if isinstance(v_, float) else v_) for k, v_ in fo_value.items()}
     log(f"{log_prefix}a faceoff win is worth {fo_value['ev']:.4f} xG at even strength, {fo_value['pp']:.4f} on special teams "
         f"({fo_value['n']})")
@@ -562,6 +566,19 @@ def build_all(D, seasons_to_write, every_season_list, log_prefix=""):
                 "pp_min": _num(row.pp_min, 1), "pk_min": _num(row.pk_min, 1),
                 "lines": lines, "optimal": opt,
             }
+
+        # ice time for every unit from its team's own spread of skill, and matchup roles
+        lineups = {team: teams_out[team]["optimal"] for team in teams_out}
+        totals = {team: {"f": float(t.loc[team, "min5"] / max(t.loc[team, "gp"], 1)),
+                         "d": float(t.loc[team, "min5"] / max(t.loc[team, "gp"], 1)),
+                         "pp": float(t.loc[team, "pp_min"] / max(t.loc[team, "gp"], 1)),
+                         "pk": float(t.loc[team, "pk_min"] / max(t.loc[team, "gp"], 1))} for team in teams_out}
+        for opt in lineups.values():
+            LU.matchup_roles(opt.get("f", []), base, "f")
+            LU.matchup_roles(opt.get("d", []), base, "d")
+        ratios = LU.assign_minutes(lineups, totals, typical, base)
+        model_note["minutes_per_goal60"] = ratios
+        log(f"{log_prefix}{y}: minutes a game per goal/60 of per-player value (from the league's slots): {ratios}")
 
         # the players referred to, with a few skill tags from their 3-year percentiles
         r = ratings[ratings.season == y].drop_duplicates("player_id").set_index("player_id")

@@ -349,8 +349,128 @@ def optimal_lineup(team, values, goalies, dressed, units_team, base, typical, in
     gt["dressed"] = n.n10.reindex(gt.index).fillna(0).values
     gt = gt[gt.dressed > 0].sort_values("value", ascending=False).head(2)
     share = typical["starter_share"]
-    gl = [{"id": int(i), "share": round(share if k == 0 else 1 - share, 3)} for k, i in enumerate(gt.index)]
+    gl = [{"id": int(i), "share": round(share if k == 0 else 1 - share, 3), "value": round(float(gt.value.iloc[k]), 4)}
+          for k, i in enumerate(gt.index)]
     g_all = goalies[(goalies.team == team) & (goalies.gp >= 3)]
     best_in = gt.value.max() if len(gt) else -9
     out_lately += [int(i) for i in g_all[~g_all.index.isin(gt.index) & (g_all.value > best_in)].index]
     return {"f": lines, "d": pairs, "pp": pp, "pk": pk, "g": gl, "out": out_lately}
+
+
+# ════════════════════════════════════════════════════════════
+# ICE TIME AND MATCHUPS
+# ════════════════════════════════════════════════════════════
+# Minutes a game follow the team's own spread of skill. Across the league, units in better slots are
+# better and play more; the ratio of those two gaps (extra minutes per goal/60 of per-player value,
+# measured on this season's lineups) is how strongly minutes follow skill. Each team's units then get
+#     minutes = team total / units + ratio * (unit value - team's average unit value)
+# so a team whose lines are close in quality rolls them evenly and one with a line far above the rest
+# leans on it. Totals are the team's own 5-on-5, power play and penalty kill time a game, within
+# realistic bounds, and a shutdown line or pair plays at least the minutes of a typical second unit,
+# since it has to be out whenever the opponents' top line is.
+MIN_BOUNDS = {"f": (5.0, 21.0), "d": (9.0, 26.0), "pp": (0.5, 4.8), "pk": (0.4, 4.2)}
+
+
+def _fit_total(m, total, lo, hi, fixed=None):
+    """Shift the minutes evenly so they add up to `total`, keeping each within [lo, hi]; `fixed` units stay put."""
+    m = np.clip(np.asarray(m, float), lo, hi)
+    fixed = np.zeros(len(m), bool) if fixed is None else np.asarray(fixed, bool)
+    for _ in range(50):
+        gap = total - m.sum()
+        if abs(gap) < 1e-6:
+            break
+        free = (m > lo + 1e-9 if gap < 0 else m < hi - 1e-9) & ~fixed
+        if not free.any():
+            break
+        m[free] += gap / free.sum()
+        m = np.clip(m, lo, hi)
+    return m
+
+
+def unit_value(kind, u, base):
+    """A unit's goals per 60 above an average unit, per player."""
+    size = {"f": 3, "d": 2, "pp": 5, "pk": 4}[kind]
+    if kind in ("f", "d"):
+        return (u["gf60"] - u["ga60"]) / size
+    if kind == "pp":
+        return (u["gf60"] - base["pp_gf"]) / size
+    return (base["pk_ga"] - u["ga60"]) / size
+
+
+def assign_minutes(lineups, totals, typical, base):
+    """Set each unit's minutes a game in place. lineups: {team: optimal}; totals: {team: {kind: minutes}}.
+    Returns the minutes-per-skill ratio used for each kind of unit."""
+    ratios = {}
+    for kind in ("f", "d", "pp", "pk"):
+        slots = len(typical[kind])
+        vals = {t: [unit_value(kind, u, base) for u in opt.get(kind, [])] for t, opt in lineups.items()}
+        typ_val = np.array([np.mean([v[i] for v in vals.values() if len(v) > i] or [0]) for i in range(slots)])
+        typ_min = np.array(typical[kind][:slots], float)
+        var = np.sum((typ_val - typ_val.mean()) ** 2)
+        k = max(float(np.sum((typ_min - typ_min.mean()) * (typ_val - typ_val.mean())) / var), 0.0) if var > 1e-9 else 0.0
+        ratios[kind] = round(k, 2)
+        lo, hi = MIN_BOUNDS[kind]
+        for team, opt in lineups.items():
+            units = opt.get(kind, [])
+            if not units:
+                continue
+            v = np.array(vals[team])
+            total = totals.get(team, {}).get(kind) or typ_min[:len(units)].sum()
+            m = _fit_total(total / len(units) + k * (v - v.mean()), total, lo, hi)
+            # a shutdown unit is out whenever the opponents' top line is: at least a typical second unit's minutes
+            sd = [i for i, u in enumerate(units) if u.get("role") == "Shutdown"]
+            if kind in ("f", "d") and sd and slots > 1 and m[sd[0]] < typ_min[1]:
+                m[sd[0]] = typ_min[1]
+                fixed = np.zeros(len(m), bool)
+                fixed[sd[0]] = True
+                m = _fit_total(m, total, lo, hi, fixed)
+            for u, mi in zip(units, m):
+                u["min"] = round(float(mi), 1)
+    # goalies: the starter's share of games follows the gap between the two, the same way
+    gaps = [opt["g"][0]["value"] - opt["g"][1]["value"] for opt in lineups.values() if len(opt.get("g", [])) == 2]
+    if gaps and np.mean(gaps) > 1e-6:
+        k = (2 * typical["starter_share"] - 1) / np.mean(gaps)          # share difference per unit of value gap
+        for opt in lineups.values():
+            g = opt.get("g", [])
+            if len(g) == 2:
+                s1 = float(np.clip(0.5 + k * (g[0]["value"] - g[1]["value"]) / 2, 0.5, 0.85))
+                g[0]["share"], g[1]["share"] = round(s1, 3), round(1 - s1, 3)
+        ratios["g"] = round(float(k), 2)
+    return ratios
+
+
+ROLE = {  # role: (forward label, pair label, what it should be used for)
+    "shutdown": ("Shutdown", "Shutdown", "Matchup: the opponents' top line"),
+    "scoring": ("Scoring", "Puck-moving", "Deploy: offensive-zone starts"),
+    "twoway": ("Two-way", "Two-way", "Matchup: any line"),
+    "depth": ("Depth", "Sheltered", "Matchup: the opponents' depth lines"),
+}
+
+
+def matchup_roles(units, base, kind):
+    """Label lines (or pairs) by what they do best: the best defensive unit among the top ones takes the
+    opponents' top line, the best offensive one gets offensive-zone starts, and so on."""
+    if not units:
+        return
+    off = [u["gf60"] - base["gf5"] for u in units]
+    dfn = [base["ga5"] - u["ga60"] for u in units]
+    roles = [None] * len(units)
+    top = range(len(units) - 1) if len(units) > 2 else range(len(units))
+    sd = [i for i in top if dfn[i] > 0.05 and dfn[i] >= off[i]]
+    if sd:
+        roles[max(sd, key=lambda i: dfn[i])] = "shutdown"
+    sc = [i for i in top if roles[i] is None and off[i] > 0.05 and off[i] > dfn[i]]
+    if sc:
+        roles[max(sc, key=lambda i: off[i])] = "scoring"
+    for i in range(len(units)):
+        if roles[i] is None:
+            if off[i] + dfn[i] < -0.1:                       # clearly below average: kept away from the top lines
+                roles[i] = "depth"
+            elif off[i] - dfn[i] > 0.15 and i < len(units) - 1:
+                roles[i] = "scoring"
+            else:
+                roles[i] = "twoway"
+    for u, r in zip(units, roles):
+        f_label, d_label, use = ROLE[r]
+        u["role"] = d_label if kind == "d" else f_label
+        u["use"] = use.replace("depth lines", "depth lines") if kind == "f" else use

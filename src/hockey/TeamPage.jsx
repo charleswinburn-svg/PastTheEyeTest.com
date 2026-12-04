@@ -116,6 +116,8 @@ function Unit({ label, unit, kind, players, team, season, t, k, isDark }) {
       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
         <span style={{ fontSize: k.unitStat, fontWeight: 800, color: t.text, letterSpacing: "0.05em", textTransform: "uppercase" }}>
           {label} <span style={{ color: t.accent }}>· ~{fixed(unit.min, 1)} min/game</span>
+          {unit.role && <span title={unit.use} style={{ marginLeft: 8, padding: "1px 7px", borderRadius: 5, fontSize: k.chip, letterSpacing: "0.04em",
+                                                        color: t.text, border: `1px solid ${t.cardBorder}`, background: t.cardBg }}>{unit.role}</span>}
         </span>
         <span style={{ display: "inline-flex", gap: 10, alignItems: "center", fontSize: k.unitStat }}>{model}</span>
       </div>
@@ -128,7 +130,10 @@ function Unit({ label, unit, kind, players, team, season, t, k, isDark }) {
                                      k={row.length >= 4 ? { ...k, unitName: k.unitName * 0.86, chip: k.chip * 0.92 } : k} />)}
         </div>
       ))}
-      <div style={{ fontSize: k.chip + 1, color: t.textMuted, marginTop: 6 }}>{together}</div>
+      <div style={{ fontSize: k.chip + 1, color: t.textMuted, marginTop: 6, display: "flex", justifyContent: "space-between", gap: 10, flexWrap: "wrap" }}>
+        <span>{together}</span>
+        {unit.use && <span style={{ color: t.textSecondary, fontWeight: 700 }}>{unit.use}</span>}
+      </div>
     </div>
   );
 }
@@ -197,7 +202,7 @@ export default function TeamPage({ data, team, season, inProgress, wide }) {
       return (
         <div key={g.id} style={{ background: t.inputBg, border: `1px solid ${t.cardBorder}`, borderRadius: 10, padding: "9px 12px" }}>
           <div style={{ fontSize: k.unitStat, fontWeight: 800, color: t.text, letterSpacing: "0.05em", textTransform: "uppercase" }}>
-            {i === 0 ? "Starter" : "Backup"} <span style={{ color: t.accent }}>· ~{Math.round(g.share * 82)} of 82 starts ({Math.round(g.share * 100)}%)</span>
+            {i === 0 ? (g.share < 0.6 ? "1A" : "Starter") : (g.share > 0.4 ? "1B" : "Backup")} <span style={{ color: t.accent }}>· ~{Math.round(g.share * 82)} of 82 starts ({Math.round(g.share * 100)}%)</span>
           </div>
           <div style={{ marginTop: 10 }}><PlayerTile id={g.id} p={p} team={team} season={season} t={t} k={k} /></div>
         </div>
@@ -222,7 +227,7 @@ export default function TeamPage({ data, team, season, inProgress, wide }) {
           {(opt.pk || []).map((u, i) => <Unit key={"pk" + i} label={`Penalty kill ${i + 1}`} unit={u} kind="pk" players={players} team={team} season={season} t={t} k={k} isDark={isDark} />)}
           <div style={{ fontSize: k.chip + 1, color: t.textMuted, lineHeight: 1.5, marginTop: 4 }}>
             The team has averaged {fixed(td.pp_min / Math.max(td.gp, 1), 1)} power play and {fixed(td.pk_min / Math.max(td.gp, 1), 1)} penalty kill minutes a game.
-            Minutes per unit are typical league usage.
+            Minutes split them by how far apart the units are in quality.
           </div>
         </div>
       </Section>
@@ -257,8 +262,10 @@ export default function TeamPage({ data, team, season, inProgress, wide }) {
               ratings rest on few minutes, they lean on how his coach is using him now. Every line has one of the team's top
               four centers, D pairs pair a left and a right shot where the roster allows, and power plays have shooters on
               both sides. Units that already play together keep part of their real results.
-              {trees ? " Decision trees add what the mix of skills on a unit is worth." : ""} Minutes are what a unit in that
-              slot typically plays a night.
+              {trees ? " Decision trees add what the mix of skills on a unit is worth." : ""} Minutes add up to the team's own
+              5-on-5, power play and penalty kill time a game and follow its spread of skill: units well above the team's
+              average play more, so a team with even lines rolls them and one with a standout line leans on it. A shutdown
+              unit plays at least second-unit minutes, since it is out whenever the opponents' top line is.
               {out.length > 0 && <div style={{ marginTop: 6, color: t.text }}>
                 <b>Out lately:</b> {out.map(([id, d], i) => <span key={id}>{i ? ", " : ""}{players[String(id)].n}{outDate(d) ? ` (last played ${outDate(d)})` : ""}</span>)}
               </div>}
