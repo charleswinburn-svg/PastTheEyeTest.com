@@ -4,6 +4,7 @@ import { useTheme } from "./ThemeContext.jsx";
 import { pctHex, pctInk, readableOnCard } from "../ui/colorScale.js";
 import PercentileBoxes from "../ui/PercentileBoxes.jsx";
 import HEADSHOTS from "./headshotMap.json";
+import { CHRISTMAS, HolidayHeadshot, HolidayLogo, CardBorderLights } from "../holiday/Christmas.jsx";
 
 // ── Percentile colors ──
 // Built on the site-wide scale in src/ui/colorScale.js. `binColor` is smooth (it
@@ -484,7 +485,8 @@ export function getHeadshotUrl(playerId, px = 213) {
   }
   const id = String(playerId);
   const f = HEADSHOTS.f?.[id];
-  if (f) return `/fg-photos/${/^\d+$/.test(f) ? `nobg_small_${f}.png` : f}`;
+  // (650×650 "large" for the big holiday headers, which show the photo much bigger)
+  if (f) return `/fg-photos/${/^\d+$/.test(f) ? `nobg_${px > 300 ? "large" : "small"}_${f}.png` : f}`;
   const b = HEADSHOTS.b[id];
   if (b) {
     // "hash" | "hash_suffix" | "dir/hash[_suffix]"; the folder is normally the hash's first character
@@ -676,7 +678,7 @@ const HEADER_SIZES = {
 
 export function PlayerHeader({ name, team, teamId, season, playerId, subtitle, size = "lg", bgColor: bgOverride, logo: logoProp, flag = null }) {
   const S = HEADER_SIZES[size] || HEADER_SIZES.lg;
-  const headshot = getHeadshotUrl(playerId, S.px);
+  const headshot = getHeadshotUrl(playerId, CHRISTMAS ? 650 : S.px);
   const directLogo = logoProp !== undefined ? logoProp : getLogoUrl(team, teamId);
   const fallbackTeamId = useFallbackTeamId(playerId, logoProp === undefined && !directLogo);
   const logo = directLogo || (logoProp === undefined ? getLogoUrl(null, fallbackTeamId) : null);
@@ -687,6 +689,41 @@ export function PlayerHeader({ name, team, teamId, season, playerId, subtitle, s
   const subColor = light ? "rgba(0,0,0,0.6)" : "rgba(255,255,255,0.75)";
   const ringColor = light ? "rgba(0,0,0,0.2)" : "rgba(255,255,255,0.25)";
   const initColor = light ? "rgba(0,0,0,0.25)" : "rgba(255,255,255,0.2)";
+  const initials = name ? name.split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 2) : "";
+
+  // Christmas season: big headshot standing on the header's bottom edge, Santa hats on
+  // the player and the logo, lights around the logo and the card (src/holiday/Christmas.jsx).
+  if (CHRISTMAS) {
+    const [pt, , pb] = S.pad.split(" ").map(parseFloat);
+    return (
+      <div style={{
+        display: "flex", alignItems: "center", justifyContent: "space-between",
+        padding: S.pad, gap: S.gap, background: bgColor, position: "relative",
+      }}>
+        <CardBorderLights />
+        <div style={{ alignSelf: "flex-end", marginBottom: -pb, marginTop: -pt + 6, display: "flex", alignItems: "flex-end" }}>
+          <HolidayHeadshot key={headshot || "none"} src={headshot} height={Math.round(S.img * 1.75)} initials={initials} ring={ringColor}
+            hatColor={MLB_TEAM_PRIMARY[team] || bgOverride} hatTrim={MLB_TEAM_SECONDARY[team]} />
+        </div>
+        <div style={{ flex: 1, minWidth: 0, textAlign: "center" }}>
+          <div style={{ fontSize: S.name, fontWeight: 800, color: textColor, letterSpacing: "-0.02em", lineHeight: 1.1 }}>
+            {name}
+          </div>
+          <div style={{ fontSize: S.sub, color: subColor, marginTop: Math.round(S.sub * 0.5), letterSpacing: "0.05em", fontStyle: "italic", fontWeight: 600, textTransform: "uppercase" }}>
+            {subtitle || `${team ? `${team} | ` : ""}${season} Season`}
+          </div>
+        </div>
+        {logo ? (
+          <HolidayLogo src={logo} alt={team} size={S.logo} onError={e => { e.target.style.display = "none"; }}
+            hatColor={MLB_TEAM_PRIMARY[team] || bgOverride} hatTrim={MLB_TEAM_SECONDARY[team]} />
+        ) : (
+          <div style={{ width: S.logo, height: S.logo, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+            {flag ? <span style={{ fontSize: Math.round(S.logo * 0.62), lineHeight: 1 }}>{flag}</span> : null}
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div style={{

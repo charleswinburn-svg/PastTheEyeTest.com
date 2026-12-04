@@ -1,3 +1,4 @@
+import { useId } from "react";
 // ═══════════════════════════════════════════════════════════
 // BADGE DRAWINGS (viewBox 0 0 100 100, drawn in about 24..76). Full-colour illustrations: wood bats with grain and
 // grip tape, leather gloves with laces, pocket and webbing, baseballs with red stitching. Props:
@@ -16,25 +17,39 @@ function bez(p0, p1, p2, p3, t) {
 }
 
 // ── shared pieces ──
+// A baseball: two seams curving in from the edges (as on a real ball), each with a row of
+// V-shaped red stitches; small balls (or stitches={false}) keep bold seam lines only.
+const SEAM_RED = "#c8271f";
 export function Ball({ g, cx, cy, r, stitches = true }) {
-  const seam = s => [[cx + s * r * .66, cy - r * .74], [cx + s * r * .16, cy - r * .3], [cx + s * r * .16, cy + r * .3], [cx + s * r * .66, cy + r * .74]];
-  const sticks = [];
-  if (stitches && r >= 4) {
+  const seam = s => [[cx + s * r * .62, cy - r * .78], [cx + s * r * .12, cy - r * .32], [cx + s * r * .12, cy + r * .32], [cx + s * r * .62, cy + r * .78]];
+  const vs = [];
+  if (stitches && r >= 4.5) {
+    const n = Math.max(4, Math.min(9, Math.round(r * .75))), k = r * .17;
     for (const s of [-1, 1]) {
       const P = seam(s);
-      for (let i = 1; i < 8; i++) {
-        const t = i / 8, [x, y] = bez(...P, t), [x2, y2] = bez(...P, Math.min(1, t + .02));
-        const dx = x2 - x, dy = y2 - y, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, k = r * .16;
-        sticks.push(<line key={`${s}${i}`} x1={f(x - nx * k + dx / L * k * .6)} y1={f(y - ny * k + dy / L * k * .6)} x2={f(x + nx * k)} y2={f(y + ny * k)} stroke={RED} strokeWidth={f(r * .09)} strokeLinecap="round" />);
+      for (let i = 0; i < n; i++) {
+        const t = .1 + .8 * i / (n - 1), [x, y] = bez(...P, t), [x2, y2] = bez(...P, Math.min(1, t + .01));
+        const L = Math.hypot(x2 - x, y2 - y) || 1, ux = (x2 - x) / L, uy = (y2 - y) / L, nx = -uy, ny = ux;
+        vs.push(<path key={`${s}${i}`} d={`M${f(x + nx * k - ux * k * .6)} ${f(y + ny * k - uy * k * .6)} L${f(x)} ${f(y)} L${f(x - nx * k - ux * k * .6)} ${f(y - ny * k - uy * k * .6)}`}
+          fill="none" stroke={RED} strokeWidth={f(Math.max(.5, r * .075))} strokeLinecap="round" strokeLinejoin="round" />);
       }
     }
   }
+  const seamW = Math.max(.7, r * (vs.length ? .07 : .11));
+  const outline = Math.max(.8, r * .1);
+  const clip = `${g}bc${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   return (
     <g>
-      <circle cx={cx} cy={cy} r={r} fill={`url(#${g}ball)`} stroke={OL} strokeWidth={f(Math.max(.8, r * .1))} />
-      {[-1, 1].map(s => { const P = seam(s).map(p => p.map(f).join(" ")); return <path key={s} d={`M${P[0]} C${P[1]} ${P[2]} ${P[3]}`} fill="none" stroke={RED} strokeWidth={f(r * .07)} />; })}
-      {sticks}
-      <ellipse cx={f(cx - r * .35)} cy={f(cy - r * .4)} rx={f(r * .28)} ry={f(r * .16)} fill="#fff" opacity=".75" transform={`rotate(-30 ${f(cx - r * .35)} ${f(cy - r * .4)})`} />
+      <clipPath id={clip}><circle cx={cx} cy={cy} r={f(r - outline / 2)} /></clipPath>
+      <circle cx={cx} cy={cy} r={r} fill={`url(#${g}ball)`} />
+      {/* shine first, so it sits under the seams (white over red turned pink) */}
+      <ellipse cx={f(cx - r * .38)} cy={f(cy - r * .42)} rx={f(r * .24)} ry={f(r * .14)} fill="#fff" opacity=".8" transform={`rotate(-30 ${f(cx - r * .38)} ${f(cy - r * .42)})`} />
+      {/* seams and stitches stay inside the ball (the end stitches used to poke out) */}
+      <g clipPath={`url(#${clip})`}>
+        {[-1, 1].map(s => { const P = seam(s).map(p => p.map(f).join(" ")); return <path key={s} d={`M${P[0]} C${P[1]} ${P[2]} ${P[3]}`} fill="none" stroke={SEAM_RED} strokeWidth={f(seamW)} strokeLinecap="round" />; })}
+        {vs}
+      </g>
+      <circle cx={cx} cy={cy} r={r} fill="none" stroke={OL} strokeWidth={f(outline)} />
     </g>
   );
 }
@@ -341,14 +356,19 @@ export const ICONS = {
   ),
 
   // ── fielding ──
+  // Strike Stealer: a round catcher's mitt framing a pitch at the edge of the zone
   strike_stealer: ({ g, accent }) => (
     <g>
       <rect x="22" y="22" width="34" height="34" rx="1.5" fill="none" stroke={CREAM} strokeOpacity=".7" strokeWidth="1.4" strokeDasharray="3 2.2" />
-      <path d="M38 78 C26 74 22 62 25 51 C28 41 37 35 48 35 C61 35 72 44 72 57 C72 70 62 79 50 80 Z" fill={`url(#${g}dark)`} stroke={OL} strokeWidth="1.5" />
-      <path d="M33 72 C29 66 29 57 33 51 C37 45 44 42 51 42 C61 42 66 50 66 58 C66 67 59 73 50 74 Z" fill={`url(#${g}leather)`} stroke={OL} strokeWidth="1" />
-      {Array.from({ length: 16 }, (_, i) => { const a = (200 + i * 15) * Math.PI / 180; return <path key={i} d={`M${f(48.5 + 23.5 * Math.cos(a))} ${f(57 + 21.5 * Math.sin(a))} l1.2 1.2`} stroke={CREAM} strokeWidth="1.2" strokeLinecap="round" />; })}
-      <ellipse cx="50" cy="58" rx="8.5" ry="7" fill="#5e2f0e" opacity=".45" />
-      <Ball g={g} cx={52} cy={53} r={7.5} />
+      <circle cx="51" cy="57" r="21" fill={`url(#${g}dark)`} stroke={OL} strokeWidth="1.5" />
+      {Array.from({ length: 18 }, (_, i) => {
+        const a = (i * 20 - 80) * Math.PI / 180, x = 51 + 21 * Math.cos(a), y = 57 + 21 * Math.sin(a);
+        return <path key={i} d={`M${f(x - 1.1 * Math.cos(a + .7))} ${f(y - 1.1 * Math.sin(a + .7))} L${f(x + 1.1 * Math.cos(a + .7))} ${f(y + 1.1 * Math.sin(a + .7))}`} stroke={CREAM} strokeWidth="1.2" strokeLinecap="round" />;
+      })}
+      <circle cx="51" cy="57" r="14.5" fill={`url(#${g}leather)`} stroke={OL} strokeWidth="1.1" />
+      <circle cx="51" cy="58" r="8.5" fill="#5e2f0e" opacity=".4" />
+      <path d="M40 50 C43 45 47 43 51 43" stroke="#fff" strokeOpacity=".25" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+      <Ball g={g} cx={52} cy={55} r={7.5} />
       <path d="M22 30 L28 22" stroke={accent} strokeWidth="2.4" strokeLinecap="round" />
       <path d="M22 22 L22 30 L30 30" stroke={accent} strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" transform="rotate(180 26 26)" />
     </g>
