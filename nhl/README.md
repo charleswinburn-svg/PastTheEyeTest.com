@@ -116,12 +116,16 @@ Lines pages:
   (power play adjusted for who shot, penalty kill adjusted for who was in goal), and team GSAx.
 - **Every unit that played together**: 5v5 forward lines and D pairs, five-man power play units and
   four-man penalty kill units, with ice time, goals and expected goals for and against.
-- **An optimal lineup** from the players who dressed in the team's last 10 games: four lines, three
-  pairs, two goalies, two power play and two penalty kill units, with typical minutes per game for
-  each slot (measured from real usage). Each unit is scored by a model fitted on how real units did,
-  with the players' previous-season ratings as inputs. The run compares a straight sum of ratings,
-  gradient-boosted decision trees on the unit's skill mix, and a blend, on seasons each model has not
-  seen, and uses the best. The log shows the comparison (`unit model f xgf60: … using …`).
+- **An optimal lineup** from the players in the lineup for at least 2 of the team's last 4 games: four
+  lines, three pairs, two goalies, two power play and two penalty kill units, with typical minutes per
+  game for each slot (measured from real usage), and an "out lately" note for good players who are
+  missing (injured or scratched). How players are valued and units built is described at the top of
+  `nhl/lineup.py`: every part of a player's ratings in goals per 60 (offense, defense, finishing, setup,
+  penalties, faceoffs, power play, penalty kill), blended with his current deployment when his ratings
+  rest on few minutes; real results for units that already play together; one of the team's top four
+  centers on every line; left and right shots on D pairs and power plays. Decision trees on each unit's
+  skill mix, and the handedness and no-center effects, are tested on seasons the ratings did not see
+  and only used when they predict better. The log prints those tests and what a faceoff win is worth.
 
 The first run builds every season (a few extra minutes); after that only the current season is
 rebuilt. If this step fails, the log says `WARNING team pages not rebuilt` and everything else

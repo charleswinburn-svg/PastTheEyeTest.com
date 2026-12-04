@@ -82,7 +82,7 @@ const pct = (a, b) => (a + b > 0 ? (a / (a + b)) * 100 : null);
 
 // ── one suggested unit: who, the model's view, typical minutes, and how they have really done together ──
 function Unit({ label, unit, kind, players, team, season, t, k, isDark }) {
-  const xgfPct = unit.xgf60 != null && unit.xga60 != null ? pct(unit.xgf60, unit.xga60) : null;
+  const xgfPct = unit.gf60 != null && unit.ga60 != null ? pct(unit.gf60, unit.ga60) : null;
   const a = unit.actual;
   const stat = (name, value, title) => (
     <span title={title} style={{ whiteSpace: "nowrap" }}>
@@ -90,14 +90,14 @@ function Unit({ label, unit, kind, players, team, season, t, k, isDark }) {
     </span>
   );
   let model;
-  if (kind === "pp") model = stat("Exp. xGF/60", fixed(unit.xgf60, 2), "The model's expected goals for per 60 minutes on the power play.");
-  else if (kind === "pk") model = stat("Exp. xGA/60", fixed(unit.xga60, 2), "The model's expected goals against per 60 minutes shorthanded.");
+  if (kind === "pp") model = stat("Exp. GF/60", fixed(unit.gf60, 2), "Expected goals for per 60 minutes on the power play: chances, finishing, setup and faceoffs.");
+  else if (kind === "pk") model = stat("Exp. GA/60", fixed(unit.ga60, 2), "Expected goals against per 60 minutes shorthanded, including faceoffs.");
   else model = <>
-    {stat("Exp. xGF/60", fixed(unit.xgf60, 2), "The model's expected goals for per 60 minutes at 5-on-5.")}
-    {stat("xGA/60", fixed(unit.xga60, 2), "The model's expected goals against per 60 minutes at 5-on-5.")}
+    {stat("Exp. GF/60", fixed(unit.gf60, 2), "Expected goals for per 60 minutes at 5-on-5: chances, finishing, setup, penalties drawn and faceoffs.")}
+    {stat("GA/60", fixed(unit.ga60, 2), "Expected goals against per 60 minutes at 5-on-5.")}
     {xgfPct != null && <span style={{ whiteSpace: "nowrap", padding: "1px 7px", borderRadius: 5, fontWeight: 800,
       background: `rgb(${spectrumRgb(50 + (xgfPct - 50) * 4, isDark).join(",")})`, color: inkOn(spectrumRgb(50 + (xgfPct - 50) * 4, isDark)) }}
-      title="Expected share of 5-on-5 expected goals.">{fixed(xgfPct, 1)}%</span>}
+      title="Expected share of the goals at 5-on-5.">{fixed(xgfPct, 1)}%</span>}
   </>;
   // How this exact unit has really done together this season. Shares are only shown after ten
   // minutes together; before that one shot swings them from 0% to 100%.
@@ -167,7 +167,7 @@ function PlayerTile({ id, p, team, season, t, k }) {
   );
 }
 
-const MODEL_WORDS = { linear: "the sum of the players' ratings", trees: "decision trees on the unit's skill mix", blend: "a blend of decision trees and the players' ratings" };
+
 
 export default function TeamPage({ data, team, season, inProgress, wide }) {
   const { theme: t, isDark } = useTheme();
@@ -183,7 +183,9 @@ export default function TeamPage({ data, team, season, inProgress, wide }) {
   const rec = td.record;                                    // [W, L, OTL, points]
   const subtitle = rec ? `${seasonText} | ${rec[0]}-${rec[1]}-${rec[2]} | ${rec[3]} PTS` : `${seasonText} | ${td.gp} GP`;
   const opt = td.optimal || {};
-  const usedWord = kind => MODEL_WORDS[data.model?.[`${kind}_xgf60`]?.used || data.model?.[`${kind}_xga60`]?.used] || MODEL_WORDS.linear;
+  const trees = data.model?.f_trees?.used || data.model?.d_trees?.used;
+  const out = (opt.out || []).filter(([id]) => players[String(id)]);
+  const outDate = d => (d ? new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : null);
 
   const face = (wide, ref) => {
     const k = wide ? SIZES.wide : SIZES.narrow, width = k.width;
@@ -250,8 +252,16 @@ export default function TeamPage({ data, team, season, inProgress, wide }) {
           <div>
             <div style={{ fontSize: k.section + 2, fontWeight: 800, color: t.text, letterSpacing: "0.07em", textTransform: "uppercase" }}>Optimal lineup</div>
             <div style={{ fontSize: k.chip + 1.5, color: t.textMuted, margin: "4px 0 14px", lineHeight: 1.5 }}>
-              From the players who dressed in the team's last {data.last_games} games. Lines and pairs are scored with {usedWord("f")};
-              power play and penalty kill units with {usedWord("pp")}. Minutes are what a line in that slot typically plays a night.
+              From the players in the lineup for at least 2 of the team's last 4 games. Each player counts everything in his
+              ratings: 5-on-5 offense and defense, finishing, setup, penalties, faceoffs, power play and penalty kill. When his
+              ratings rest on few minutes, they lean on how his coach is using him now. Every line has one of the team's top
+              four centers, D pairs pair a left and a right shot where the roster allows, and power plays have shooters on
+              both sides. Units that already play together keep part of their real results.
+              {trees ? " Decision trees add what the mix of skills on a unit is worth." : ""} Minutes are what a unit in that
+              slot typically plays a night.
+              {out.length > 0 && <div style={{ marginTop: 6, color: t.text }}>
+                <b>Out lately:</b> {out.map(([id, d], i) => <span key={id}>{i ? ", " : ""}{players[String(id)].n}{outDate(d) ? ` (last played ${outDate(d)})` : ""}</span>)}
+              </div>}
             </div>
             {wide ? (
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: 28, alignItems: "start" }}>{fiveOnFive}{special}</div>

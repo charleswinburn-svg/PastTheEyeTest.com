@@ -14,14 +14,14 @@ For every team in a season this builds:
              kill units from the players who dressed in the team's last ten games, with a typical
              share of ice time for each.
 
-How the optimal units are chosen. A unit's value is predicted from its players' ratings. Two
-models are fitted on how real units performed: a straight sum of the players' isolated ratings,
-and gradient-boosted decision trees on the unit's mix of skills (best finisher, best passer,
-weakest defender, centres, handedness and so on), which can reward combinations that work
-better together than their parts. Both are trained on the previous season's ratings and judged
-on how well they predict units in seasons they have not seen; the better one, or a blend, is
-used. Units are then searched for the arrangement that gives the most expected goal difference
-over a typical night's ice time.
+How the optimal units are chosen: see nhl/lineup.py. In short, every player is valued in goals per 60
+from every part of his ratings (5v5 offense and defense, finishing, setup, penalties, faceoffs, power
+play, penalty kill), blended with his current deployment when his ratings rest on few minutes; units
+that already play together keep part of their real results; every line gets one of the team's top four
+centers, D pairs a left and a right shot where the roster allows, and power plays shooters of both hands.
+Skill-matching effects (no center, same-handed units) and gradient-boosted decision trees on the unit's
+skill mix are tested on real units in seasons the ratings did not see, and only count when they predict.
+A faceoff win's worth is measured from the data (expected goals over the next 20 seconds).
 
 Expected goals here are `xg_final` from the xG model (one value per unblocked shot).
 """
@@ -36,12 +36,11 @@ import pandas as pd
 from .nbrun import log
 
 F_POS = {"C", "L", "R"}
-LAST_GAMES = 10                     # the roster for the optimal lineup: who dressed in this many recent games
+LAST_GAMES = 10                     # the roster for the optimal lineup: who dressed in this many recent games (nhl/lineup.py)
 UNIT_SIZE = {"f": 3, "d": 2, "pp": 5, "pk": 4}
 MIN_TRAIN_MIN = {"f": 20, "d": 30, "pp": 8, "pk": 8}       # minutes together for a unit to be used in training
 MIN_LIST_MIN = {"f": 5, "d": 5, "pp": 2, "pk": 2}          # minutes together for a unit to be listed
 LIST_MAX = {"f": 40, "d": 24, "pp": 20, "pk": 20}
-NO_CENTRE_PENALTY = 0.25           # expected goals per 60 taken off a forward line with no natural centre
 
 
 def _num(x, d=3):
@@ -101,7 +100,8 @@ def season_tables(D, y, xg_all, pos, ratings, gratings):
     m = m[m.stint.notna() & (m.start_gs < m.game_seconds)]
     m["stint"] = m.stint.astype("int64")
     side = m.is_home.map({1: "h", 0: "a"})
-    for col in ("xg", "sxg", "gxg", "is_goal"):
+    m["n"] = m.xg_final.notna().astype(int)
+    for col in ("xg", "sxg", "gxg", "is_goal", "n"):
         piv = m.assign(side=side).pivot_table(index="stint", columns="side", values=col, aggfunc="sum", fill_value=0)
         for s in ("h", "a"):
             st[f"{col}_{s}"] = piv[s].reindex(st.stint).fillna(0).values if s in piv else 0.0
@@ -196,6 +196,17 @@ def season_tables(D, y, xg_all, pos, ratings, gratings):
     t["pen_drawn"] = pen.groupby("drawn_by").n.sum()
     t = t.fillna(0)
     t.attrs["record"] = records(D, games)
+    # league baselines: expected goals per 60 for a team at 5v5, on the power play and shorthanded,
+    # and how much faster teams shoot on the power play than overall
+    s5 = st[st.state == "5v5"]
+    pp_parts = [(st[st.state == s_][f"xg_{side}"].sum(), st[st.state == s_][f"n_{side}"].sum(), st[st.state == s_].seconds.sum())
+                for s_, side in (("home_pp", "h"), ("away_pp", "a"))]
+    pp_xg, pp_n, pp_s = (sum(x[k] for x in pp_parts) for k in range(3))
+    all_rate = (st.n_h.sum() + st.n_a.sum()) / (2 * st.seconds.sum()) * 3600
+    t.attrs["base"] = {"gf5": float((s5.xg_h.sum() + s5.xg_a.sum()) / (2 * s5.seconds.sum()) * 3600),
+                       "pp_gf": float(pp_xg / pp_s * 3600), "kpp": float((pp_n / pp_s * 3600) / all_rate)}
+    t.attrs["base"]["ga5"] = t.attrs["base"]["gf5"]
+    t.attrs["base"]["pk_ga"] = t.attrs["base"]["pp_gf"]
     return units, t, st
 
 
@@ -219,6 +230,55 @@ def records(D, games):
         rec.setdefault(win, [0, 0, 0])[0] += 1
         rec.setdefault(lose, [0, 0, 0])[2 if extra else 1] += 1
     return {t: [w, l, o, 2 * w + o] for t, (w, l, o) in rec.items()}
+
+
+def faceoff_value(D, seasons, xg_all, window=20):
+    """Expected goals a faceoff win is worth: the winning team's expected goals minus the losing team's
+    over the next `window` seconds, win against loss. Returns half that swing per situation (the value
+    of a win, or the cost of a loss, against a 50% faceoff man): "ev", "pp" (taken by the power play
+    team) and "pk" (taken by the shorthanded team)."""
+    diffs = {"ev": [], "pp": [], "pk": []}
+    for y in seasons:
+        ev = pd.read_csv(D / f"events_{y}.csv", usecols=["game_id", "event", "game_seconds", "is_home", "strength"], low_memory=False)
+        fo = ev[(ev.event == "faceoff") & ev.game_seconds.notna()].copy()
+        sh = pd.read_csv(D / f"shots_{y}.csv", usecols=["game_id", "event_id", "game_seconds", "is_home"])
+        sh = sh.merge(xg_all, on=["game_id", "event_id"], how="inner").dropna(subset=["game_seconds"])
+        sh["sign"] = np.where(sh.is_home == 1, 1.0, -1.0)
+        sh_g = {g: (d.game_seconds.to_numpy(), (d.xg_final * d.sign).to_numpy()) for g, d in sh.groupby("game_id")}
+        for g, d in fo.groupby("game_id"):
+            if g not in sh_g:
+                continue
+            ts, val = sh_g[g]
+            order = np.argsort(ts)
+            ts, val = ts[order], np.concatenate([[0.0], np.cumsum(val[order])])
+            t0 = d.game_seconds.to_numpy()
+            # home-minus-away expected goals in (t0, t0 + window], never past the end of the period
+            t1 = np.minimum(t0 + window, (np.floor(t0 / 1200) + 1) * 1200)
+            net = val[np.searchsorted(ts, t1, "right")] - val[np.searchsorted(ts, t0, "right")]
+            winner_home = d.is_home.to_numpy() == 1
+            net_winner = np.where(winner_home, net, -net)
+            for st_, nw in zip(d.strength.astype(str), net_winner):
+                try:
+                    a, b = (int(x) for x in st_.split("v"))
+                except ValueError:
+                    continue
+                if a == b:
+                    diffs["ev"].append(nw)
+                elif a > b:
+                    diffs["pp"].append(nw)          # the power play team won it
+                else:
+                    diffs["pk"].append(nw)          # the shorthanded team won it
+    out = {}
+    pp_won, pk_won = np.array(diffs["pp"]), np.array(diffs["pk"])
+    # on special teams the two sides are different, so compare a power play win with a power play loss
+    out["ev"] = float(np.mean(diffs["ev"])) if diffs["ev"] else 0.0
+    if len(pp_won) and len(pk_won):
+        swing = np.mean(pp_won) + np.mean(pk_won)     # PP team: (after a win) minus (after a loss)
+        out["pp"] = out["pk"] = float(swing / 2)
+    else:
+        out["pp"] = out["pk"] = out["ev"]
+    out["n"] = {k: len(v_) for k, v_ in diffs.items()}
+    return out
 
 
 # ════════════════════════════════════════════════════════════
@@ -256,8 +316,6 @@ def typical_usage(D, seasons, done):
 # UNIT MODELS
 # ════════════════════════════════════════════════════════════
 RCOLS = ["off", "def", "pp", "pk", "shoot", "setup", "fin", "play"]
-LINEAR = {"f": ["off_sum", "def_sum"], "d": ["off_sum", "def_sum"], "pp": ["pp_sum", "off_sum"], "pk": ["pk_sum", "def_sum"]}
-TARGETS = {"f": ["xgf60", "xga60"], "d": ["xgf60", "xga60"], "pp": ["xgf60"], "pk": ["xga60"]}
 
 
 def player_matrix(ratings, y, info, fo):
@@ -305,196 +363,91 @@ def unit_features(kind, M, combos):
     return pd.DataFrame(f)
 
 
-class UnitModel:
-    """Predicts a unit's xGF/60 or xGA/60 from its features: linear, trees, or a blend of both."""
-
-    def __init__(self, kind, target):
-        self.kind, self.target, self.used, self.scores = kind, target, "linear", {}
-        self.lin = self.tree = None
-        self.mean = 0.0
-
-    @staticmethod
-    def _r2(y, p, w):
-        mu = np.average(y, weights=w)
-        return 1 - np.sum(w * (y - p) ** 2) / np.sum(w * (y - mu) ** 2)
-
-    def _fit_pair(self, X, y, w):
-        from sklearn.ensemble import HistGradientBoostingRegressor
-        from sklearn.linear_model import LinearRegression
-        lin = LinearRegression().fit(X[LINEAR[self.kind]].fillna(0), y, sample_weight=w)
-        tree = HistGradientBoostingRegressor(max_depth=3, learning_rate=0.05, max_iter=250, min_samples_leaf=30,
-                                             l2_regularization=1.0, random_state=0).fit(X, y, sample_weight=w)
-        return lin, tree
-
-    def _predict_all(self, lin, tree, X):
-        a = lin.predict(X[LINEAR[self.kind]].fillna(0))
-        b = tree.predict(X)
-        return {"linear": a, "trees": b, "blend": 0.5 * (a + b)}
-
-    def fit(self, X, y, w, season):
-        """Judge the three options leaving one season out at a time, then fit the winner on everything."""
-        self.mean = float(np.average(y, weights=w))
-        pred = {k: np.full(len(y), np.nan) for k in ("linear", "trees", "blend")}
-        for s in np.unique(season):
-            tr, te = season != s, season == s
-            if tr.sum() < 50 or te.sum() < 5:
-                continue
-            lin, tree = self._fit_pair(X[tr], y[tr], w[tr])
-            for k, v in self._predict_all(lin, tree, X[te]).items():
-                pred[k][te] = v
-        ok = ~np.isnan(pred["linear"])
-        if ok.sum() >= 30:
-            self.scores = {k: round(float(self._r2(y[ok], v[ok], w[ok])), 4) for k, v in pred.items()}
-            self.used = max(self.scores, key=self.scores.get)
-        self.lin, self.tree = self._fit_pair(X, y, w)
-        return self
-
-    def predict(self, X):
-        return self._predict_all(self.lin, self.tree, X)[self.used]
-
-
-def train_models(D, seasons, latest, info, units_by_season, ratings, fo_by_season):
-    """Models for every unit kind and target, trained on completed seasons with the previous season's ratings."""
-    rows = {k: [] for k in UNIT_SIZE}
+def train_adjustments(seasons, latest, info, units_by_season, tables, ratings, fo_by_season):
+    """What real units did beyond the sum of their players' ratings (from the season before, so the
+    ratings never saw these games). Returns skill-matching adjustments that the data supports, a
+    decision-tree synergy model if it predicts held-out seasons better than nothing, and notes."""
+    from sklearn.ensemble import HistGradientBoostingRegressor
+    from .lineup import rating_rates
+    data = {"f": [], "d": [], "pp": []}
     for y in seasons:
-        if y == latest or (y - 1) not in seasons or y not in units_by_season:
+        if y == latest or (y - 1) not in set(ratings.season) or y not in units_by_season:
             continue
+        prev = ratings[ratings.season == y - 1].drop_duplicates("player_id").set_index("player_id")
+        rr = rating_rates(prev)
         M = player_matrix(ratings, y - 1, info, fo_by_season.get(y - 1))
         row_of = {pid: i for i, pid in enumerate(M.index)}
         u = units_by_season[y]
-        for kind in UNIT_SIZE:
+        for kind in ("f", "d", "pp"):
             part = u[(u.kind == kind) & (u.sec >= MIN_TRAIN_MIN[kind] * 60)]
-            part = part[part.ids.map(lambda t: all(i in row_of for i in t))]
+            part = part[part.ids.map(lambda t_: all(i in row_of for i in t_))]
             if part.empty:
                 continue
-            combos = np.array([[row_of[i] for i in t] for t in part.ids])
-            X = unit_features(kind, M, combos)
-            X["xgf60"] = (part.xgf / part.sec * 3600).to_numpy()
-            X["xga60"] = (part.xga / part.sec * 3600).to_numpy()
-            X["w"] = np.minimum(part.sec.to_numpy() / 60, 300)
+            X = unit_features(kind, M, np.array([[row_of[i] for i in t_] for t_ in part.ids]))
+            mins = part.sec.to_numpy() / 60
+            if kind == "pp":
+                pred = np.array([rr.reindex(list(t_))["pp60"].fillna(0).sum() for t_ in part.ids])
+                X["resid"] = part.xgf.to_numpy() / mins * 60 - pred
+            else:
+                pred = np.array([rr.reindex(list(t_))[["off60", "def60"]].fillna(0).to_numpy().sum() for t_ in part.ids])
+                X["resid"] = (part.xgf - part.xga).to_numpy() / mins * 60 - pred
+            X["w"] = np.minimum(mins, 300)
             X["season"] = y
-            rows[kind].append(X)
-    models = {}
-    for kind, parts in rows.items():
+            X["no_c"] = [not any(info.position.get(i) == "C" for i in t_) for t_ in part.ids]
+            # one shot hand among the forwards (for a D pair: both the same hand)
+            X["same_hand"] = [len({info.shoots_catches.get(i) for i in t_ if (kind == "d" or info.position.get(i) != "D")}) == 1
+                              for t_ in part.ids]
+            data[kind].append(X)
+    adjust, synergy, notes = {}, {}, {}
+
+    def group_effect(df, flag):
+        a, b = df[df[flag]], df[~df[flag]]
+        if len(a) < 15 or len(b) < 15:
+            return 0.0, None
+        ma, mb = np.average(a.resid, weights=a.w), np.average(b.resid, weights=b.w)
+        va = np.average((a.resid - ma) ** 2, weights=a.w) / max(len(a) - 1, 1)
+        vb = np.average((b.resid - mb) ** 2, weights=b.w) / max(len(b) - 1, 1)
+        est, se = ma - mb, np.sqrt(va + vb)
+        return (float(est) if abs(est) > 2 * se else 0.0), {"effect": round(float(est), 3), "se": round(float(se), 3)}
+
+    for kind, parts in data.items():
         if not parts:
             continue
-        data = pd.concat(parts, ignore_index=True)
-        feats = [c for c in data.columns if c not in ("xgf60", "xga60", "w", "season")]
-        for target in TARGETS[kind]:
-            m = UnitModel(kind, target).fit(data[feats], data[target].to_numpy(), data.w.to_numpy(), data.season.to_numpy())
-            m.n, m.features = len(data), feats
-            models[(kind, target)] = m
-            log(f"  unit model {kind} {target}: {len(data):,} units; held-out R² {m.scores or 'n/a'}; using {m.used}")
-    return models
+        df = pd.concat(parts, ignore_index=True)
+        for flag in (("no_c", "same_hand") if kind == "f" else ("same_hand",)):
+            eff, note = group_effect(df, flag)
+            adjust[f"{kind}_{flag}"] = eff
+            notes[f"{kind}_{flag}"] = note
+        if kind == "pp":
+            continue
+        feats = [c for c in df.columns if c not in ("resid", "w", "season", "no_c", "same_hand")]
+        pred = np.full(len(df), np.nan)
+        for s_ in df.season.unique():
+            tr, te = df.season != s_, df.season == s_
+            if tr.sum() < 50 or te.sum() < 5:
+                continue
+            m = HistGradientBoostingRegressor(max_depth=3, learning_rate=0.05, max_iter=200, min_samples_leaf=30,
+                                              l2_regularization=1.0, random_state=0).fit(df.loc[tr, feats], df.resid[tr], sample_weight=df.w[tr])
+            pred[te.to_numpy()] = m.predict(df.loc[te, feats])
+        ok = ~np.isnan(pred)
+        r2 = None
+        if ok.sum() >= 30:
+            y_, w_ = df.resid.to_numpy()[ok], df.w.to_numpy()[ok]
+            r2 = float(1 - np.sum(w_ * (y_ - pred[ok]) ** 2) / np.sum(w_ * y_ ** 2))
+        used = r2 is not None and r2 > 0.005
+        if used:
+            synergy[kind] = (HistGradientBoostingRegressor(max_depth=3, learning_rate=0.05, max_iter=200, min_samples_leaf=30,
+                                                           l2_regularization=1.0, random_state=0)
+                             .fit(df[feats], df.resid, sample_weight=df.w), feats)
+        notes[f"{kind}_trees"] = {"units": int(len(df)), "r2": None if r2 is None else round(r2, 4), "used": bool(used)}
+        log(f"  {kind}: {len(df):,} units; decision-tree synergy held-out R² {r2 if r2 is None else round(r2, 4)} "
+            f"({'used' if used else 'not used'}); checks {[(k_, notes[k_]) for k_ in notes if k_.startswith(kind + '_') and not k_.endswith('trees')]}")
+    return adjust, synergy, notes
 
 
 # ════════════════════════════════════════════════════════════
 # OPTIMAL LINEUP
 # ════════════════════════════════════════════════════════════
-def _beam(cands, values, slots, weights, beam=400):
-    """Pick `slots` disjoint units maximising sum(weight * value). `cands` are tuples of player rows."""
-    masks = [sum(1 << i for i in c) for c in cands]
-    order = np.argsort(-values)
-    states = [(0.0, 0, ())]
-    for s in range(slots):
-        nxt = []
-        for score, used, chosen in states:
-            n_added = 0
-            for j in order:
-                if masks[j] & used:
-                    continue
-                nxt.append((score + weights[s] * values[j], used | masks[j], chosen + (j,)))
-                n_added += 1
-                if n_added >= beam:
-                    break
-        if not nxt:
-            break
-        nxt.sort(key=lambda x: -x[0])
-        states = nxt[:beam]
-    best = states[0][2]
-    return sorted(best, key=lambda j: -values[j])           # best unit to the slot with the most ice time
-
-
-def optimal_lineup(team, roster, M, models, typical):
-    """roster: {"F": [ids], "D": [ids], "G": [(id, impact)]}; M: player matrix of the season."""
-    row_of = {pid: i for i, pid in enumerate(M.index)}
-    out = {}
-
-    def predict(kind, combos):
-        X = unit_features(kind, M, combos)
-        res = {}
-        for target in TARGETS[kind]:
-            m = models.get((kind, target))
-            res[target] = m.predict(X) if m is not None else np.full(len(combos), np.nan)
-        return res
-
-    def choose(kind, pool, slots, weights, k, rule=None):
-        ids = [p for p in pool if p in row_of]
-        if len(ids) < k:
-            return []
-        cands = [c for c in itertools.combinations([row_of[p] for p in ids], k) if rule is None or rule(c)]
-        if not cands:
-            return []
-        combos = np.array(cands)
-        pr = predict(kind, combos)
-        if kind in ("f", "d"):
-            value = pr["xgf60"] - pr["xga60"]
-        elif kind == "pp":
-            value = pr["xgf60"].copy()
-        else:
-            value = -pr["xga60"]
-        if kind == "f":
-            n_c = int(M["isC"].iloc[[row_of[p] for p in ids]].sum())
-            if n_c >= slots:
-                value = value - NO_CENTRE_PENALTY * (M["isC"].to_numpy()[combos].sum(axis=1) == 0)
-        value = np.nan_to_num(value, nan=-9)
-        picked = _beam(cands, value, min(slots, len(ids) // k), weights)
-        units = []
-        for slot, j in enumerate(picked):
-            u = {"ids": [int(M.index[i]) for i in cands[j]], "min": weights[slot]}
-            for target, arr in pr.items():
-                u[target] = _num(arr[j], 3)
-            units.append(u)
-        return units
-
-    out["f"] = choose("f", roster["F"], 4, typical["f"], 3)
-    out["d"] = choose("d", roster["D"], 3, typical["d"], 2)
-    dressed = [i for u in out["f"] + out["d"] for i in u["ids"]]
-    isD = M["isD"].to_numpy()
-    out["pp"] = choose("pp", dressed, 2, typical["pp"], 5, rule=lambda c: 1 <= isD[list(c)].sum() <= 2)
-    # forwards from the first power play unit rest on the penalty kill, as coaches do
-    pp1_f = {i for i in (out["pp"][0]["ids"] if out["pp"] else []) if M["isD"].iloc[row_of[i]] == 0}
-    out["pk"] = choose("pk", [i for i in dressed if i not in pp1_f], 2, typical["pk"], 4,
-                       rule=lambda c: isD[list(c)].sum() == 2)
-    goalies = sorted(roster["G"], key=lambda g: -(g[1] if g[1] is not None and np.isfinite(g[1]) else -9))[:2]
-    share = typical["starter_share"]
-    out["g"] = [{"id": int(gid), "share": round(share if i == 0 else 1 - share, 3)} for i, (gid, _) in enumerate(goalies)]
-    return out
-
-
-def recent_roster(D, y, info, gratings):
-    """Who dressed for each team in its last LAST_GAMES games (at least twice when that leaves enough)."""
-    toi = pd.read_csv(D / f"toi_{y}.csv", usecols=["game_id", "player_id", "pos", "team", "toi_all"])
-    toi = toi[toi.toi_all > 0]
-    g = gratings[gratings.season == y].drop_duplicates("goalie_id").set_index("goalie_id")
-    imp = g.get("impact_3y", pd.Series(dtype=float))
-    out = {}
-    for team, d in toi.groupby("team"):
-        last = sorted(d.game_id.unique())[-LAST_GAMES:]
-        n = d[d.game_id.isin(last)].groupby("player_id").size()
-        pos = info.position.reindex(n.index)
-        sets = {}
-        for key, test in (("F", pos.isin(F_POS)), ("D", pos == "D"), ("G", pos == "G")):
-            need = {"F": 12, "D": 6, "G": 2}[key]
-            two = n[test & (n >= 2)].index.tolist()
-            sets[key] = two if len(two) >= need else n[test].index.tolist()
-        sets["G"] = [(int(i), _num(imp.get(i), 4)) for i in sets["G"]]
-        sets["F"] = [int(i) for i in sets["F"]]
-        sets["D"] = [int(i) for i in sets["D"]]
-        out[team] = sets
-    return out
-
-
 # ════════════════════════════════════════════════════════════
 # BUILD
 # ════════════════════════════════════════════════════════════
@@ -534,8 +487,12 @@ def build_all(D, seasons_to_write, every_season_list, log_prefix=""):
         fo_by_season[y] = _faceoffs(D, y)[0]
         log(f"{log_prefix}team tables {y}: {len(t)} teams, {len(u):,} units")
     typical = typical_usage(D, list(tables), done)
-    models = train_models(D, list(tables), latest, info, units_by_season, ratings, fo_by_season)
-    model_note = {f"{k}_{tg}": {"used": m.used, "r2": m.scores, "units": m.n} for (k, tg), m in models.items()}
+    adjust, synergy_models, model_note = train_adjustments(list(tables), latest, info, units_by_season, tables,
+                                                           ratings, fo_by_season)
+    fo_value = faceoff_value(D, list(tables), xg_all)
+    model_note["faceoff_win_xg"] = {k: (round(v_, 4) if isinstance(v_, float) else v_) for k, v_ in fo_value.items()}
+    log(f"{log_prefix}a faceoff win is worth {fo_value['ev']:.4f} xG at even strength, {fo_value['pp']:.4f} on special teams "
+        f"({fo_value['n']})")
 
     out = {}
     for y in seasons_to_write:
@@ -544,6 +501,29 @@ def build_all(D, seasons_to_write, every_season_list, log_prefix=""):
         t, u = tables[y], units_by_season[y]
         M = player_matrix(ratings, y, info, fo_by_season[y])
         fo_counts = _faceoffs(D, y)[1]
+        from . import lineup as LU
+        toi = pd.read_csv(D / f"toi_{y}.csv", usecols=["game_id", "game_date", "player_id", "team", "toi_all", "toi_5v5", "toi_pp", "toi_pk"])
+        last_played = toi[toi.toi_all > 0].groupby(["team", "player_id"]).game_date.max()
+        usage, dressed = LU.recent_usage(toi, info)
+        base = t.attrs["base"]
+        fo_shr, fo_n = _faceoffs(D, y)
+        toi_min = toi.groupby("player_id").toi_all.sum() / 60
+        values, dep_fit = LU.build_values(ratings[ratings.season == y], gratings[gratings.season == y], usage, base["kpp"],
+                                          fo_shr, fo_n, toi_min, fo_value)
+        gvalues = LU.goalie_values(gratings[gratings.season == y], toi, usage)
+        row_of = {pid: i for i, pid in enumerate(M.index)}
+
+        def synergy(kind, groups, M=M, row_of=row_of):
+            model = synergy_models.get(kind)
+            if model is None:
+                return np.zeros(len(groups))
+            tree, feats = model
+            ok = [all(i in row_of for i in g_) for g_ in groups]
+            out = np.zeros(len(groups))
+            if any(ok):
+                combos = np.array([[row_of[i] for i in g_] for g_, k_ in zip(groups, ok) if k_])
+                out[np.array(ok)] = tree.predict(unit_features(kind, M, combos)[feats])
+            return out
 
         stats = {}
         for key, fn, higher in STATS:
@@ -551,7 +531,6 @@ def build_all(D, seasons_to_write, every_season_list, log_prefix=""):
             rank = v.rank(ascending=not higher, method="min")
             stats[key] = {team: [_num(v[team], 3), None if np.isnan(rank[team]) else int(rank[team])] for team in t.index}
 
-        roster = recent_roster(D, y, info, gratings)
         teams_out, used_ids = {}, set()
         for team in t.index:
             lines = {}
@@ -561,8 +540,8 @@ def build_all(D, seasons_to_write, every_season_list, log_prefix=""):
                 lines[kind] = [[list(map(int, r.ids)), _num(r.sec / 60, 1), int(r.gf), int(r.ga), _num(r.xgf, 2), _num(r.xga, 2)]
                                for r in part.itertuples()]
                 used_ids.update(i for r in part.ids for i in r)
-            opt = optimal_lineup(team, roster.get(team, {"F": [], "D": [], "G": []}), M, models, typical) \
-                if team in roster else {}
+            opt = LU.optimal_lineup(team, values, gvalues, dressed, u[u.team == team], base, typical, info,
+                                    fo_by_season[y].to_dict(), adjust, synergy if synergy_models else None)
             # how each suggested unit has really done together this season
             for kind in UNIT_SIZE:
                 for unit in opt.get(kind, []):
@@ -574,6 +553,8 @@ def build_all(D, seasons_to_write, every_season_list, log_prefix=""):
                     used_ids.update(unit["ids"])
             for g in opt.get("g", []):
                 used_ids.add(g["id"])
+            opt["out"] = [[pid, last_played.get((team, pid))] for pid in opt.get("out", [])]
+            used_ids.update(pid for pid, _ in opt["out"])
             row = t.loc[team]
             teams_out[team] = {
                 "gp": int(row.gp), "gf": int(row.gf), "ga": int(row.ga),
@@ -605,5 +586,5 @@ def build_all(D, seasons_to_write, every_season_list, log_prefix=""):
                 "num": None if inf is None or pd.isna(inf.sweater_number) else int(inf.sweater_number),
             }
         out[y] = {"season": y, "season_done": _num(done.get(y, 1.0), 4), "typical": typical,
-                  "model": model_note, "last_games": LAST_GAMES, "stats": stats, "teams": teams_out, "players": players}
+                  "model": model_note, "base": {k: _num(v_, 3) for k, v_ in base.items()}, "last_games": LAST_GAMES, "stats": stats, "teams": teams_out, "players": players}
     return out
