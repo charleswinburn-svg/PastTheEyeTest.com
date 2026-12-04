@@ -183,7 +183,7 @@ export default function Scatter({ season, v, query, setQuery, team, onTeam, onPi
       { x: PAD.left, y: PAD.top, w: plotW, h: plotH }, mine ? { strict: false } : { strict: true, max: LABELS });
     const clampX = v => Math.max(PAD.left, Math.min(PAD.left + plotW, v)), clampY = v => Math.max(PAD.top, Math.min(PAD.top + plotH, v));
     const avgX = ax.toPx(mx), avgY = ay.toPx(my);
-    return { ax, ay, pts, all: points.length, mine: !!mine, labels, plotW, plotH, meanX: mx, meanY: my,
+    return { ax, ay, pts, mine: !!mine, labels, plotW, plotH,
              mx: clampX(avgX), my: clampY(avgY), showMx: avgX === clampX(avgX), showMy: avgY === clampY(avgY) };
   }, [points, width, height, X, Y, mode, team]);
 
@@ -339,15 +339,6 @@ export default function Scatter({ season, v, query, setQuery, team, onTeam, onPi
             </div>
           )}
         </div>
-      </div>
-
-      <div style={{ fontSize: 11, color: t.textFaint, marginTop: 8, lineHeight: 1.6 }}>
-        {g ? (g.pts.length < g.all
-          ? `${g.pts.length} ${team} ${kind} · axes fit ${team}'s players; dashed lines are the league average of all ${g.all} (${fmt(X, g.meanX)}, ${fmt(Y, g.meanY)})`
-          : `${g.pts.length} ${mode === "team" ? "teams" : kind} · dashed lines are the average of those shown (${fmt(X, g.meanX)}, ${fmt(Y, g.meanY)})`) : ""}
-        {[X, Y].some(c => c?.invert) ? " · a reversed axis runs high to low, so up and right are always better" : ""}
-        {basis === "full" ? ` · /${L}: counting stats × ${L} ÷ games played` : ""}
-        {mode === "team" ? " · team values: counting stats summed over each team's players (a traded player counts for his latest team), rates and ratings weighted by minutes (skaters) or shots (goalies); team results are this season's" : ""}
       </div>
     </div>
   );

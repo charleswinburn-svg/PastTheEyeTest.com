@@ -160,7 +160,6 @@ const GLOSSARY = [
   ["Finishing", "How much a player outperforms his expected goals on his own shots."],
   ["Playmaking", "Assists weighted by game state and separated between primary and secondary."],
   ["Shooting results", "The goals a player scores minus his expected goals."],
-  ["Setup results", "Inferred results of linemate/on-ice shooting%."],
   ["Penalties", "Penalty differential, between how many they draw vs. how many they take."],
   ["Competition, Teammates", "Based on quality of opposing teammates or quality of competition while the skater is on the ice."],
   ["Goalies", "Everything is based on GSAx/GSAA, or how many goals were saved above average. Scaled by game state, danger (low = <0.05 xG, med = 0.05-0.15 xG, high = >0.15 xG), and team."],

@@ -40,7 +40,7 @@ export default function Leaderboard({ players: given, kind, v, season, teams, te
 
   const tiers = useMemo(() => [...new Set(players.map(p => p.tier_WAR).filter(Boolean))], [players]);
   const specs = useMemo(() => leaderboardColumns(kind, v).filter(c => groups.includes(c.group))
-    .filter(c => !(/^war_(setup|reb)_/.test(c.col) && !players.some(p => Math.abs(p[c.col] || 0) > 1e-9))), [kind, v, groups, players]);
+    .filter(c => !(/^war_reb_/.test(c.col) && !players.some(p => Math.abs(p[c.col] || 0) > 1e-9))), [kind, v, groups, players]);
   const sortCol = sort.col.replace(/_(3y|1y)(?=_pct$|$)/, `_${v}`);          // keep the sort when the version changes
 
   const shown = useMemo(() => {
