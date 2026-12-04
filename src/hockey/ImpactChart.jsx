@@ -9,13 +9,18 @@ import { seasonLabel, seasonShort } from "./nhlData.js";
 // that season. A tier's lower edge in a season is the lowest value that made it, so the
 // edges move from season to season; they are drawn as smooth curves, not a block per season.
 //
+// Per 82 games (`per82`): his value is scaled by 82 / his games played, and each tier line by
+// 82 / the games the average team had played that season, so a tier line reads as the pace of
+// the last player to make that tier. Seasons under MIN_GP games are left off: too few to scale.
+//
 // Shapes are SVG; every piece of text is HTML laid over it, so the numbers stay in the
 // site's number font on screen and in the saved PNG (html2canvas draws an <svg> as a
 // picture, where web fonts are not available).
 // ═══════════════════════════════════════════════════════════
 
 const PAD = { left: 46, right: 14, top: 12, bottom: 24 };
-const COL = { war: 2, gar: 3, gaa: 4 }, TIER_COL = { tier_war: 5, tier_gar: 6, tier_gaa: 7 };
+const COL = { war: 2, gar: 3, gaa: 4 }, TIER_COL = { tier_war: 5, tier_gar: 6, tier_gaa: 7 }, GP_COL = 8;
+const MIN_GP = 10;
 
 // Monotone cubic segments through the points (never overshoots a value).
 function segments(pts) {
@@ -52,7 +57,7 @@ function niceTicks(lo, hi, want = 5) {
   return { ticks: out, decimals: step < 1 ? (step < 0.1 ? 2 : 1) : 0 };
 }
 
-export default function ImpactChart({ rows, cuts, pos, seasons, inProgress, measure, width, height = 300, big, t }) {
+export default function ImpactChart({ rows, cuts, games, per82, pos, seasons, inProgress, measure, width, height = 300, big, t }) {
   const fs = big ? { tick: 12, point: 15, legend: 14, note: 12, sw: 14 } : { tick: 10, point: 12, legend: 11, note: 10, sw: 12 };
   const boxRef = useRef(null);
   const clipId = "nhl-impact-" + useId().replace(/[^a-zA-Z0-9]/g, "");   // two charts can be on the page while saving
@@ -63,9 +68,18 @@ export default function ImpactChart({ rows, cuts, pos, seasons, inProgress, meas
     const tiers = TIERS[pos] || [];
     const edges = tiers.slice(0, -1);                           // tiers that have a lower edge
     const banded = pos === "G" ? tiers : edges;                 // tiers drawn as a coloured band
-    const mine = (rows || []).map(r => ({ season: r[0], team: r[1], value: r[COL[M.col]], tier: r[TIER_COL[M.tier]] }))
-      .filter(d => d.value != null && seasons.includes(d.season));
-    const cut = seasons.map(y => edges.map(n => cuts?.[M.id]?.[y]?.[n]));
+    const scaled = per82 && games;                             // older history files have no games played
+    const all = (rows || []).map(r => {
+      const raw = r[COL[M.col]], gp = r[GP_COL] ?? null;
+      const value = !scaled || raw == null ? raw : gp >= MIN_GP ? raw * 82 / gp : null;
+      return { season: r[0], team: r[1], raw, gp, value, tier: r[TIER_COL[M.tier]] };
+    }).filter(d => d.raw != null && seasons.includes(d.season));
+    const mine = all.filter(d => d.value != null);
+    const few = Object.fromEntries(all.filter(d => d.value == null).map(d => [d.season, d]));
+    const cut = seasons.map(y => edges.map(n => {
+      const c = cuts?.[M.id]?.[y]?.[n];
+      return c == null || !scaled ? c : games[y] ? c * 82 / games[y] : null;
+    }));
     const flat = cut.flat().filter(v => v != null);
     const mineVals = mine.map(d => d.value);
     if (!flat.length && !mineVals.length) return null;
@@ -98,9 +112,9 @@ export default function ImpactChart({ rows, cuts, pos, seasons, inProgress, meas
       d: bandPath(across(j ? edgeVals[j - 1] : top), across(j < edgeVals.length ? edgeVals[j] : bottom)),
     }));
     const pts = mine.map(d => ({ ...d, i: seasons.indexOf(d.season), x: x(seasons.indexOf(d.season)), y: y(d.value) }));
-    return { tiers, banded, bands, pts, line: linePath(pts.map(p => [p.x, p.y])), x, y, bw, lo, hi, plotH,
+    return { tiers, banded, bands, pts, few, scaled, line: linePath(pts.map(p => [p.x, p.y])), x, y, bw, lo, hi, plotH,
              ticks: niceTicks(lo, hi), zeroY: lo < 0 && hi > 0 ? y(0) : null };
-  }, [rows, cuts, pos, seasons, M, width, height]);
+  }, [rows, cuts, games, per82, pos, seasons, M, width, height]);
 
   if (!g) return <div style={{ color: t.textFaint, fontSize: 12, padding: "12px 0" }}>No seasons to show.</div>;
 
@@ -111,6 +125,7 @@ export default function ImpactChart({ rows, cuts, pos, seasons, inProgress, meas
     setHover(i);
   };
   const hp = hover == null ? null : g.pts.find(p => p.i === hover);
+  const hf = hover == null ? null : g.few[seasons[hover]];
   const halo = `0 0 3px ${t.cardBg}, 0 0 3px ${t.cardBg}, 0 0 2px ${t.cardBg}`;
   const txt = { position: "absolute", fontSize: fs.tick, fontWeight: 700, color: t.textMuted, lineHeight: 1, whiteSpace: "nowrap" };
 
@@ -173,19 +188,28 @@ export default function ImpactChart({ rows, cuts, pos, seasons, inProgress, meas
             <div style={{ fontWeight: 800, color: t.text }}>{seasonLabel(seasons[hover])}{seasons[hover] === inProgress ? " (in progress)" : ""}</div>
             {hp ? (
               <>
-                <div>{hp.team} · {M.id} <b style={{ color: t.text }}>{fixed(hp.value, 2)}</b></div>
+                <div>{hp.team} · {M.id}{g.scaled ? "/82" : ""} <b style={{ color: t.text }}>{fixed(hp.value, 2)}</b></div>
+                {g.scaled && <div>{M.id} <b style={{ color: t.text }}>{fixed(hp.raw, 2)}</b> in {hp.gp} GP</div>}
                 <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
                   <span style={{ width: 9, height: 9, borderRadius: 2, background: TIER_COLORS[pos]?.[hp.tier] || "transparent",
                                  border: TIER_COLORS[pos]?.[hp.tier] ? "none" : `1px dashed ${t.textFaint}` }} />
                   {hp.tier}
                 </div>
               </>
+            ) : hf ? (
+              <div style={{ color: t.textFaint }}>{hf.team} · {M.id} {fixed(hf.raw, 2)} in {hf.gp ?? "?"} GP<br />Under {MIN_GP} games, not scaled to 82</div>
             ) : <div style={{ color: t.textFaint }}>Did not play</div>}
           </div>
         )}
       </div>
       {inProgress != null && seasons.includes(inProgress) && (
-        <div style={{ fontSize: fs.note, color: t.textFaint, marginTop: 6 }}>* {seasonLabel(inProgress)} is in progress, so its totals and tier lines are still small.</div>
+        <div style={{ fontSize: fs.note, color: t.textFaint, marginTop: 6 }}>* {seasonLabel(inProgress)} is in progress, so {g.scaled
+          ? "its per-82 pace is from a small sample." : "its totals and tier lines are still small."}</div>
+      )}
+      {g.scaled && (
+        <div style={{ fontSize: fs.note, color: t.textFaint, marginTop: 4 }}>
+          Per 82 games: his total × 82 / his games; tier lines × 82 / team games that season. Seasons under {MIN_GP} games left off.
+        </div>
       )}
     </div>
   );

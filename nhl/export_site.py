@@ -4,7 +4,7 @@
     players.json              every player: name, position, handedness, country, flag, birth date, height, weight
     skaters_{season}.json     every column of player_ratings.csv for that season, plus tier and flag
     goalies_{season}.json     every column of goalie_ratings.csv for that season, plus tier and flag
-    history.json              each player's WAR / GAR / GAA and tier by season, and where the tier lines fell
+    history.json              each player's WAR / GAR / GAA, tier and games by season; where the tier lines fell
     teams.json                team_war.csv
 
 Earlier seasons' files are written once and then left alone, so published numbers for a
@@ -147,6 +147,35 @@ def dump(path, obj):
     path.write_text(json.dumps(obj, separators=(",", ":"), ensure_ascii=False, allow_nan=False))
 
 
+def build_history(published, kinds, seasons, teams):
+    """Each player's WAR / GAR / GAA, tier and games played by season; where the tier lines fell;
+    and how many games the average team had played each season, which the site uses to put the
+    tier lines on a per-82 basis. `published(name)` returns a season file as it will be served."""
+    history = {"columns": ["season", "team", "war", "gar", "gaa", "tier_war", "tier_gar", "tier_gaa", "gp"],
+               "players": {}, "cuts": {},
+               "games": {str(int(y)): round(float(g), 2) for y, g in teams.groupby("season").gp.mean().items()}}
+    for kind in kinds:
+        gp = "gp" if kind == "skaters" else "games"
+        for y in seasons:
+            f = published(f"{kind}_{y}.json")
+            ix = {c: i for i, c in enumerate(f["columns"])}
+            need = ["team", "war_1y", "gar_1y", "gaa_1y", "tier_WAR", "tier_GAR", "tier_GAA", gp]
+            if any(c not in ix for c in need + ["player_id", "pos_group"]):
+                continue
+            for row in f["rows"]:
+                if row[ix["tier_WAR"]] is None:               # did not play that season
+                    continue
+                history["players"].setdefault(str(row[ix["player_id"]]), []).append([y] + [row[ix[c]] for c in need])
+                # the lowest value in each tier is the line between it and the tier below
+                for m, col in TIER_COLS.items():
+                    tier, val = row[ix[f"tier_{m}"]], row[ix[col]]
+                    if tier is None or val is None:
+                        continue
+                    slot = history["cuts"].setdefault(row[ix["pos_group"]], {}).setdefault(m, {}).setdefault(str(y), {})
+                    slot[tier] = val if tier not in slot else min(slot[tier], val)
+    return history
+
+
 def export(data_dir, site_dir, every_season=False, picks=None):
     data_dir, site_dir = Path(data_dir), Path(site_dir)
     tmp = site_dir.parent / (site_dir.name + ".tmp")
@@ -189,31 +218,12 @@ def export(data_dir, site_dir, every_season=False, picks=None):
         f = tmp / name
         return json.loads((f if f.exists() else site_dir / name).read_text())
 
-    history = {"columns": ["season", "team", "war", "gar", "gaa", "tier_war", "tier_gar", "tier_gaa"],
-               "players": {}, "cuts": {}}
-    for kind in frames:
-        for y in seasons:
-            f = published(f"{kind}_{y}.json")
-            ix = {c: i for i, c in enumerate(f["columns"])}
-            need = ["team", "war_1y", "gar_1y", "gaa_1y", "tier_WAR", "tier_GAR", "tier_GAA"]
-            if any(c not in ix for c in need + ["player_id", "pos_group"]):
-                continue
-            for row in f["rows"]:
-                if row[ix["tier_WAR"]] is None:               # did not play that season
-                    continue
-                history["players"].setdefault(str(row[ix["player_id"]]), []).append([y] + [row[ix[c]] for c in need])
-                # the lowest value in each tier is the line between it and the tier below
-                for m, col in TIER_COLS.items():
-                    tier, val = row[ix[f"tier_{m}"]], row[ix[col]]
-                    if tier is None or val is None:
-                        continue
-                    slot = history["cuts"].setdefault(row[ix["pos_group"]], {}).setdefault(m, {}).setdefault(str(y), {})
-                    slot[tier] = val if tier not in slot else min(slot[tier], val)
+    tw = pd.read_csv(data_dir / "team_war.csv")
+    history = build_history(published, list(frames), seasons, tw)
     dump(tmp / "history.json", history)
     written.append("history.json")
 
     # ---- teams and meta
-    tw = pd.read_csv(data_dir / "team_war.csv")
     dump(tmp / "teams.json", {"columns": list(tw.columns),
                               "rows": [[value(x) for x in rec] for rec in tw.itertuples(index=False, name=None)]})
     cur = frames["skaters"][frames["skaters"].season == latest]
