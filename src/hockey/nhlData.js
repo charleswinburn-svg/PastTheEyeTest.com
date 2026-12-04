@@ -39,6 +39,9 @@ export function toObjects(file) {
   });
 }
 
+// Games in a full regular season: 82, and 84 from 2026-27 on. Per-game views scale to this.
+export const seasonGames = y => (y >= 2026 ? 84 : 82);
+
 export const seasonLabel = y => `${y}-${String(y + 1).slice(2)}`;
 export const seasonShort = y => `${String(y).slice(2)}-${String(y + 1).slice(2)}`;
 

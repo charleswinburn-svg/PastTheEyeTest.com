@@ -124,7 +124,7 @@ function Hockey() {
           <div style={{ fontSize: 12, color: t.textMuted, fontWeight: 600, marginBottom: 12 }}>
             {team ? `${team} · ` : ""}{periodLabel(y, v, inProgressSeason)} · {VERSIONS.find(x => x.id === v).long}
           </div>
-          <Leaderboard key={kind} players={pool} kind={kind} v={v} teams={teams} team={team} onTeam={setTeam}
+          <Leaderboard key={kind} players={pool} kind={kind} v={v} season={y} teams={teams} team={team} onTeam={setTeam}
             onPick={id => {
               const u = new URLSearchParams(loc.search); u.set("id", id);
               navigate(`/nhl/${kind}?${u}`);

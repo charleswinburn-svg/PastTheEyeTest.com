@@ -3,7 +3,7 @@ import { useTheme } from "../baseball/ThemeContext.jsx";
 import { NUM_FONT } from "../baseball/SharedComponents.jsx";
 import { spectrumRgb, inkOn } from "./nhlColors.js";
 import { LB_GROUPS, leaderboardColumns, fixed, whole } from "./rows.js";
-import { flagUrl, logoUrl } from "./nhlData.js";
+import { flagUrl, logoUrl, seasonGames } from "./nhlData.js";
 import { Segmented } from "./PlayerCard.jsx";
 
 // ═══════════════════════════════════════════════════════════
@@ -11,9 +11,13 @@ import { Segmented } from "./PlayerCard.jsx";
 // One sortable table per kind. Filters: team, position, tier, minimum games, name search.
 // Column groups switch on and off. "Color" shades each number by where it ranks among the
 // players shown (blue low, grey middle, red high; reversed for columns where lower is better).
+// "/82" (or "/84" from 2026-27) puts the one-season counting columns on a full-season pace:
+// his total × season length ÷ his games played.
 // ═══════════════════════════════════════════════════════════
 
-export default function Leaderboard({ players, kind, v, teams, team, onTeam, onPick }) {
+let lastBasis = "total";                                // kept while the table reloads for another season
+
+export default function Leaderboard({ players: given, kind, v, season, teams, team, onTeam, onPick }) {
   const { theme: t, isDark } = useTheme();
   const skaters = kind === "skaters";
   const gpKey = skaters ? "gp" : "games";
@@ -21,9 +25,21 @@ export default function Leaderboard({ players, kind, v, teams, team, onTeam, onP
   const [tier, setTier] = useState("All");
   const [groups, setGroups] = useState(LB_GROUPS.slice(0, 3));
   const [colored, setColored] = useState(true);
+  const [basis, setBasisState] = useState(() => lastBasis);   // "total" or "full" (per 82, or 84 from 2026-27)
+  const setBasis = b => { lastBasis = b; setBasisState(b); };
+  const L = seasonGames(season);
+  const players = useMemo(() => {
+    if (basis !== "full") return given;
+    const cols = leaderboardColumns(kind, v).filter(c => c.perGame).map(c => c.col);
+    return given.map(p => {
+      const q = { ...p }, gp = p[gpKey];
+      for (const c of cols) if (q[c] != null) q[c] = gp ? q[c] * L / gp : null;
+      return q;
+    });
+  }, [given, basis, kind, v, L, gpKey]);
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState({ col: `war_${v}`, dir: -1 });
-  const mostGp = useMemo(() => Math.max(0, ...players.map(p => p[gpKey] || 0)), [players, gpKey]);
+  const mostGp = useMemo(() => Math.max(0, ...given.map(p => p[gpKey] || 0)), [given, gpKey]);
   const [minGp, setMinGp] = useState(null);
   const least = minGp ?? Math.min(skaters ? 20 : 10, Math.floor(mostGp / 4));
 
@@ -101,6 +117,8 @@ export default function Leaderboard({ players, kind, v, teams, team, onTeam, onP
         <span style={{ display: "inline-flex", alignItems: "center" }}><span style={label}>Min games</span>
           <input type="range" min={0} max={Math.max(mostGp, 1)} value={least} onChange={e => setMinGp(+e.target.value)} style={{ width: 110, accentColor: t.accent }} />
           <b style={{ marginLeft: 8, fontSize: 12, color: t.text, minWidth: 18 }}>{least}</b></span>
+        <span title={`Counting columns as a full-season pace: his total × ${L} ÷ his games played.`}><span style={label}>Basis</span>
+          <Segmented t={t} value={basis} onChange={setBasis} options={[["total", "Total"], ["full", `/${L}`]]} /></span>
         <span><span style={label}>Color</span>
           <Segmented t={t} value={colored ? "on" : "off"} onChange={x => setColored(x === "on")} options={[["on", "On"], ["off", "Off"]]} /></span>
       </div>
@@ -124,7 +142,8 @@ export default function Leaderboard({ players, kind, v, teams, team, onTeam, onP
             <th style={{ ...th, cursor: "default", left: 0, zIndex: 4, width: 30 }}>#</th>
             <th style={{ ...th, textAlign: "left", left: 38, zIndex: 4 }} onClick={() => click("player")}>Player{arrow("player")}</th>
             {base.map(([h, col]) => <th key={col} style={{ ...th, textAlign: ["team", "position", "tier_WAR"].includes(col) ? "left" : "right" }} onClick={() => click(col)}>{h}{arrow(col)}</th>)}
-            {specs.map(c => <th key={c.col} title={c.tip} style={th} onClick={() => click(c.col)}>{c.head}{arrow(c.col)}</th>)}
+            {specs.map(c => <th key={c.col} title={basis === "full" && c.perGame ? `${c.tip} Per ${L} games.` : c.tip} style={th}
+              onClick={() => click(c.col)}>{c.head}{basis === "full" && c.perGame ? `/${L}` : ""}{arrow(c.col)}</th>)}
           </tr></thead>
           <tbody>{shown.map((p, i) => {
             const bg = i % 2 ? t.tableRowB : t.tableRowA;
@@ -168,7 +187,7 @@ export default function Leaderboard({ players, kind, v, teams, team, onTeam, onP
         </table>
       </div>
       <div style={{ fontSize: 11, color: t.textFaint, marginTop: 8 }}>
-        {shown.length} {kind}{colored ? " · color shows where each number ranks among the players listed (blue low, red high)" : ""} · click a name to open his card
+        {shown.length} {kind}{basis === "full" ? ` · columns marked /${L} are per ${L} games (his total × ${L} ÷ his GP)${v === "3y" ? "; 3-year WAR is already per season, so it is not rescaled" : ""}` : ""}{colored ? " · color shows where each number ranks among the players listed (blue low, red high)" : ""} · click a name to open his card
       </div>
     </div>
   );

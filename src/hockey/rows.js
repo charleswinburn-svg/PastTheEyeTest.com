@@ -104,7 +104,9 @@ export const MEASURES = [
 ];
 
 // ── leaderboard columns: [group, header, column, decimals, what it is, colour direction]
-//    colour direction: 1 = higher is better, -1 = lower is better, 0 = never coloured ──
+//    colour direction: 1 = higher is better, -1 = lower is better, 0 = never coloured.
+//    `perGame`: a one-season count that the "/82" view scales to a full season (season totals,
+//    and the 1-year WAR / GAR / GAA columns; 3-year WAR is already on a one-season scale) ──
 export const LB_GROUPS = ["WAR and Impact", "Season totals", "Ratings", "Percentiles"];
 export const leaderboardColumns = (kind, v) => (kind === "skaters" ? [
   ["WAR and Impact", "WAR", `war_${v}`, 2, "Wins above replacement.", 1],
@@ -187,7 +189,8 @@ export const leaderboardColumns = (kind, v) => (kind === "skaters" ? [
   ["Percentiles", "High %", `gsaxhigh_100_${v}_pct`, 0, "Percentile among goalies.", 1],
   ["Percentiles", "Rebound %", `reb100_${v}_pct`, 0, "Percentile among goalies.", 1],
   ["Percentiles", "WPA %", `wpa1000_${v}_pct`, 0, "Percentile among goalies.", 1],
-]).map(([group, head, col, dec, tip, dir]) => ({ group, head, col, dec, tip, dir }));
+]).map(([group, head, col, dec, tip, dir]) => ({ group, head, col, dec, tip, dir,
+  perGame: group === "Season totals" || /^(war|gar|gaa)(_[a-z0-9]+)*_1y$/.test(col) }));
 
 // ── number formatting: a minus sign for negatives, nothing in front of positives ──
 const MINUS = "−";

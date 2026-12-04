@@ -207,7 +207,7 @@ export default function PlayerCard({ p, kind, v, season, seasonDone, zRef, histo
   const { theme: t, isDark } = useTheme();
   const cardRef = useRef(null), captureRef = useRef(null);
   const [measure, setMeasure] = useState("WAR");
-  const [basis, setBasis] = useState("82");           // impact chart: "82" = per 82 games, "raw" = season totals
+  const [basis, setBasis] = useState("full");         // impact chart: "full" = per full season (82 or 84 GP), "raw" = season totals
   const [saving, setSaving] = useState(false);
   const [showNumbers, setShowNumbers] = useState(false);
   if (!p) return <div style={{ color: t.textFaint, padding: 40, textAlign: "center" }}>Select a player</div>;
@@ -286,12 +286,12 @@ export default function PlayerCard({ p, kind, v, season, seasonDone, zRef, histo
     </Section>
   );
   const chart = (
-    <Section t={t} k={k} title={`${basis === "82" ? "Impact per 82 GP" : "Impact by season"} · ${unit}`}
+    <Section t={t} k={k} title={`${basis === "full" ? "Impact per full season" : "Impact by season"} · ${unit}`}
       right={<div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
-        <Segmented small t={t} value={basis} onChange={setBasis} options={[["82", "/82"], ["raw", "Total"]]} />
+        <Segmented small t={t} value={basis} onChange={setBasis} options={[["full", "Full season"], ["raw", "Total"]]} />
         <Segmented small t={t} value={measure} onChange={setMeasure} options={MEASURES.map(m => [m.id, m.id])} />
       </div>}>
-      <ImpactChart rows={mine} cuts={history?.cuts?.[p.pos_group]} games={history?.games} per82={basis === "82"}
+      <ImpactChart rows={mine} cuts={history?.cuts?.[p.pos_group]} games={history?.games} perSeason={basis === "full"}
         pos={p.pos_group} seasons={seasons} inProgress={inProgressSeason} measure={measure} width={leftW} height={k.chartH} big={wide} t={t} />
     </Section>
   );
