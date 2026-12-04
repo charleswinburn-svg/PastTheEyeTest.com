@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useTheme } from "../baseball/ThemeContext.jsx";
 import { NUM_FONT } from "../baseball/SharedComponents.jsx";
 import { spectrumRgb, inkOn } from "./nhlColors.js";
-import { LB_GROUPS, leaderboardColumns, fixed, whole } from "./rows.js";
+import { LB_GROUPS, leaderboardColumns, perGamePace, fixed, whole } from "./rows.js";
 import { flagUrl, logoUrl, seasonGames } from "./nhlData.js";
 import { Segmented } from "./PlayerCard.jsx";
 
@@ -30,12 +30,7 @@ export default function Leaderboard({ players: given, kind, v, season, teams, te
   const L = seasonGames(season);
   const players = useMemo(() => {
     if (basis !== "full") return given;
-    const cols = leaderboardColumns(kind, v).filter(c => c.perGame).map(c => c.col);
-    return given.map(p => {
-      const q = { ...p }, gp = p[gpKey];
-      for (const c of cols) if (q[c] != null) q[c] = gp ? q[c] * L / gp : null;
-      return q;
-    });
+    return perGamePace(given, leaderboardColumns(kind, v).filter(c => c.perGame).map(c => c.col), L, gpKey);
   }, [given, basis, kind, v, L, gpKey]);
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState({ col: `war_${v}`, dir: -1 });

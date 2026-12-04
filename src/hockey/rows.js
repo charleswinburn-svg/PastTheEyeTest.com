@@ -106,7 +106,9 @@ export const MEASURES = [
 // ── leaderboard columns: [group, header, column, decimals, what it is, colour direction]
 //    colour direction: 1 = higher is better, -1 = lower is better, 0 = never coloured.
 //    `perGame`: a one-season count that the "/82" view scales to a full season (season totals,
-//    and the 1-year WAR / GAR / GAA columns; 3-year WAR is already on a one-season scale) ──
+//    and the 1-year WAR / GAR / GAA columns; 3-year WAR is already on a one-season scale).
+//    `invert`: lower is better (defense against, penalties taken, goals against), so the scatter
+//    plot draws that axis reversed. EV Def and PK ratings are already signed so higher is better. ──
 export const LB_GROUPS = ["WAR and Impact", "Season totals", "Ratings", "Percentiles"];
 export const leaderboardColumns = (kind, v) => (kind === "skaters" ? [
   ["WAR and Impact", "WAR", `war_${v}`, 2, "Wins above replacement.", 1],
@@ -190,7 +192,56 @@ export const leaderboardColumns = (kind, v) => (kind === "skaters" ? [
   ["Percentiles", "Rebound %", `reb100_${v}_pct`, 0, "Percentile among goalies.", 1],
   ["Percentiles", "WPA %", `wpa1000_${v}_pct`, 0, "Percentile among goalies.", 1],
 ]).map(([group, head, col, dec, tip, dir]) => ({ group, head, col, dec, tip, dir,
-  perGame: group === "Season totals" || /^(war|gar|gaa)(_[a-z0-9]+)*_1y$/.test(col) }));
+  perGame: group === "Season totals" || /^(war|gar|gaa)(_[a-z0-9]+)*_1y$/.test(col),
+  invert: dir === -1 || (kind === "goalies" && (col === "ga" || col === "xga")) }));
+
+// A column's id without its version, so a choice survives switching 3-year / 1-year:
+// "off_3y" -> "off", "off_3y_pct" -> "off_pct", "goals" -> "goals".
+export const stemOf = col => col.replace(/_(3y|1y)(?=_pct$|$)/, "");
+
+// One-season counting columns as a full-season pace: value × L ÷ his games (L = 82, or 84
+// from 2026-27). Players with no games get null. Returns new objects; the input is untouched.
+export function perGamePace(players, cols, L, gpKey) {
+  return players.map(p => {
+    const q = { ...p }, gp = p[gpKey];
+    for (const c of cols) if (q[c] != null) q[c] = gp ? q[c] * L / gp : null;
+    return q;
+  });
+}
+
+// ── scatter plot, team mode: every skater and goalie column a team can be given, plus the
+//    team's own results. Counting columns are summed over his players; rates and ratings are
+//    averaged, weighted by minutes (skaters) or shots (goalies); percentiles are left out. ──
+const SUMMED = col => /^(war|gar|gaa)(_[a-z0-9]+)*_(1y|3y)$/.test(col);
+export const TEAM_RESULTS = [
+  { id: "t.gf_gp", head: "GF/GP", tip: "Goals for per game.", dec: 2, get: r => (r.gp ? r.gf / r.gp : null) },
+  { id: "t.ga_gp", head: "GA/GP", tip: "Goals against per game. Lower is better.", dec: 2, invert: true, get: r => (r.gp ? r.ga / r.gp : null) },
+  { id: "t.gd_pg", head: "GD/GP", tip: "Goal differential per game.", dec: 2, get: r => r.gd_pg },
+  { id: "t.win_pct", head: "Win %", tip: "Share of games won (ties count half).", dec: 3, get: r => r.win_pct },
+  { id: "t.total_war", head: "Team WAR", tip: "Skater and goalie WAR together.", dec: 1, perGame: true, get: r => r.total_war },
+  { id: "t.skater_war", head: "Skater WAR", tip: "WAR of the team's skaters.", dec: 1, perGame: true, get: r => r.skater_war },
+  { id: "t.goalie_war", head: "Goalie WAR", tip: "WAR of the team's goalies.", dec: 1, perGame: true, get: r => r.goalie_war },
+];
+export function teamColumns(v) {
+  const from = (kind, prefix, who) => leaderboardColumns(kind, v).filter(c => c.group !== "Percentiles").map(c => ({
+    ...c, id: `${prefix}.${stemOf(c.col)}`, kind, head: `${who} · ${c.head}`, short: c.head,
+    group: `${who}: ${c.group}`, agg: c.perGame || SUMMED(c.col) ? "sum" : "wavg",
+  }));
+  return [
+    ...TEAM_RESULTS.map(c => ({ ...c, group: "Team results (season)", short: c.head, kind: "team", invert: !!c.invert, perGame: !!c.perGame })),
+    ...from("skaters", "s", "Skaters"),
+    ...from("goalies", "g", "Goalies"),
+  ];
+}
+
+// Round axis ticks between lo and hi, about `want` of them, and the decimals to print them with.
+export function niceTicks(lo, hi, want = 5) {
+  const raw = (hi - lo) / want, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map(k => k * mag).find(s => s >= raw) || raw;
+  const out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(Math.abs(v) < 1e-9 ? 0 : v);
+  return { ticks: out, decimals: step < 1 ? (step < 0.1 ? (step < 0.01 ? 3 : 2) : 1) : 0 };
+}
 
 // ── number formatting: a minus sign for negatives, nothing in front of positives ──
 const MINUS = "−";

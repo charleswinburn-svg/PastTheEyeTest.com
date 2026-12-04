@@ -1,6 +1,6 @@
 import { useId, useMemo, useRef, useState } from "react";
 import { TIERS, TIER_COLORS } from "./nhlColors.js";
-import { MEASURES, fixed } from "./rows.js";
+import { MEASURES, fixed, niceTicks } from "./rows.js";
 import { seasonLabel, seasonShort, seasonGames } from "./nhlData.js";
 
 // ═══════════════════════════════════════════════════════════
@@ -48,14 +48,6 @@ const linePath = pts => (pts.length < 2 ? "" : `M${f(pts[0][0])},${f(pts[0][1])}
 function bandPath(upper, lower) {
   const u = segments(upper), l = segments(lower);
   return `M${f(upper[0][0])},${f(upper[0][1])} ${forward(u)} L${f(lower[lower.length - 1][0])},${f(lower[lower.length - 1][1])} ${backward(l)} Z`;
-}
-
-function niceTicks(lo, hi, want = 5) {
-  const raw = (hi - lo) / want, mag = Math.pow(10, Math.floor(Math.log10(raw)));
-  const step = [1, 2, 2.5, 5, 10].map(k => k * mag).find(s => s >= raw) || raw;
-  const out = [];
-  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(Math.abs(v) < 1e-9 ? 0 : v);
-  return { ticks: out, decimals: step < 1 ? (step < 0.1 ? 2 : 1) : 0 };
 }
 
 export default function ImpactChart({ rows, cuts, games, perSeason, pos, seasons, inProgress, measure, width, height = 300, big, t }) {

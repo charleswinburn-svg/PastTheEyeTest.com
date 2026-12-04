@@ -7,6 +7,7 @@ import { seasonSelectStyle, seasonOptionStyle, searchStyle, searchPanelProps, pl
 import { SearchableSelect, NUM_FONT } from "../baseball/SharedComponents.jsx";
 import PlayerCard from "./PlayerCard.jsx";
 import Leaderboard from "./Leaderboard.jsx";
+import Scatter from "./Scatter.jsx";
 import { useNhl, toObjects, seasonLabel, periodLabel, logoUrl, headshotUrl } from "./nhlData.js";
 import { VERSIONS } from "./rows.js";
 
@@ -114,6 +115,19 @@ function Hockey() {
         <About t={t} />
       ) : !file.data || !meta.data ? (
         <div style={{ color: t.textFaint, padding: 60, textAlign: "center", fontSize: 14 }}>Loading{y != null ? ` ${seasonLabel(y)}` : ""}…</div>
+      ) : view === "scatter" ? (
+        <div style={{ padding: mobile ? "14px 10px 40px" : "20px 24px 60px", maxWidth: 1400, margin: "0 auto" }}>
+          <div style={{ fontSize: 12, color: t.textMuted, fontWeight: 600, marginBottom: 12 }}>
+            {periodLabel(y, v, inProgressSeason)} · {VERSIONS.find(x => x.id === v).long}
+          </div>
+          <Scatter season={y} v={v} query={q} setQuery={setQuery} team={team} onTeam={setTeam}
+            onPick={(id, k) => {
+              const u = new URLSearchParams(loc.search);
+              ["mode", "kind", "x", "y"].forEach(x => u.delete(x));
+              u.set("id", id);
+              navigate(`/nhl/${k}?${u}`);
+            }} />
+        </div>
       ) : view === "player" ? (
         <div style={{ padding: mobile ? "14px 10px 40px" : "24px 24px 60px" }}>
           <PlayerCard p={current} kind={kind} v={v} season={y} seasonDone={file.data.season_done} zRef={file.data.z_ref}
