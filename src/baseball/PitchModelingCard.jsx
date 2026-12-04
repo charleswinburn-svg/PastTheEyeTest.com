@@ -289,7 +289,9 @@ export default function PitchModelingCard({ player, season, isAAA = false, dateF
           ) : (
             <>
               {/* ── Per-pitch-type modeling sliders (percentiles scaled within each pitch type; Overall vs all pitchers) ── */}
-              <div style={{ padding: "10px 12px 4px", display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: "10px 28px" }}>
+              {/* Two pitch types per row: at three, each row's 100-box strip got ~20 px (the
+                  label and value take ~250 px of a ~320 px column) and the bars vanished. */}
+              <div style={{ padding: "10px 12px 4px", display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "10px 28px" }}>
                 {blocks.map(ty => (
                   <div key={ty.pt} style={{ padding: "6px 4px 10px", borderBottom: `1px solid ${t.divider}` }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 7, marginBottom: 6 }}>
@@ -298,7 +300,7 @@ export default function PitchModelingCard({ player, season, isAAA = false, dateF
                       <span style={{ fontSize: 10, color: t.textFaint, fontFamily: NUM_FONT, fontWeight: NUM_WEIGHT }}>{ty.n} pitches</span>
                     </div>
                     {ty.rows.map(r => (
-                      <PercentileBoxRow key={r.key} label={r.label} pctile={r.pctile} display={r.display} labelWidth={168} />
+                      <PercentileBoxRow key={r.key} label={r.label} pctile={r.pctile} display={r.display} labelWidth={150} />
                     ))}
                   </div>
                 ))}
