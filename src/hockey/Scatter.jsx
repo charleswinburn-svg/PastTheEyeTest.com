@@ -21,7 +21,49 @@ const DEFAULTS = {
   team: { x: "t.gf_gp", y: "t.ga_gp" },
 };
 const PAD = { left: 62, right: 22, top: 24, bottom: 56 };
-const LABELS = 12;                                            // players named on the plot
+const LABELS = 12;                                            // outliers named on the league-wide plot
+
+// ── name labels that never overlap ──
+// Width of a label in the plot's font (canvas measure; a little slack for the font loading late).
+let measureCtx = null;
+const textWidth = str => {
+  if (typeof document === "undefined") return str.length * 6.5;
+  measureCtx ||= document.createElement("canvas").getContext("2d");
+  measureCtx.font = `700 11px ${NUM_FONT}`;
+  return measureCtx.measureText(str).width + 2;
+};
+const LABEL_H = 13, GAP = 3, DOT = 6;
+// Places each label (in priority order) at the first free spot around its dot: beside, above,
+// below, then the diagonals, then the same again further out with a leader line. A spot is
+// free if it stays inside the plot, keeps GAP clear of every label already placed, and covers
+// no other dot. If no spot is free it takes the one covering fewest dots, unless `strict`
+// (league-wide outliers), where that label is skipped.
+function placeLabels(items, dots, box, { strict, max = Infinity }) {
+  const placed = [];
+  const hits = (a, b) => a.x < b.x + b.w + GAP && b.x < a.x + a.w + GAP && a.y < b.y + b.h + GAP && b.y < a.y + a.h + GAP;
+  const covers = (r, self) => dots.reduce((n, d) => n + (d !== self &&
+    d.px + DOT > r.x && d.px - DOT < r.x + r.w && d.py + DOT > r.y && d.py - DOT < r.y + r.h ? 1 : 0), 0);
+  for (const p of items) {
+    if (placed.length >= max) break;
+    const w = textWidth(p.name), h = LABEL_H;
+    let best = null;
+    for (const [ring, d] of [[0, 8], [1, 20], [2, 34], [3, 50], [4, 70], [5, 95]]) {
+      const spots = [[d, -h / 2], [-d - w, -h / 2], [-w / 2, -d - h], [-w / 2, d],
+                     [d * 0.75, -d * 0.75 - h], [d * 0.75, d * 0.75], [-d * 0.75 - w, -d * 0.75 - h], [-d * 0.75 - w, d * 0.75]];
+      for (const [dx, dy] of spots) {
+        const r = { x: p.px + dx, y: p.py + dy, w, h };
+        if (r.x < box.x + 2 || r.y < box.y + 2 || r.x + w > box.x + box.w - 2 || r.y + h > box.y + box.h - 2) continue;
+        if (placed.some(q => hits(r, q.r))) continue;
+        const score = covers(r, p) * 100 + ring * 10;
+        if (!best || score < best.score) best = { r, ring, score };
+      }
+      if (best && best.score < 100) break;                  // a clear spot: take the nearest ring
+    }
+    if (!best || (strict && best.score >= 100)) continue;
+    placed.push({ p, r: best.r, leader: best.ring > 0 });
+  }
+  return placed;
+}
 
 const mean = xs => xs.reduce((s, x) => s + x, 0) / (xs.length || 1);
 const sd = xs => { const m = mean(xs); return Math.sqrt(mean(xs.map(x => (x - m) ** 2))) || 1; };
@@ -105,12 +147,13 @@ export default function Scatter({ season, v, query, setQuery, team, onTeam, onPi
   }, [mode, people, gpKey, least, pos, basis, X, Y, L, teamsFile.data, season, sk, gk, v]);
 
   // ── layout ──
-  const height = Math.round(Math.max(340, Math.min(680, width * 0.62)));
+  // a team's players are all named, so a narrow screen gets a taller plot to fit them
+  const height = Math.round(Math.max(mode === "player" && team ? 500 : 340, Math.min(680, width * 0.62)));
   const g = useMemo(() => {
     if (!points.length || !width) return null;
-    const axis = (vals, inv, len, start, flipScreen) => {
+    const axis = (vals, inv, len, start, flipScreen, roomy) => {
       let lo = Math.min(...vals), hi = Math.max(...vals);
-      const span = hi - lo || Math.abs(hi) || 1, padv = span * 0.07;
+      const span = hi - lo || Math.abs(hi) || 1, padv = span * (roomy ? 0.14 : 0.07);
       lo -= padv; hi += padv;
       // screen position: higher values right (x) or up (y), unless the stat is inverted
       const toPx = val => {
@@ -121,16 +164,27 @@ export default function Scatter({ season, v, query, setQuery, team, onTeam, onPi
       return { lo, hi, toPx, ticks: niceTicks(lo, hi, Math.max(4, Math.round(len / 110))) };
     };
     const plotW = width - PAD.left - PAD.right, plotH = height - PAD.top - PAD.bottom;
-    const ax = axis(points.map(p => p.x), X.invert, plotW, PAD.left, false);
-    const ay = axis(points.map(p => p.y), Y.invert, plotH, PAD.top, true);
     const xs = points.map(p => p.x), ys = points.map(p => p.y);
     const mx = mean(xs), my = mean(ys), sx = sd(xs), sy = sd(ys);
-    const pts = points.map(p => ({ ...p, px: ax.toPx(p.x), py: ay.toPx(p.y),
+    // A team picked in player mode: only its players are drawn, every one named, and the axes
+    // fit them so they spread out. The dashed lines stay at the league average.
+    const mine = mode === "player" && team ? points.filter(p => p.team === team) : null;
+    if (mine && !mine.length) return null;
+    const fit = mine || points;
+    const ax = axis(fit.map(p => p.x), X.invert, plotW, PAD.left, false, !!mine);
+    const ay = axis(fit.map(p => p.y), Y.invert, plotH, PAD.top, true, !!mine);
+    const pts = fit.map(p => ({ ...p, px: ax.toPx(p.x), py: ay.toPx(p.y),
       far: Math.hypot((p.x - mx) / sx, (p.y - my) / sy) }));
-    const named = new Set(mode === "player"
-      ? [...pts].sort((a, b) => b.far - a.far).slice(0, LABELS).map(p => p.id).concat(team ? pts.filter(p => p.team === team).map(p => p.id) : [])
-      : []);
-    return { ax, ay, pts, mx: ax.toPx(mx), my: ay.toPx(my), meanX: mx, meanY: my, plotW, plotH, named };
+    // last names, or initial and last name where two shown players share one
+    const last = p => p.label.split(" ").slice(-1)[0];
+    const count = pts.reduce((m, p) => m.set(last(p), (m.get(last(p)) || 0) + 1), new Map());
+    for (const p of pts) p.name = count.get(last(p)) > 1 ? `${p.label[0]}. ${last(p)}` : last(p);
+    const labels = mode !== "player" ? [] : placeLabels([...pts].sort((a, b) => b.far - a.far), pts,
+      { x: PAD.left, y: PAD.top, w: plotW, h: plotH }, mine ? { strict: false } : { strict: true, max: LABELS });
+    const clampX = v => Math.max(PAD.left, Math.min(PAD.left + plotW, v)), clampY = v => Math.max(PAD.top, Math.min(PAD.top + plotH, v));
+    const avgX = ax.toPx(mx), avgY = ay.toPx(my);
+    return { ax, ay, pts, all: points.length, mine: !!mine, labels, plotW, plotH, meanX: mx, meanY: my,
+             mx: clampX(avgX), my: clampY(avgY), showMx: avgX === clampX(avgX), showMy: avgY === clampY(avgY) };
   }, [points, width, height, X, Y, mode, team]);
 
   const set = patch => setQuery(patch);
@@ -177,9 +231,9 @@ export default function Scatter({ season, v, query, setQuery, team, onTeam, onPi
           options={[["skaters", "Skaters"], ["goalies", "Goalies"]]} />}
         {mode === "player" && kind === "skaters" && <span><span style={label}>Position</span>
           <Segmented t={t} value={pos} onChange={setPos} options={[["All", "All"], ["F", "Fwd"], ["D", "Def"]]} /></span>}
-        <span><span style={label}>Highlight</span>
+        <span><span style={label}>{mode === "player" ? "Team" : "Highlight"}</span>
           <select value={team} onChange={e => onTeam(e.target.value)} style={input}>
-            <option value="">No team</option>{teamList.map(x => <option key={x} value={x}>{x}</option>)}
+            <option value="">{mode === "player" ? "All teams" : "No team"}</option>{teamList.map(x => <option key={x} value={x}>{x}</option>)}
           </select></span>
         {mode === "player" && <span style={{ display: "inline-flex", alignItems: "center" }}><span style={label}>Min games</span>
           <input type="range" min={0} max={Math.max(mostGp, 1)} value={least} onChange={e => setMinGp(+e.target.value)} style={{ width: 100, accentColor: t.accent }} />
@@ -233,8 +287,8 @@ export default function Scatter({ season, v, query, setQuery, team, onTeam, onPi
                   <text x={PAD.left - 8} y={g.ay.toPx(val) + 4} fontSize="11" fontWeight="700" fill={t.textMuted} textAnchor="end">{fixed(val, g.ay.ticks.decimals)}</text>
                 </g>
               ))}
-              <line x1={g.mx} x2={g.mx} y1={PAD.top} y2={PAD.top + g.plotH} stroke={t.textMuted} strokeDasharray="5 4" strokeWidth="1" />
-              <line x1={PAD.left} x2={PAD.left + g.plotW} y1={g.my} y2={g.my} stroke={t.textMuted} strokeDasharray="5 4" strokeWidth="1" />
+              {g.showMx && <line x1={g.mx} x2={g.mx} y1={PAD.top} y2={PAD.top + g.plotH} stroke={t.textMuted} strokeDasharray="5 4" strokeWidth="1" />}
+              {g.showMy && <line x1={PAD.left} x2={PAD.left + g.plotW} y1={g.my} y2={g.my} stroke={t.textMuted} strokeDasharray="5 4" strokeWidth="1" />}
               <rect x={PAD.left} y={PAD.top} width={g.plotW} height={g.plotH} fill="none" stroke={t.cardBorder} />
               <text x={PAD.left + g.plotW} y={PAD.top - 8} fontSize="11" fontWeight="800" fill={t.textFaint} textAnchor="end">better ↗</text>
 
@@ -252,16 +306,20 @@ export default function Scatter({ season, v, query, setQuery, team, onTeam, onPi
               }) : (
                 <>
                   {g.pts.map(p => {
-                    const dim = team && p.team !== team;
-                    return <circle key={p.id} cx={p.px} cy={p.py} r={hover === p.id ? 7 : dim ? 3.5 : 5}
-                      fill={p.color || t.textFaint} fillOpacity={dim ? 0.25 : 0.95} stroke={t.cardBg} strokeWidth={dim ? 0.5 : 1.2} />;
+                    return <circle key={p.id} cx={p.px} cy={p.py} r={hover === p.id ? 7 : 5}
+                      fill={p.color || t.textFaint} fillOpacity={0.95} stroke={t.cardBg} strokeWidth={1.2} />;
                   })}
-                  {g.pts.filter(p => g.named.has(p.id)).map(p => {
-                    const left = p.px > PAD.left + g.plotW - 120;
-                    return <text key={`n${p.id}`} x={p.px + (left ? -9 : 9)} y={p.py + 4} fontSize="11" fontWeight="700" fill={t.text}
-                      textAnchor={left ? "end" : "start"} stroke={t.cardBg} strokeWidth="3" paintOrder="stroke" style={{ pointerEvents: "none" }}>
-                      {p.label.split(" ").slice(-1)[0]}</text>;
+                  {g.labels.filter(l => l.leader).map(({ p, r }) => {
+                    // from the dot's edge to the nearest point of its label
+                    const tx = Math.max(r.x, Math.min(r.x + r.w, p.px)), ty = Math.max(r.y, Math.min(r.y + r.h, p.py));
+                    const d = Math.hypot(tx - p.px, ty - p.py) || 1;
+                    return <line key={`l${p.id}`} x1={p.px + (tx - p.px) / d * 6} y1={p.py + (ty - p.py) / d * 6} x2={tx} y2={ty}
+                      stroke={t.textMuted} strokeWidth="0.8" style={{ pointerEvents: "none" }} />;
                   })}
+                  {g.labels.map(({ p, r }) => (
+                    <text key={`n${p.id}`} x={r.x + 1} y={r.y + LABEL_H - 3} fontSize="11" fontWeight="700" fill={t.text}
+                      stroke={t.cardBg} strokeWidth="3" paintOrder="stroke" style={{ pointerEvents: "none" }}>{p.name}</text>
+                  ))}
                 </>
               )}
             </svg>
@@ -284,7 +342,9 @@ export default function Scatter({ season, v, query, setQuery, team, onTeam, onPi
       </div>
 
       <div style={{ fontSize: 11, color: t.textFaint, marginTop: 8, lineHeight: 1.6 }}>
-        {g ? `${g.pts.length} ${mode === "team" ? "teams" : kind} · dashed lines are the average of those shown (${fmt(X, g.meanX)}, ${fmt(Y, g.meanY)})` : ""}
+        {g ? (g.pts.length < g.all
+          ? `${g.pts.length} ${team} ${kind} · axes fit ${team}'s players; dashed lines are the league average of all ${g.all} (${fmt(X, g.meanX)}, ${fmt(Y, g.meanY)})`
+          : `${g.pts.length} ${mode === "team" ? "teams" : kind} · dashed lines are the average of those shown (${fmt(X, g.meanX)}, ${fmt(Y, g.meanY)})`) : ""}
         {[X, Y].some(c => c?.invert) ? " · a reversed axis runs high to low, so up and right are always better" : ""}
         {basis === "full" ? ` · /${L}: counting stats × ${L} ÷ games played` : ""}
         {mode === "team" ? " · team values: counting stats summed over each team's players (a traded player counts for his latest team), rates and ratings weighted by minutes (skaters) or shots (goalies); team results are this season's" : ""}
