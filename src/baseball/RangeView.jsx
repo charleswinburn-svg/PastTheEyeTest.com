@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import { useTheme } from "./ThemeContext.jsx";
 import {
-  PlayerHeader, SearchableSelect, saveCardAsPng, getHeadshotUrl, getLogoUrl, binColor, textOnBin, teamMarkColor, hexLuminance, mixHex,
+  PlayerHeader, SearchableSelect, saveCardAsPng, getHeadshotUrl, getLogoUrl, currentTeamOf, binColor, textOnBin, teamMarkColor, hexLuminance, mixHex,
 } from "./SharedComponents.jsx";
 import FitToWidth from "../FitToWidth.jsx";
 
@@ -222,14 +222,15 @@ function PlayerRanges({ stats, players, side, year, lastYear }) {
   const cardRef = useRef(null);
   const [pid, setPid] = useState(null);
   const options = useMemo(() => players
-    .map(p => ({ value: String(p.player_id), name: p.name || String(p.player_id), label: p.name || String(p.player_id),
-                 sublabel: [p.team, p.proj?.age != null ? `Age ${p.proj.age}` : null].filter(Boolean).join(" · "),
-                 image: getHeadshotUrl(p.player_id), logo: getLogoUrl(p.team, p.team_id) }))
-    .sort((a, b) => a.name.localeCompare(b.name)), [players]);
+    .map(p => ({ p, cur: currentTeamOf(p.player_id, p.team, p.team_id, year) }))
+    .map(({ p, cur }) => ({ value: String(p.player_id), name: p.name || String(p.player_id), label: p.name || String(p.player_id),
+                 sublabel: [cur.team, p.proj?.age != null ? `Age ${p.proj.age}` : null].filter(Boolean).join(" · "),
+                 image: getHeadshotUrl(p.player_id), logo: getLogoUrl(cur.team, cur.teamId) }))
+    .sort((a, b) => a.name.localeCompare(b.name)), [players, year]);
   const p = players.find(x => String(x.player_id) === pid) || null;
   const rows = useMemo(() => (p ? stats.map(st => rangeRow(st, p)).filter(Boolean) : []), [p, stats]);
 
-  const color = readableOn(teamMarkColor(p?.team) || t.accentSecondary, isDark);
+  const color = readableOn(teamMarkColor(p && currentTeamOf(p.player_id, p.team, p.team_id, year).team) || t.accentSecondary, isDark);
   const reg = MIN_REG[side];
   // playing time the luck term assumes: PA for hitters, innings for pitchers
   const ptRow = rows.find(r => r.n && r.denom === (side === "hitters" ? "pa" : "ip")) || rows.find(r => r.n);

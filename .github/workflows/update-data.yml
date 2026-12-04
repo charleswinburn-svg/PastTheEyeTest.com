@@ -40,11 +40,17 @@ jobs:
         continue-on-error: true
         run: python3 build_headshots.py --max 300
 
+      # Each player's current MLB team (trades, signings), for the latest-season and
+      # projection cards' logos and colors. Never fails the job.
+      - name: Update current teams
+        continue-on-error: true
+        run: python3 build_current_teams.py
+
       - name: Commit updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/*.json competitive_swings_2023_2026.csv data/headshot_cache.json src/baseball/headshotMap.json
+          git add public/*.json competitive_swings_2023_2026.csv data/headshot_cache.json src/baseball/headshotMap.json src/baseball/currentTeams.json
           git diff --staged --quiet || git commit -m "Auto-update data $(date -u +%Y-%m-%d)"
           git pull --rebase origin main
           git push

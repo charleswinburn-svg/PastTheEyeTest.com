@@ -4,6 +4,8 @@ import { useTheme } from "./ThemeContext.jsx";
 import { pctHex, pctInk, readableOnCard } from "../ui/colorScale.js";
 import PercentileBoxes from "../ui/PercentileBoxes.jsx";
 import HEADSHOTS from "./headshotMap.json";
+import CURRENT_TEAMS from "./currentTeams.json";
+import { LATEST_MLB_SEASON } from "../nav/navConfig.js";
 import { CHRISTMAS, HolidayHeadshot, HolidayLogo, CardBorderLights } from "../holiday/Christmas.jsx";
 
 // ── Percentile colors ──
@@ -502,6 +504,36 @@ export function getHeadshotUrl(playerId, px = 213) {
 // is cropped into a round avatar.
 export const HEADSHOT_IMG_STYLE = { width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 0%" };
 
+// ─── A player's team now ───────────────────────────────────
+// Season files carry the team a player finished that season with, so anyone traded or
+// signed since then kept his old logo and colors. currentTeams.json (built daily by
+// build_current_teams.py from MLB's rosters) has the team each MLB player is on now; it
+// replaces the data's team on the projection and newest seasons. Older seasons keep the
+// team the player had that year.
+const MLB_ABBR_BY_ID = {
+  108: "LAA", 109: "AZ", 110: "BAL", 111: "BOS", 112: "CHC", 113: "CIN", 114: "CLE", 115: "COL",
+  116: "DET", 117: "HOU", 118: "KC", 119: "LAD", 120: "WSH", 121: "NYM", 133: "ATH", 134: "PIT",
+  135: "SD", 136: "SEA", 137: "SF", 138: "STL", 139: "TB", 140: "TEX", 141: "TOR", 142: "MIN",
+  143: "PHI", 144: "ATL", 145: "CWS", 146: "MIA", 147: "NYY", 158: "MIL",
+};
+const isCurrentSeason = (season) => season == null || season === ""
+  || String(season).endsWith("P") || parseInt(season, 10) >= parseInt(LATEST_MLB_SEASON, 10);
+
+// → { team, teamId }: the current team for current-season cards, else the one given.
+export function currentTeamOf(playerId, team, teamId, season) {
+  if (playerId && isCurrentSeason(season)) {
+    const id = CURRENT_TEAMS.t?.[String(playerId)];
+    if (MLB_ABBR_BY_ID[id] && TEAM_IDS[normAbbr(team)] !== id) return { team: MLB_ABBR_BY_ID[id], teamId: id };
+  }
+  return { team, teamId };
+}
+
+// Logo for a player's current team on current-season lists (search options etc.).
+export function getPlayerLogoUrl(playerId, team, teamId, season) {
+  const c = currentTeamOf(playerId, team, teamId, season);
+  return getLogoUrl(c.team, c.teamId);
+}
+
 // Resolve a team logo URL. Tries the abbreviation map first, then falls back
 // to teamId — which works for ANY team id (MLB, AAA, WBC) since the logo
 // endpoint is just /mlb-logos/v1/team/{id}/spots/128.
@@ -676,8 +708,12 @@ const HEADER_SIZES = {
   md: { img: 80,  logo: 80,  name: 26, sub: 13.5, init: 24, pad: "14px 18px 12px", gap: 14, px: 213 },
 };
 
-export function PlayerHeader({ name, team, teamId, season, playerId, subtitle, size = "lg", bgColor: bgOverride, logo: logoProp, flag = null }) {
+export function PlayerHeader({ name, team: dataTeam, teamId: dataTeamId, season, playerId, subtitle, size = "lg", bgColor: bgOverride, logo: logoProp, flag = null }) {
   const S = HEADER_SIZES[size] || HEADER_SIZES.lg;
+  // A logo passed in (game Summaries: the team in that game) keeps its team; otherwise
+  // the player's current team on current-season cards.
+  const { team, teamId } = logoProp !== undefined ? { team: dataTeam, teamId: dataTeamId }
+    : currentTeamOf(playerId, dataTeam, dataTeamId, season);
   const headshot = getHeadshotUrl(playerId, CHRISTMAS ? 650 : S.px);
   const directLogo = logoProp !== undefined ? logoProp : getLogoUrl(team, teamId);
   const fallbackTeamId = useFallbackTeamId(playerId, logoProp === undefined && !directLogo);

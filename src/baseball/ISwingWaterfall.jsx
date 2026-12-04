@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import { useTheme } from "./ThemeContext.jsx";
 import {
-  PlayerHeader, SearchableSelect, NewBadge, useISwingNew, useFallbackTeamId, getHeadshotUrl, getLogoUrl,
+  PlayerHeader, SearchableSelect, NewBadge, useISwingNew, useFallbackTeamId, getHeadshotUrl, getLogoUrl, currentTeamOf,
   saveCardAsPng, teamMarkColor, hexLuminance, mixHex, binColor, textOnBin,
   TEAM_IDS, MLB_TEAM_PRIMARY,
 } from "./SharedComponents.jsx";
@@ -110,16 +110,18 @@ export default function ISwingWaterfall({ season, hitters }) {
       .map(([id, r]) => {
         const h = hitterById.get(id);
         const name = h?.name || r.name;
-        return { value: id, name, label: name, sublabel: `${h?.team ? `${h.team} · ` : ""}iSwing+ ${r.iswing}`,
-                 image: getHeadshotUrl(id), logo: getLogoUrl(h?.team, h?.team_id) };
+        const cur = currentTeamOf(id, h?.team, h?.team_id, season);
+        return { value: id, name, label: name, sublabel: `${cur.team ? `${cur.team} · ` : ""}iSwing+ ${r.iswing}`,
+                 image: getHeadshotUrl(id), logo: getLogoUrl(cur.team, cur.teamId) };
       })
       .sort((a, b) => a.name.localeCompare(b.name));
-  }, [data, hitterById]);
+  }, [data, hitterById, season]);
 
   const rec = data && pid ? data[pid] : null;
   const hitter = pid ? hitterById.get(pid) : null;
   const fallbackTeamId = useFallbackTeamId(pid ? Number(pid) : null, !!pid && !hitter?.team);
-  const team = hitter?.team || ABBR_BY_TEAM_ID[fallbackTeamId] || null;
+  const cur = currentTeamOf(pid, hitter?.team || ABBR_BY_TEAM_ID[fallbackTeamId] || null, hitter?.team_id ?? fallbackTeamId ?? null, season);
+  const team = cur.team || null;
   const name = hitter?.name || rec?.name || "";
   const barColor = readableOn(teamMarkColor(team) || t.accentSecondary, isDark);
   const months = useMemo(
@@ -170,7 +172,7 @@ export default function ISwingWaterfall({ season, hitters }) {
                 <PlayerHeader
                   name={name}
                   team={team}
-                  teamId={hitter?.team_id ?? fallbackTeamId}
+                  teamId={cur.teamId ?? fallbackTeamId}
                   season={season}
                   playerId={Number(pid)}
                   subtitle={`${season} iSwing+ Breakdown`}

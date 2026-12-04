@@ -12,7 +12,7 @@ import StuffWaterfall from "./StuffWaterfall.jsx";
 import ProjectionMovers from "./ProjectionMovers.jsx";
 import RangeView from "./RangeView.jsx";
 import BadgeGallery from "../badges/BadgeGallery.jsx";
-import { fuzzyLookup, binColor, textOnBin, BIN_COLORS, pctToBin, SearchableSelect, exportRowsAsCsv, NewBadge, useISwingNew, getHeadshotUrl, getLogoUrl } from "./SharedComponents.jsx";
+import { fuzzyLookup, binColor, textOnBin, BIN_COLORS, pctToBin, SearchableSelect, exportRowsAsCsv, NewBadge, useISwingNew, getHeadshotUrl, getLogoUrl, currentTeamOf } from "./SharedComponents.jsx";
 import { useTheme } from "./ThemeContext.jsx";
 import { useLocation, navigate, setQuery } from "../router.jsx";
 import { Toolbar } from "../nav/Toolbar.jsx";
@@ -315,16 +315,17 @@ function BaseballApp() {
       const name = nameOf(p);
       if (!name || seen.has(name)) continue;
       seen.add(name);
-      out.push({ value: name, label: name, sublabel: p.team || "",
-                 image: getHeadshotUrl(p.player_id), logo: getLogoUrl(p.team, p.team_id) });
+      const cur = currentTeamOf(p.player_id, p.team, p.team_id, season);
+      out.push({ value: name, label: name, sublabel: cur.team || "",
+                 image: getHeadshotUrl(p.player_id), logo: getLogoUrl(cur.team, cur.teamId) });
     }
     return out.sort((a, b) => a.label.localeCompare(b.label));
   };
-  const hitterOpts = useMemo(() => searchOpts(hittersFull), [hittersFull]);
-  const pitcherOpts = useMemo(() => searchOpts(pitchersFull), [pitchersFull]);
-  const aaaHitterOpts = useMemo(() => searchOpts(aaaHittersFull), [aaaHittersFull]);
-  const aaaPitcherOpts = useMemo(() => searchOpts(aaaPitchersFull), [aaaPitchersFull]);
-  const fielderOpts = useMemo(() => searchOpts(fielders, f => f.name), [fielders]);
+  const hitterOpts = useMemo(() => searchOpts(hittersFull), [hittersFull, season]);
+  const pitcherOpts = useMemo(() => searchOpts(pitchersFull), [pitchersFull, season]);
+  const aaaHitterOpts = useMemo(() => searchOpts(aaaHittersFull), [aaaHittersFull, season]);
+  const aaaPitcherOpts = useMemo(() => searchOpts(aaaPitchersFull), [aaaPitchersFull, season]);
+  const fielderOpts = useMemo(() => searchOpts(fielders, f => f.name), [fielders, season]);
   const curAaaHitter  = useMemo(() => aaaHittersFull.find(h => h.displayName === selectedHitter)  || null, [aaaHittersFull, selectedHitter]);
   const curAaaPitcher = useMemo(() => aaaPitchersFull.find(p => p.displayName === selectedPitcher) || null, [aaaPitchersFull, selectedPitcher]);
 

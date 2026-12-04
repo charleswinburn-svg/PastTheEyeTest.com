@@ -277,8 +277,8 @@ const FUR_BELOW = (96 - 81) / 108;
 // `f`: the image fit; X / Y map image fractions to px; Dw: the image's drawn width (px).
 // The band is as wide as the head and its fur ends ABOVE the eyes:
 //   cap found (MLB): fur bottom on the brim (eyes are ~12-15% of a head-width below it)
-//   no cap (NHL):    fur bottom on the hairline found by skin color, or, if the hairline
-//                    can't be told from the hair, 30% of a head-width below the top
+//   no cap (NHL):    fur pulled down onto the upper forehead, 38-46% of a head-width
+//                    below the top
 function placeHat(f, capped, X, Y, Dw) {
   const headPx = f.headW * Dw, top = Y(f.top);
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -291,10 +291,16 @@ function placeHat(f, capped, X, Y, Dw) {
     return { bandPx, cx: X(f.cap.cx), bandCy: top + (drop + 0.035) * headPx - bandPx * FUR_BELOW };
   }
   const bandPx = headPx * 0.92;
-  // no cap: the hairline found by skin color, kept between 12% and 36% of a head-width
-  // below the top (NHL eyes sit ~50% down); if it can't be found, 30% (42% with a cap)
-  let drop = capped ? 0.42 : 0.3;
-  if (f.skinTop != null) drop = clamp((Y(f.skinTop) - top) / headPx + 0.02, 0.12, capped ? 0.5 : 0.36);
+  // No cap (NHL): nothing on the head to sit on, so the hat is pulled down over the hair
+  // like a real one, its fur on the upper forehead. On NHL headshots the eyes sit ~65% of
+  // a head-width below the top and the hairline ~30%; the skin-color hairline reads too
+  // high on light or shiny hair, so it only nudges the fur between 38% and 46%.
+  // A capped head whose cap wasn't found (MLB) keeps the fur just under the hairline.
+  let drop = capped ? 0.42 : 0.4;
+  if (f.skinTop != null) {
+    const hair = (Y(f.skinTop) - top) / headPx;
+    drop = capped ? clamp(hair + 0.02, 0.12, 0.5) : clamp(hair + 0.1, 0.38, 0.46);
+  }
   return { bandPx, cx: X(f.cx), bandCy: top + drop * headPx - bandPx * FUR_BELOW };
 }
 

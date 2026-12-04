@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import { useTheme } from "./ThemeContext.jsx";
 import {
-  PlayerHeader, SearchableSelect, useFallbackTeamId, getHeadshotUrl, getLogoUrl,
+  PlayerHeader, SearchableSelect, useFallbackTeamId, getHeadshotUrl, getLogoUrl, currentTeamOf,
   saveCardAsPng, teamMarkColor, hexLuminance, mixHex, binColor, textOnBin,
   TEAM_IDS, MLB_TEAM_PRIMARY,
 } from "./SharedComponents.jsx";
@@ -297,16 +297,19 @@ export default function StuffWaterfall({ season, pitchers }) {
         const r = data[id];
         const name = p?.name || r?.name || id;
         const types = r?.types && mode === "season" ? Object.keys(r.types).join(" · ") : "";
-        return { value: id, name, label: name, sublabel: [p?.team, types].filter(Boolean).join(" · "),
-                 image: getHeadshotUrl(id), logo: getLogoUrl(p?.team, p?.team_id) };
+        const cur = currentTeamOf(id, p?.team, p?.team_id, season);
+        return { value: id, name, label: name, sublabel: [cur.team, types].filter(Boolean).join(" · "),
+                 image: getHeadshotUrl(id), logo: getLogoUrl(cur.team, cur.teamId) };
       })
       .sort((a, b) => a.name.localeCompare(b.name));
-  }, [data, pitcherById, mode]);
+  }, [data, pitcherById, mode, season]);
 
   const pitcher = pid ? pitcherById.get(pid) : null;
   const fallbackTeamId = useFallbackTeamId(pid ? Number(pid) : null, !!pid && !pitcher?.team);
-  const team = pitcher?.team || ABBR_BY_TEAM_ID[fallbackTeamId] || null;
-  const teamId = pitcher?.team_id ?? TEAM_IDS[team] ?? fallbackTeamId ?? null;
+  const cur = currentTeamOf(pid, pitcher?.team || ABBR_BY_TEAM_ID[fallbackTeamId] || null,
+    pitcher?.team_id ?? TEAM_IDS[pitcher?.team] ?? fallbackTeamId ?? null, season);
+  const team = cur.team || null;
+  const teamId = cur.teamId ?? null;
   const seasonYear = Number(String(season).replace(/\D/g, ""));
   const isCurrentSeason = seasonYear === new Date().getFullYear();
 
@@ -497,7 +500,7 @@ export default function StuffWaterfall({ season, pitchers }) {
                 <PlayerHeader
                   name={name}
                   team={team}
-                  teamId={pitcher?.team_id ?? fallbackTeamId}
+                  teamId={teamId ?? fallbackTeamId}
                   season={season}
                   playerId={Number(pid)}
                   subtitle={mode === "game"
