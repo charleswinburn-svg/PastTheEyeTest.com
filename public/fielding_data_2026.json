@@ -1381,9 +1381,9 @@
               "value": 2.0
             },
             "frv": {
-              "display": "-0.2",
-              "pctile": 54,
-              "value": -0.2
+              "display": "0.2",
+              "pctile": 59,
+              "value": 0.2
             },
             "drp": {
               "display": "0.1",
@@ -1391,9 +1391,9 @@
               "value": 0.1
             },
             "oaa": {
-              "display": "-1.0",
-              "pctile": 38,
-              "value": -1.0
+              "display": "0.0",
+              "pctile": 54,
+              "value": 0.0
             },
             "frv_range": {
               "display": "0.0",
@@ -1411,9 +1411,9 @@
               "value": 0.1
             },
             "oaa_in": {
-              "display": "0.0",
-              "pctile": 49,
-              "value": 0.0
+              "display": "1.0",
+              "pctile": 75,
+              "value": 1.0
             },
             "oaa_back": {
               "display": "0.0",
@@ -1431,14 +1431,14 @@
               "value": -1.0
             },
             "oaa_success": {
-              "display": "81.0",
-              "pctile": 91,
-              "value": 81.0
+              "display": "83.0",
+              "pctile": 95,
+              "value": 83.0
             },
             "esra": {
-              "display": "-1.0",
-              "pctile": 41,
-              "value": -1.0
+              "display": "0.0",
+              "pctile": 53,
+              "value": 0.0
             },
             "frv_receiving": {
               "display": "0.3",
@@ -4349,9 +4349,9 @@
               "value": -2.0
             },
             "frv": {
-              "display": "7.2",
+              "display": "7.3",
               "pctile": 97,
-              "value": 7.2
+              "value": 7.3
             },
             "drp": {
               "display": "0.0",
@@ -4360,7 +4360,7 @@
             },
             "oaa": {
               "display": "0.0",
-              "pctile": 53,
+              "pctile": 54,
               "value": 0.0
             },
             "frv_range": {
@@ -4379,9 +4379,9 @@
               "value": 0.0
             },
             "oaa_in": {
-              "display": "-3.0",
-              "pctile": 2,
-              "value": -3.0
+              "display": "-2.0",
+              "pctile": 7,
+              "value": -2.0
             },
             "oaa_back": {
               "display": "1.0",
@@ -9392,7 +9392,7 @@
             },
             "oaa": {
               "display": "-4.0",
-              "pctile": 14,
+              "pctile": 13,
               "value": -4.0
             },
             "frv_range": {
@@ -9679,7 +9679,7 @@
             },
             "frv": {
               "display": "-1.9",
-              "pctile": 27,
+              "pctile": 26,
               "value": -1.9
             },
             "drp": {
@@ -10072,7 +10072,7 @@
             },
             "oaa": {
               "display": "-4.0",
-              "pctile": 14,
+              "pctile": 13,
               "value": -4.0
             },
             "frv_range": {
@@ -10092,7 +10092,7 @@
             },
             "oaa_in": {
               "display": "-1.0",
-              "pctile": 24,
+              "pctile": 23,
               "value": -1.0
             },
             "oaa_back": {
@@ -16142,9 +16142,9 @@
               "value": -8.0
             },
             "frv": {
-              "display": "-4.9",
-              "pctile": 7,
-              "value": -4.9
+              "display": "-4.3",
+              "pctile": 10,
+              "value": -4.3
             },
             "drp": {
               "display": "-0.8",
@@ -16152,14 +16152,14 @@
               "value": -0.8
             },
             "oaa": {
-              "display": "-7.0",
-              "pctile": 4,
-              "value": -7.0
+              "display": "-6.0",
+              "pctile": 5,
+              "value": -6.0
             },
             "frv_range": {
-              "display": "-5.0",
-              "pctile": 4,
-              "value": -5.0
+              "display": "-4.0",
+              "pctile": 8,
+              "value": -4.0
             },
             "drs_rpm": {
               "display": "-6.0",
@@ -16172,9 +16172,9 @@
               "value": -0.8
             },
             "oaa_in": {
-              "display": "-2.0",
-              "pctile": 9,
-              "value": -2.0
+              "display": "-1.0",
+              "pctile": 23,
+              "value": -1.0
             },
             "oaa_back": {
               "display": "1.0",
@@ -17819,7 +17819,7 @@
             },
             "frv": {
               "display": "1.9",
-              "pctile": 81,
+              "pctile": 82,
               "value": 1.9
             },
             "drp": {
@@ -17829,12 +17829,12 @@
             },
             "oaa": {
               "display": "1.0",
-              "pctile": 73,
+              "pctile": 74,
               "value": 1.0
             },
             "frv_range": {
               "display": "1.0",
-              "pctile": 77,
+              "pctile": 78,
               "value": 1.0
             },
             "drs_rpm": {
@@ -17869,7 +17869,7 @@
             },
             "oaa_success": {
               "display": "82.0",
-              "pctile": 94,
+              "pctile": 92,
               "value": 82.0
             },
             "esra": {
@@ -19834,7 +19834,7 @@
             },
             "frv_arm": {
               "display": "-0.2",
-              "pctile": 46,
+              "pctile": 47,
               "value": -0.2
             },
             "thr": {
@@ -22141,7 +22141,7 @@
             },
             "frv": {
               "display": "-1.8",
-              "pctile": 30,
+              "pctile": 28,
               "value": -1.8
             },
             "drp": {
@@ -22191,7 +22191,7 @@
             },
             "oaa_success": {
               "display": "68.0",
-              "pctile": 25,
+              "pctile": 24,
               "value": 68.0
             },
             "esra": {
@@ -22732,7 +22732,7 @@
             },
             "frv": {
               "display": "-0.6",
-              "pctile": 46,
+              "pctile": 47,
               "value": -0.6
             },
             "drp": {
@@ -22762,7 +22762,7 @@
             },
             "oaa_in": {
               "display": "-1.0",
-              "pctile": 24,
+              "pctile": 23,
               "value": -1.0
             },
             "oaa_back": {
@@ -22782,7 +22782,7 @@
             },
             "oaa_success": {
               "display": "68.0",
-              "pctile": 25,
+              "pctile": 24,
               "value": 68.0
             },
             "esra": {
@@ -26731,7 +26731,7 @@
             },
             "frv": {
               "display": "1.9",
-              "pctile": 82,
+              "pctile": 81,
               "value": 1.9
             },
             "drp": {
@@ -26741,7 +26741,7 @@
             },
             "oaa": {
               "display": "0.0",
-              "pctile": 53,
+              "pctile": 54,
               "value": 0.0
             },
             "frv_range": {
@@ -26761,7 +26761,7 @@
             },
             "oaa_in": {
               "display": "-2.0",
-              "pctile": 9,
+              "pctile": 7,
               "value": -2.0
             },
             "oaa_back": {
@@ -26780,14 +26780,14 @@
               "value": 1.0
             },
             "oaa_success": {
-              "display": "67.0",
-              "pctile": 18,
-              "value": 67.0
+              "display": "66.0",
+              "pctile": 15,
+              "value": 66.0
             },
             "esra": {
-              "display": "1.0",
-              "pctile": 68,
-              "value": 1.0
+              "display": "0.0",
+              "pctile": 53,
+              "value": 0.0
             },
             "frv_receiving": {
               "display": "1.2",
@@ -26847,9 +26847,9 @@
               "value": 0.0
             },
             "frv": {
-              "display": "-9.7",
+              "display": "-9.8",
               "pctile": 1,
-              "value": -9.7
+              "value": -9.8
             },
             "drp": {
               "display": "-0.2",
@@ -26858,12 +26858,12 @@
             },
             "oaa": {
               "display": "-5.0",
-              "pctile": 10,
+              "pctile": 9,
               "value": -5.0
             },
             "frv_range": {
               "display": "-4.0",
-              "pctile": 9,
+              "pctile": 8,
               "value": -4.0
             },
             "drs_rpm": {
@@ -26878,7 +26878,7 @@
             },
             "oaa_in": {
               "display": "2.0",
-              "pctile": 89,
+              "pctile": 90,
               "value": 2.0
             },
             "oaa_back": {
@@ -26898,12 +26898,12 @@
             },
             "oaa_success": {
               "display": "68.0",
-              "pctile": 25,
+              "pctile": 24,
               "value": 68.0
             },
             "esra": {
               "display": "-2.0",
-              "pctile": 34,
+              "pctile": 33,
               "value": -2.0
             },
             "frv_receiving": {
@@ -27063,9 +27063,9 @@
             "value": -5.0
           },
           "frv": {
-            "display": "-12.3",
+            "display": "-12.4",
             "pctile": 1,
-            "value": -12.3
+            "value": -12.4
           },
           "drp": {
             "display": "-1.5",
@@ -30538,7 +30538,7 @@
           },
           "frv_range": {
             "display": "-8.0",
-            "pctile": 5,
+            "pctile": 4,
             "value": -8.0
           },
           "drs_rpm": {
@@ -32020,7 +32020,7 @@
             },
             "oaa_in": {
               "display": "-1.0",
-              "pctile": 24,
+              "pctile": 23,
               "value": -1.0
             },
             "oaa_back": {
@@ -35376,7 +35376,7 @@
             },
             "frv": {
               "display": "-1.1",
-              "pctile": 34,
+              "pctile": 35,
               "value": -1.1
             },
             "drp": {
@@ -35386,7 +35386,7 @@
             },
             "oaa": {
               "display": "0.0",
-              "pctile": 53,
+              "pctile": 54,
               "value": 0.0
             },
             "frv_range": {
@@ -35425,9 +35425,9 @@
               "value": 0.0
             },
             "oaa_success": {
-              "display": "68.0",
-              "pctile": 25,
-              "value": 68.0
+              "display": "70.0",
+              "pctile": 37,
+              "value": 70.0
             },
             "esra": {
               "display": "0.0",
@@ -36611,12 +36611,12 @@
             },
             "oaa": {
               "display": "1.0",
-              "pctile": 73,
+              "pctile": 74,
               "value": 1.0
             },
             "frv_range": {
               "display": "1.0",
-              "pctile": 77,
+              "pctile": 78,
               "value": 1.0
             },
             "drs_rpm": {
@@ -36651,7 +36651,7 @@
             },
             "oaa_success": {
               "display": "74.0",
-              "pctile": 60,
+              "pctile": 61,
               "value": 74.0
             },
             "esra": {
@@ -39196,9 +39196,9 @@
               "value": 3.0
             },
             "frv": {
-              "display": "6.7",
+              "display": "6.6",
               "pctile": 95,
-              "value": 6.7
+              "value": 6.6
             },
             "drp": {
               "display": "1.3",
@@ -39227,7 +39227,7 @@
             },
             "oaa_in": {
               "display": "3.0",
-              "pctile": 95,
+              "pctile": 96,
               "value": 3.0
             },
             "oaa_back": {
@@ -39247,12 +39247,12 @@
             },
             "oaa_success": {
               "display": "76.0",
-              "pctile": 73,
+              "pctile": 74,
               "value": 76.0
             },
             "esra": {
               "display": "1.0",
-              "pctile": 68,
+              "pctile": 69,
               "value": 1.0
             },
             "frv_receiving": {
@@ -39324,12 +39324,12 @@
             },
             "oaa": {
               "display": "-5.0",
-              "pctile": 10,
+              "pctile": 9,
               "value": -5.0
             },
             "frv_range": {
               "display": "-4.0",
-              "pctile": 9,
+              "pctile": 8,
               "value": -4.0
             },
             "drs_rpm": {
@@ -39344,7 +39344,7 @@
             },
             "oaa_in": {
               "display": "-2.0",
-              "pctile": 9,
+              "pctile": 7,
               "value": -2.0
             },
             "oaa_back": {
@@ -39364,7 +39364,7 @@
             },
             "oaa_success": {
               "display": "61.0",
-              "pctile": 5,
+              "pctile": 4,
               "value": 61.0
             },
             "esra": {
@@ -39567,7 +39567,7 @@
             },
             "frv": {
               "display": "0.1",
-              "pctile": 58,
+              "pctile": 56,
               "value": 0.1
             },
             "drp": {
@@ -39577,7 +39577,7 @@
             },
             "oaa": {
               "display": "0.0",
-              "pctile": 53,
+              "pctile": 54,
               "value": 0.0
             },
             "frv_range": {
@@ -39617,12 +39617,12 @@
             },
             "oaa_success": {
               "display": "75.0",
-              "pctile": 67,
+              "pctile": 68,
               "value": 75.0
             },
             "esra": {
               "display": "1.0",
-              "pctile": 68,
+              "pctile": 69,
               "value": 1.0
             },
             "frv_receiving": {
@@ -41608,7 +41608,7 @@
             },
             "oaa_in": {
               "display": "-1.0",
-              "pctile": 24,
+              "pctile": 23,
               "value": -1.0
             },
             "oaa_back": {
@@ -42315,12 +42315,12 @@
             },
             "oaa": {
               "display": "1.0",
-              "pctile": 73,
+              "pctile": 74,
               "value": 1.0
             },
             "frv_range": {
               "display": "1.0",
-              "pctile": 77,
+              "pctile": 78,
               "value": 1.0
             },
             "drs_rpm": {
@@ -42355,12 +42355,12 @@
             },
             "oaa_success": {
               "display": "75.0",
-              "pctile": 67,
+              "pctile": 68,
               "value": 75.0
             },
             "esra": {
               "display": "1.0",
-              "pctile": 68,
+              "pctile": 69,
               "value": 1.0
             },
             "frv_receiving": {
@@ -43881,9 +43881,9 @@
               "value": -2.0
             },
             "frv": {
-              "display": "-4.4",
-              "pctile": 10,
-              "value": -4.4
+              "display": "-4.5",
+              "pctile": 8,
+              "value": -4.5
             },
             "drp": {
               "display": "-0.1",
@@ -43897,7 +43897,7 @@
             },
             "frv_range": {
               "display": "-4.0",
-              "pctile": 9,
+              "pctile": 8,
               "value": -4.0
             },
             "drs_rpm": {
@@ -43912,7 +43912,7 @@
             },
             "oaa_in": {
               "display": "-1.0",
-              "pctile": 24,
+              "pctile": 23,
               "value": -1.0
             },
             "oaa_back": {
@@ -43932,7 +43932,7 @@
             },
             "oaa_success": {
               "display": "61.0",
-              "pctile": 5,
+              "pctile": 4,
               "value": 61.0
             },
             "esra": {
@@ -44092,9 +44092,9 @@
             "value": -3.0
           },
           "frv": {
-            "display": "-7.1",
+            "display": "-7.2",
             "pctile": 7,
-            "value": -7.1
+            "value": -7.2
           },
           "drp": {
             "display": "-0.5",
@@ -47603,7 +47603,7 @@
             },
             "oaa": {
               "display": "0.0",
-              "pctile": 53,
+              "pctile": 54,
               "value": 0.0
             },
             "frv_range": {
@@ -47643,12 +47643,12 @@
             },
             "oaa_success": {
               "display": "81.0",
-              "pctile": 91,
+              "pctile": 90,
               "value": 81.0
             },
             "esra": {
               "display": "2.0",
-              "pctile": 81,
+              "pctile": 82,
               "value": 2.0
             },
             "frv_receiving": {
@@ -49261,7 +49261,7 @@
             },
             "frv": {
               "display": "-1.9",
-              "pctile": 28,
+              "pctile": 27,
               "value": -1.9
             },
             "drp": {
@@ -49271,7 +49271,7 @@
             },
             "oaa": {
               "display": "0.0",
-              "pctile": 53,
+              "pctile": 54,
               "value": 0.0
             },
             "frv_range": {
@@ -61291,7 +61291,7 @@
             },
             "oaa": {
               "display": "0.0",
-              "pctile": 53,
+              "pctile": 54,
               "value": 0.0
             },
             "frv_range": {
@@ -61311,7 +61311,7 @@
             },
             "oaa_in": {
               "display": "-1.0",
-              "pctile": 24,
+              "pctile": 23,
               "value": -1.0
             },
             "oaa_back": {
@@ -61331,12 +61331,12 @@
             },
             "oaa_success": {
               "display": "83.0",
-              "pctile": 96,
+              "pctile": 95,
               "value": 83.0
             },
             "esra": {
               "display": "-2.0",
-              "pctile": 34,
+              "pctile": 33,
               "value": -2.0
             },
             "frv_receiving": {
@@ -61486,9 +61486,9 @@
             "value": 0.0
           },
           "frv": {
-            "display": "-1.5",
+            "display": "-1.6",
             "pctile": 40,
-            "value": -1.5
+            "value": -1.6
           },
           "drp": {
             "display": "-1.1",
@@ -61976,7 +61976,7 @@
             },
             "oaa": {
               "display": "0.0",
-              "pctile": 53,
+              "pctile": 54,
               "value": 0.0
             },
             "frv_range": {
@@ -62021,7 +62021,7 @@
             },
             "esra": {
               "display": "2.0",
-              "pctile": 81,
+              "pctile": 82,
               "value": 2.0
             },
             "frv_receiving": {
@@ -66296,9 +66296,9 @@
               "value": 2.0
             },
             "frv": {
-              "display": "1.7",
-              "pctile": 80,
-              "value": 1.7
+              "display": "1.6",
+              "pctile": 79,
+              "value": 1.6
             },
             "drp": {
               "display": "-0.4",
@@ -66307,7 +66307,7 @@
             },
             "oaa": {
               "display": "0.0",
-              "pctile": 53,
+              "pctile": 54,
               "value": 0.0
             },
             "frv_range": {
@@ -71108,7 +71108,7 @@
             },
             "esra": {
               "display": "-2.0",
-              "pctile": 34,
+              "pctile": 33,
               "value": -2.0
             },
             "frv_receiving": {
@@ -71268,9 +71268,9 @@
             "value": -3.0
           },
           "frv": {
-            "display": "-3.8",
+            "display": "-3.9",
             "pctile": 22,
-            "value": -3.8
+            "value": -3.9
           },
           "drp": {
             "display": "-1.4",
@@ -72101,7 +72101,7 @@
             },
             "frv": {
               "display": "-0.5",
-              "pctile": 47,
+              "pctile": 48,
               "value": -0.5
             },
             "drp": {
@@ -72151,12 +72151,12 @@
             },
             "oaa_success": {
               "display": "68.0",
-              "pctile": 25,
+              "pctile": 24,
               "value": 68.0
             },
             "esra": {
               "display": "-2.0",
-              "pctile": 34,
+              "pctile": 33,
               "value": -2.0
             },
             "frv_receiving": {
@@ -79119,7 +79119,7 @@
             },
             "frv_range": {
               "display": "1.0",
-              "pctile": 77,
+              "pctile": 78,
               "value": 1.0
             },
             "drs_rpm": {
@@ -79159,7 +79159,7 @@
             },
             "esra": {
               "display": "1.0",
-              "pctile": 68,
+              "pctile": 69,
               "value": 1.0
             },
             "frv_receiving": {
@@ -79330,12 +79330,12 @@
           },
           "oaa": {
             "display": "2.0",
-            "pctile": 81,
+            "pctile": 82,
             "value": 2.0
           },
           "frv_range": {
             "display": "1.0",
-            "pctile": 74,
+            "pctile": 76,
             "value": 1.0
           },
           "drs_rpm": {
@@ -79523,7 +79523,7 @@
             },
             "oaa": {
               "display": "0.0",
-              "pctile": 53,
+              "pctile": 54,
               "value": 0.0
             },
             "frv_range": {
@@ -79568,7 +79568,7 @@
             },
             "esra": {
               "display": "1.0",
-              "pctile": 68,
+              "pctile": 69,
               "value": 1.0
             },
             "frv_receiving": {
@@ -83609,9 +83609,9 @@
               "value": 0.0
             },
             "frv": {
-              "display": "-2.0",
-              "pctile": 26,
-              "value": -2.0
+              "display": "-1.6",
+              "pctile": 33,
+              "value": -1.6
             },
             "drp": {
               "display": "0.0",
@@ -83624,9 +83624,9 @@
               "value": -1.0
             },
             "frv_range": {
-              "display": "-1.0",
-              "pctile": 35,
-              "value": -1.0
+              "display": "0.0",
+              "pctile": 55,
+              "value": 0.0
             },
             "drs_rpm": {
               "display": "1.0",
@@ -83639,9 +83639,9 @@
               "value": 0.0
             },
             "oaa_in": {
-              "display": "-1.0",
-              "pctile": 24,
-              "value": -1.0
+              "display": "0.0",
+              "pctile": 49,
+              "value": 0.0
             },
             "oaa_back": {
               "display": "-1.0",
@@ -83659,13 +83659,13 @@
               "value": -1.0
             },
             "oaa_success": {
-              "display": "73.0",
-              "pctile": 53,
-              "value": 73.0
+              "display": "74.0",
+              "pctile": 61,
+              "value": 74.0
             },
             "esra": {
               "display": "-1.0",
-              "pctile": 41,
+              "pctile": 40,
               "value": -1.0
             },
             "frv_receiving": {
@@ -83820,9 +83820,9 @@
             "value": -4.0
           },
           "frv": {
-            "display": "-9.2",
+            "display": "-8.9",
             "pctile": 2,
-            "value": -9.2
+            "value": -8.9
           },
           "drp": {
             "display": "-1.6",
@@ -83835,9 +83835,9 @@
             "value": -10.0
           },
           "frv_range": {
-            "display": "-9.0",
-            "pctile": 2,
-            "value": -9.0
+            "display": "-8.0",
+            "pctile": 4,
+            "value": -8.0
           },
           "drs_rpm": {
             "display": "-7.0",
@@ -84403,7 +84403,7 @@
             },
             "oaa_success": {
               "display": "74.0",
-              "pctile": 60,
+              "pctile": 61,
               "value": 74.0
             },
             "esra": {
@@ -84670,7 +84670,7 @@
           },
           "oaa": {
             "display": "-2.0",
-            "pctile": 41,
+            "pctile": 42,
             "value": -2.0
           },
           "frv_range": {
@@ -84959,9 +84959,9 @@
               "value": -4.0
             },
             "frv": {
-              "display": "-4.1",
-              "pctile": 11,
-              "value": -4.1
+              "display": "-3.7",
+              "pctile": 12,
+              "value": -3.7
             },
             "drp": {
               "display": "-1.1",
@@ -84969,9 +84969,9 @@
               "value": -1.1
             },
             "oaa": {
-              "display": "-5.0",
-              "pctile": 10,
-              "value": -5.0
+              "display": "-4.0",
+              "pctile": 13,
+              "value": -4.0
             },
             "frv_range": {
               "display": "-3.0",
@@ -84990,7 +84990,7 @@
             },
             "oaa_in": {
               "display": "-2.0",
-              "pctile": 9,
+              "pctile": 7,
               "value": -2.0
             },
             "oaa_back": {
@@ -85009,14 +85009,14 @@
               "value": -1.0
             },
             "oaa_success": {
-              "display": "68.0",
-              "pctile": 25,
-              "value": 68.0
+              "display": "69.0",
+              "pctile": 31,
+              "value": 69.0
             },
             "esra": {
-              "display": "-2.0",
-              "pctile": 34,
-              "value": -2.0
+              "display": "-1.0",
+              "pctile": 40,
+              "value": -1.0
             },
             "frv_receiving": {
               "display": "-0.1",
@@ -85221,9 +85221,9 @@
             "value": -6.0
           },
           "frv": {
-            "display": "-7.5",
-            "pctile": 4,
-            "value": -7.5
+            "display": "-7.1",
+            "pctile": 6,
+            "value": -7.1
           },
           "drp": {
             "display": "-1.6",
@@ -85231,9 +85231,9 @@
             "value": -1.6
           },
           "oaa": {
-            "display": "-8.0",
+            "display": "-7.0",
             "pctile": 8,
-            "value": -8.0
+            "value": -7.0
           },
           "frv_range": {
             "display": "-6.0",
@@ -85327,9 +85327,9 @@
               "value": 1.0
             },
             "frv": {
-              "display": "4.4",
+              "display": "4.2",
               "pctile": 92,
-              "value": 4.4
+              "value": 4.2
             },
             "drp": {
               "display": "0.2",
@@ -85338,12 +85338,12 @@
             },
             "oaa": {
               "display": "1.0",
-              "pctile": 73,
+              "pctile": 74,
               "value": 1.0
             },
             "frv_range": {
               "display": "1.0",
-              "pctile": 77,
+              "pctile": 78,
               "value": 1.0
             },
             "drs_rpm": {
@@ -85358,7 +85358,7 @@
             },
             "oaa_in": {
               "display": "-1.0",
-              "pctile": 24,
+              "pctile": 23,
               "value": -1.0
             },
             "oaa_back": {
@@ -85445,7 +85445,7 @@
             },
             "frv": {
               "display": "-0.4",
-              "pctile": 50,
+              "pctile": 51,
               "value": -0.4
             },
             "drp": {
@@ -89443,9 +89443,9 @@
               "value": 0.2
             },
             "oaa": {
-              "display": "0.0",
-              "pctile": 53,
-              "value": 0.0
+              "display": "-1.0",
+              "pctile": 38,
+              "value": -1.0
             },
             "frv_range": {
               "display": "0.0",
@@ -89464,7 +89464,7 @@
             },
             "oaa_in": {
               "display": "2.0",
-              "pctile": 89,
+              "pctile": 90,
               "value": 2.0
             },
             "oaa_back": {
@@ -89484,7 +89484,7 @@
             },
             "oaa_success": {
               "display": "76.0",
-              "pctile": 73,
+              "pctile": 74,
               "value": 76.0
             },
             "esra": {
@@ -91380,7 +91380,7 @@
             },
             "frv_range": {
               "display": "1.0",
-              "pctile": 77,
+              "pctile": 78,
               "value": 1.0
             },
             "drs_rpm": {
@@ -91395,7 +91395,7 @@
             },
             "oaa_in": {
               "display": "2.0",
-              "pctile": 89,
+              "pctile": 90,
               "value": 2.0
             },
             "oaa_back": {
@@ -91415,12 +91415,12 @@
             },
             "oaa_success": {
               "display": "75.0",
-              "pctile": 67,
+              "pctile": 68,
               "value": 75.0
             },
             "esra": {
               "display": "2.0",
-              "pctile": 81,
+              "pctile": 82,
               "value": 2.0
             },
             "frv_receiving": {
@@ -93889,7 +93889,7 @@
             },
             "frv": {
               "display": "-1.8",
-              "pctile": 32,
+              "pctile": 31,
               "value": -1.8
             },
             "drp": {
@@ -99144,9 +99144,9 @@
               "value": -6.0
             },
             "frv": {
-              "display": "0.1",
-              "pctile": 59,
-              "value": 0.1
+              "display": "0.3",
+              "pctile": 60,
+              "value": 0.3
             },
             "drp": {
               "display": "-0.9",
@@ -99175,7 +99175,7 @@
             },
             "oaa_in": {
               "display": "-2.0",
-              "pctile": 9,
+              "pctile": 7,
               "value": -2.0
             },
             "oaa_back": {
@@ -99194,14 +99194,14 @@
               "value": 3.0
             },
             "oaa_success": {
-              "display": "72.0",
-              "pctile": 47,
-              "value": 72.0
+              "display": "73.0",
+              "pctile": 53,
+              "value": 73.0
             },
             "esra": {
-              "display": "0.0",
-              "pctile": 53,
-              "value": 0.0
+              "display": "1.0",
+              "pctile": 69,
+              "value": 1.0
             },
             "frv_receiving": {
               "display": "-2.8",
@@ -101342,9 +101342,9 @@
               "value": 1.0
             },
             "frv": {
-              "display": "-0.2",
-              "pctile": 53,
-              "value": -0.2
+              "display": "0.1",
+              "pctile": 55,
+              "value": 0.1
             },
             "drp": {
               "display": "-0.1",
@@ -101352,13 +101352,13 @@
               "value": -0.1
             },
             "oaa": {
-              "display": "1.0",
-              "pctile": 73,
-              "value": 1.0
+              "display": "2.0",
+              "pctile": 87,
+              "value": 2.0
             },
             "frv_range": {
               "display": "1.0",
-              "pctile": 77,
+              "pctile": 78,
               "value": 1.0
             },
             "drs_rpm": {
@@ -101392,14 +101392,14 @@
               "value": -1.0
             },
             "oaa_success": {
-              "display": "80.0",
-              "pctile": 89,
-              "value": 80.0
+              "display": "82.0",
+              "pctile": 92,
+              "value": 82.0
             },
             "esra": {
-              "display": "3.0",
-              "pctile": 89,
-              "value": 3.0
+              "display": "4.0",
+              "pctile": 94,
+              "value": 4.0
             },
             "frv_receiving": {
               "display": "-1.1",
@@ -101553,9 +101553,9 @@
             "value": 1.0
           },
           "frv": {
-            "display": "1.1",
+            "display": "1.4",
             "pctile": 72,
-            "value": 1.1
+            "value": 1.4
           },
           "drp": {
             "display": "-0.2",
@@ -101563,13 +101563,13 @@
             "value": -0.2
           },
           "oaa": {
-            "display": "3.0",
-            "pctile": 88,
-            "value": 3.0
+            "display": "4.0",
+            "pctile": 91,
+            "value": 4.0
           },
           "frv_range": {
             "display": "2.0",
-            "pctile": 85,
+            "pctile": 86,
             "value": 2.0
           },
           "drs_rpm": {
@@ -102743,7 +102743,7 @@
             },
             "oaa_success": {
               "display": "68.0",
-              "pctile": 25,
+              "pctile": 24,
               "value": 68.0
             },
             "esra": {
@@ -103245,7 +103245,7 @@
             },
             "frv": {
               "display": "0.4",
-              "pctile": 62,
+              "pctile": 61,
               "value": 0.4
             },
             "drp": {
@@ -103255,7 +103255,7 @@
             },
             "oaa": {
               "display": "0.0",
-              "pctile": 53,
+              "pctile": 54,
               "value": 0.0
             },
             "frv_range": {
@@ -103275,7 +103275,7 @@
             },
             "oaa_in": {
               "display": "2.0",
-              "pctile": 89,
+              "pctile": 90,
               "value": 2.0
             },
             "oaa_back": {
@@ -103294,14 +103294,14 @@
               "value": 0.0
             },
             "oaa_success": {
-              "display": "73.0",
-              "pctile": 53,
-              "value": 73.0
+              "display": "72.0",
+              "pctile": 47,
+              "value": 72.0
             },
             "esra": {
-              "display": "0.0",
-              "pctile": 53,
-              "value": 0.0
+              "display": "-1.0",
+              "pctile": 40,
+              "value": -1.0
             },
             "frv_receiving": {
               "display": "-0.5",
@@ -106574,7 +106574,7 @@
             },
             "frv": {
               "display": "-0.6",
-              "pctile": 45,
+              "pctile": 46,
               "value": -0.6
             },
             "drp": {
@@ -106584,7 +106584,7 @@
             },
             "oaa": {
               "display": "0.0",
-              "pctile": 53,
+              "pctile": 54,
               "value": 0.0
             },
             "frv_range": {
@@ -106604,7 +106604,7 @@
             },
             "oaa_in": {
               "display": "-1.0",
-              "pctile": 24,
+              "pctile": 23,
               "value": -1.0
             },
             "oaa_back": {
@@ -106624,7 +106624,7 @@
             },
             "oaa_success": {
               "display": "80.0",
-              "pctile": 89,
+              "pctile": 88,
               "value": 80.0
             },
             "esra": {
@@ -108772,7 +108772,7 @@
             },
             "frv_arm": {
               "display": "-0.2",
-              "pctile": 47,
+              "pctile": 46,
               "value": -0.2
             },
             "thr": {
@@ -109203,7 +109203,7 @@
             },
             "frv": {
               "display": "-0.3",
-              "pctile": 51,
+              "pctile": 52,
               "value": -0.3
             },
             "drp": {
@@ -109213,12 +109213,12 @@
             },
             "oaa": {
               "display": "1.0",
-              "pctile": 73,
+              "pctile": 74,
               "value": 1.0
             },
             "frv_range": {
               "display": "1.0",
-              "pctile": 77,
+              "pctile": 78,
               "value": 1.0
             },
             "drs_rpm": {
@@ -109253,12 +109253,12 @@
             },
             "oaa_success": {
               "display": "80.0",
-              "pctile": 89,
+              "pctile": 88,
               "value": 80.0
             },
             "esra": {
               "display": "2.0",
-              "pctile": 81,
+              "pctile": 82,
               "value": 2.0
             },
             "frv_receiving": {
@@ -109570,9 +109570,9 @@
             "value": 3.0
           },
           "frv": {
-            "display": "-2.4",
+            "display": "-2.5",
             "pctile": 27,
-            "value": -2.4
+            "value": -2.5
           },
           "drp": {
             "display": "0.5",
@@ -110765,12 +110765,12 @@
             },
             "oaa": {
               "display": "-5.0",
-              "pctile": 10,
+              "pctile": 9,
               "value": -5.0
             },
             "frv_range": {
               "display": "-4.0",
-              "pctile": 9,
+              "pctile": 8,
               "value": -4.0
             },
             "drs_rpm": {
@@ -110785,7 +110785,7 @@
             },
             "oaa_in": {
               "display": "-1.0",
-              "pctile": 24,
+              "pctile": 23,
               "value": -1.0
             },
             "oaa_back": {
@@ -110805,7 +110805,7 @@
             },
             "oaa_success": {
               "display": "74.0",
-              "pctile": 60,
+              "pctile": 61,
               "value": 74.0
             },
             "esra": {
@@ -110887,7 +110887,7 @@
             },
             "oaa": {
               "display": "1.0",
-              "pctile": 73,
+              "pctile": 74,
               "value": 1.0
             },
             "frv_range": {
@@ -110994,7 +110994,7 @@
             },
             "frv": {
               "display": "-4.0",
-              "pctile": 12,
+              "pctile": 11,
               "value": -4.0
             },
             "drp": {
@@ -111004,12 +111004,12 @@
             },
             "oaa": {
               "display": "-5.0",
-              "pctile": 10,
+              "pctile": 9,
               "value": -5.0
             },
             "frv_range": {
               "display": "-4.0",
-              "pctile": 9,
+              "pctile": 8,
               "value": -4.0
             },
             "drs_rpm": {
@@ -111024,7 +111024,7 @@
             },
             "oaa_in": {
               "display": "-1.0",
-              "pctile": 24,
+              "pctile": 23,
               "value": -1.0
             },
             "oaa_back": {
@@ -111044,7 +111044,7 @@
             },
             "oaa_success": {
               "display": "68.0",
-              "pctile": 25,
+              "pctile": 24,
               "value": 68.0
             },
             "esra": {
@@ -112467,7 +112467,7 @@
             },
             "frv": {
               "display": "-0.6",
-              "pctile": 42,
+              "pctile": 44,
               "value": -0.6
             },
             "drp": {
@@ -112477,12 +112477,12 @@
             },
             "oaa": {
               "display": "1.0",
-              "pctile": 73,
+              "pctile": 74,
               "value": 1.0
             },
             "frv_range": {
               "display": "1.0",
-              "pctile": 77,
+              "pctile": 78,
               "value": 1.0
             },
             "drs_rpm": {
@@ -112667,9 +112667,9 @@
             "value": -1.0
           },
           "frv": {
-            "display": "-2.6",
+            "display": "-2.7",
             "pctile": 26,
-            "value": -2.6
+            "value": -2.7
           },
           "drp": {
             "display": "-2.0",
@@ -113490,7 +113490,7 @@
           },
           "frv_range": {
             "display": "-9.0",
-            "pctile": 2,
+            "pctile": 1,
             "value": -9.0
           },
           "drs_rpm": {
@@ -113663,7 +113663,7 @@
             },
             "frv": {
               "display": "-1.6",
-              "pctile": 33,
+              "pctile": 34,
               "value": -1.6
             },
             "drp": {
@@ -113693,7 +113693,7 @@
             },
             "oaa_in": {
               "display": "-1.0",
-              "pctile": 24,
+              "pctile": 23,
               "value": -1.0
             },
             "oaa_back": {
@@ -114413,7 +114413,7 @@
             },
             "frv": {
               "display": "-1.8",
-              "pctile": 31,
+              "pctile": 30,
               "value": -1.8
             },
             "drp": {
@@ -114443,7 +114443,7 @@
             },
             "oaa_in": {
               "display": "-2.0",
-              "pctile": 9,
+              "pctile": 7,
               "value": -2.0
             },
             "oaa_back": {
@@ -116576,7 +116576,7 @@
             },
             "frv_range": {
               "display": "1.0",
-              "pctile": 77,
+              "pctile": 78,
               "value": 1.0
             },
             "drs_rpm": {
@@ -118156,12 +118156,12 @@
             },
             "oaa": {
               "display": "1.0",
-              "pctile": 73,
+              "pctile": 74,
               "value": 1.0
             },
             "frv_range": {
               "display": "1.0",
-              "pctile": 77,
+              "pctile": 78,
               "value": 1.0
             },
             "drs_rpm": {
@@ -118195,9 +118195,9 @@
               "value": 0.0
             },
             "oaa_success": {
-              "display": "76.0",
-              "pctile": 73,
-              "value": 76.0
+              "display": "73.0",
+              "pctile": 53,
+              "value": 73.0
             },
             "esra": {
               "display": "4.0",
@@ -118581,7 +118581,7 @@
             "overturns": 48,
             "confirms": 39,
             "runs_gained": 7.8,
-            "runs_cost": 1.5,
+            "runs_cost": 1.4,
             "challenges_against": 44,
             "overturns_against": 19
           },
@@ -118616,7 +118616,7 @@
               "x": -0.621,
               "z": 1.507,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "3-2",
               "date": "2026-03-27",
@@ -118629,7 +118629,7 @@
               "x": 0.445,
               "z": 1.393,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "1-0",
               "date": "2026-03-30",
@@ -118707,7 +118707,7 @@
               "x": 0.946,
               "z": 2.303,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "2-1",
               "date": "2026-04-09",
@@ -118733,7 +118733,7 @@
               "x": -0.468,
               "z": 3.579,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "0-1",
               "date": "2026-04-14",
@@ -118772,7 +118772,7 @@
               "x": 0.374,
               "z": 1.34,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "3-2",
               "date": "2026-04-16",
@@ -118785,7 +118785,7 @@
               "x": 0.929,
               "z": 2.082,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "0-1",
               "date": "2026-04-16",
@@ -118824,7 +118824,7 @@
               "x": 0.574,
               "z": 1.451,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "0-1",
               "date": "2026-04-17",
@@ -118863,7 +118863,7 @@
               "x": -0.016,
               "z": 1.479,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "1-0",
               "date": "2026-04-28",
@@ -118902,7 +118902,7 @@
               "x": 0.87,
               "z": 2.518,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "3-1",
               "date": "2026-04-29",
@@ -118941,7 +118941,7 @@
               "x": -0.832,
               "z": 3.233,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "0-0",
               "date": "2026-05-05",
@@ -118967,7 +118967,7 @@
               "x": 0.686,
               "z": 1.429,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "3-0",
               "date": "2026-07-05",
@@ -118980,7 +118980,7 @@
               "x": 0.418,
               "z": 3.497,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "1-2",
               "date": "2026-07-07",
@@ -119006,7 +119006,7 @@
               "x": 0.878,
               "z": 2.125,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "2-2",
               "date": "2026-07-08",
@@ -119019,7 +119019,7 @@
               "x": 0.137,
               "z": 3.287,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "1-2",
               "date": "2026-07-09",
@@ -119032,7 +119032,7 @@
               "x": 0.914,
               "z": 2.713,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "1-2",
               "date": "2026-07-09",
@@ -119071,7 +119071,7 @@
               "x": 0.221,
               "z": 1.355,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "1-1",
               "date": "2026-07-17",
@@ -119097,7 +119097,7 @@
               "x": -0.691,
               "z": 3.337,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "3-2",
               "date": "2026-07-17",
@@ -119110,7 +119110,7 @@
               "x": 0.655,
               "z": 1.392,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "0-2",
               "date": "2026-07-19",
@@ -119123,7 +119123,7 @@
               "x": 0.87,
               "z": 1.986,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "0-2",
               "date": "2026-07-21",
@@ -119175,7 +119175,7 @@
               "x": 0.9,
               "z": 1.816,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "0-0",
               "date": "2026-07-24",
@@ -119227,7 +119227,7 @@
               "x": 0.11,
               "z": 1.487,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "1-0",
               "date": "2026-07-30",
@@ -119279,7 +119279,7 @@
               "x": 0.864,
               "z": 2.303,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "3-2",
               "date": "2026-08-05",
@@ -119292,7 +119292,7 @@
               "x": -0.419,
               "z": 1.546,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "3-2",
               "date": "2026-08-07",
@@ -119331,7 +119331,7 @@
               "x": 0.953,
               "z": 2.223,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "1-0",
               "date": "2026-08-11",
@@ -119344,7 +119344,7 @@
               "x": 0.535,
               "z": 3.385,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "0-0",
               "date": "2026-08-12",
@@ -119409,7 +119409,7 @@
               "x": 0.013,
               "z": 1.354,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "1-1",
               "date": "2026-08-17",
@@ -119422,7 +119422,7 @@
               "x": 0.906,
               "z": 2.728,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "2-0",
               "date": "2026-08-19",
@@ -119435,7 +119435,7 @@
               "x": 0.976,
               "z": 2.7,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "2-0",
               "date": "2026-08-23",
@@ -119448,7 +119448,7 @@
               "x": 0.71,
               "z": 3.235,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "0-2",
               "date": "2026-08-25",
@@ -119474,7 +119474,7 @@
               "x": 0.549,
               "z": 3.241,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "1-1",
               "date": "2026-08-31",
@@ -119526,7 +119526,7 @@
               "x": 0.775,
               "z": 1.462,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "1-0",
               "date": "2026-09-06",
@@ -119539,7 +119539,7 @@
               "x": -0.52,
               "z": 3.371,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "0-2",
               "date": "2026-09-09",
@@ -119578,7 +119578,7 @@
               "x": -0.253,
               "z": 3.392,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "0-0",
               "date": "2026-09-12",
@@ -119591,7 +119591,7 @@
               "x": 1.056,
               "z": 2.473,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "0-1",
               "date": "2026-09-15",
@@ -119617,7 +119617,7 @@
               "x": 0.553,
               "z": 3.384,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "3-2",
               "date": "2026-09-17",
@@ -119643,7 +119643,7 @@
               "x": -0.332,
               "z": 3.424,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "2-2",
               "date": "2026-09-22",
@@ -119656,7 +119656,7 @@
               "x": -0.34,
               "z": 3.471,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "1-1",
               "date": "2026-09-22",
@@ -119695,7 +119695,7 @@
               "x": 0.219,
               "z": 1.474,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "3-1",
               "date": "2026-09-25",
@@ -119708,7 +119708,7 @@
               "x": 0.274,
               "z": 1.262,
               "overturned": false,
-              "runs": -0.038,
+              "runs": -0.036,
               "call": "Ball",
               "count": "0-2",
               "date": "2026-09-25",
@@ -119790,9 +119790,9 @@
               "value": 2.0
             },
             "frv": {
-              "display": "1.5",
-              "pctile": 78,
-              "value": 1.5
+              "display": "1.8",
+              "pctile": 80,
+              "value": 1.8
             },
             "drp": {
               "display": "1.0",
@@ -119800,9 +119800,9 @@
               "value": 1.0
             },
             "oaa": {
-              "display": "3.0",
-              "pctile": 92,
-              "value": 3.0
+              "display": "4.0",
+              "pctile": 95,
+              "value": 4.0
             },
             "frv_range": {
               "display": "3.0",
@@ -119845,9 +119845,9 @@
               "value": 73.0
             },
             "esra": {
-              "display": "2.0",
-              "pctile": 81,
-              "value": 2.0
+              "display": "1.0",
+              "pctile": 69,
+              "value": 1.0
             },
             "frv_receiving": {
               "display": "-2.0",
@@ -124015,12 +124015,12 @@
             },
             "oaa_success": {
               "display": "68.0",
-              "pctile": 25,
+              "pctile": 24,
               "value": 68.0
             },
             "esra": {
               "display": "-6.0",
-              "pctile": 11,
+              "pctile": 10,
               "value": -6.0
             },
             "frv_receiving": {
@@ -124628,7 +124628,7 @@
             },
             "oaa_in": {
               "display": "2.0",
-              "pctile": 89,
+              "pctile": 90,
               "value": 2.0
             },
             "oaa_back": {
@@ -126596,7 +126596,7 @@
             },
             "oaa_success": {
               "display": "74.0",
-              "pctile": 60,
+              "pctile": 61,
               "value": 74.0
             },
             "esra": {
@@ -129453,7 +129453,7 @@
             },
             "frv": {
               "display": "0.2",
-              "pctile": 60,
+              "pctile": 58,
               "value": 0.2
             },
             "drp": {
@@ -129463,7 +129463,7 @@
             },
             "oaa": {
               "display": "0.0",
-              "pctile": 53,
+              "pctile": 54,
               "value": 0.0
             },
             "frv_range": {
@@ -129483,7 +129483,7 @@
             },
             "oaa_in": {
               "display": "-1.0",
-              "pctile": 24,
+              "pctile": 23,
               "value": -1.0
             },
             "oaa_back": {
@@ -129503,7 +129503,7 @@
             },
             "oaa_success": {
               "display": "76.0",
-              "pctile": 73,
+              "pctile": 74,
               "value": 76.0
             },
             "esra": {
@@ -129663,9 +129663,9 @@
             "value": -2.0
           },
           "frv": {
-            "display": "-3.7",
-            "pctile": 25,
-            "value": -3.7
+            "display": "-3.8",
+            "pctile": 23,
+            "value": -3.8
           },
           "drp": {
             "display": "1.5",
@@ -131316,7 +131316,7 @@
             },
             "frv": {
               "display": "-0.5",
-              "pctile": 49,
+              "pctile": 50,
               "value": -0.5
             },
             "drp": {
@@ -131326,7 +131326,7 @@
             },
             "oaa": {
               "display": "0.0",
-              "pctile": 53,
+              "pctile": 54,
               "value": 0.0
             },
             "frv_range": {
@@ -131366,13 +131366,13 @@
             },
             "oaa_success": {
               "display": "75.0",
-              "pctile": 67,
+              "pctile": 68,
               "value": 75.0
             },
             "esra": {
-              "display": "2.0",
-              "pctile": 81,
-              "value": 2.0
+              "display": "1.0",
+              "pctile": 69,
+              "value": 1.0
             },
             "frv_receiving": {
               "display": "-0.7",
@@ -131574,9 +131574,9 @@
               "value": -4.0
             },
             "frv": {
-              "display": "-2.2",
+              "display": "-2.4",
               "pctile": 23,
-              "value": -2.2
+              "value": -2.4
             },
             "drp": {
               "display": "0.0",
@@ -131584,9 +131584,9 @@
               "value": 0.0
             },
             "oaa": {
-              "display": "0.0",
-              "pctile": 53,
-              "value": 0.0
+              "display": "-1.0",
+              "pctile": 38,
+              "value": -1.0
             },
             "frv_range": {
               "display": "0.0",
@@ -131605,7 +131605,7 @@
             },
             "oaa_in": {
               "display": "2.0",
-              "pctile": 89,
+              "pctile": 90,
               "value": 2.0
             },
             "oaa_back": {
@@ -133171,12 +133171,12 @@
             },
             "oaa_success": {
               "display": "69.0",
-              "pctile": 33,
+              "pctile": 31,
               "value": 69.0
             },
             "esra": {
               "display": "-2.0",
-              "pctile": 34,
+              "pctile": 33,
               "value": -2.0
             },
             "frv_receiving": {
@@ -135751,7 +135751,7 @@
             },
             "esra": {
               "display": "-1.0",
-              "pctile": 41,
+              "pctile": 40,
               "value": -1.0
             },
             "frv_receiving": {
@@ -136359,7 +136359,7 @@
             },
             "oaa_success": {
               "display": "83.0",
-              "pctile": 96,
+              "pctile": 95,
               "value": 83.0
             },
             "esra": {
@@ -136615,9 +136615,9 @@
             "value": 0.0
           },
           "frv": {
-            "display": "4.1",
+            "display": "4.0",
             "pctile": 80,
-            "value": 4.1
+            "value": 4.0
           },
           "drp": {
             "display": "-0.5",
@@ -137683,9 +137683,9 @@
               "value": 1.0
             },
             "frv": {
-              "display": "5.3",
-              "pctile": 94,
-              "value": 5.3
+              "display": "5.4",
+              "pctile": 93,
+              "value": 5.4
             },
             "drp": {
               "display": "0.0",
@@ -137694,7 +137694,7 @@
             },
             "oaa": {
               "display": "4.0",
-              "pctile": 96,
+              "pctile": 95,
               "value": 4.0
             },
             "frv_range": {
@@ -137738,9 +137738,9 @@
               "value": 73.0
             },
             "esra": {
-              "display": "2.0",
-              "pctile": 81,
-              "value": 2.0
+              "display": "1.0",
+              "pctile": 69,
+              "value": 1.0
             },
             "frv_receiving": {
               "display": "1.9",
@@ -141556,12 +141556,12 @@
             },
             "oaa": {
               "display": "1.0",
-              "pctile": 73,
+              "pctile": 74,
               "value": 1.0
             },
             "frv_range": {
               "display": "1.0",
-              "pctile": 77,
+              "pctile": 78,
               "value": 1.0
             },
             "drs_rpm": {
@@ -141596,12 +141596,12 @@
             },
             "oaa_success": {
               "display": "66.0",
-              "pctile": 14,
+              "pctile": 15,
               "value": 66.0
             },
             "esra": {
               "display": "2.0",
-              "pctile": 81,
+              "pctile": 82,
               "value": 2.0
             },
             "frv_receiving": {
@@ -142810,9 +142810,9 @@
               "value": 0.0
             },
             "frv": {
-              "display": "-1.1",
-              "pctile": 35,
-              "value": -1.1
+              "display": "-1.8",
+              "pctile": 32,
+              "value": -1.8
             },
             "drp": {
               "display": "0.7",
@@ -142820,14 +142820,14 @@
               "value": 0.7
             },
             "oaa": {
-              "display": "2.0",
-              "pctile": 87,
-              "value": 2.0
+              "display": "1.0",
+              "pctile": 74,
+              "value": 1.0
             },
             "frv_range": {
-              "display": "2.0",
-              "pctile": 90,
-              "value": 2.0
+              "display": "1.0",
+              "pctile": 78,
+              "value": 1.0
             },
             "drs_rpm": {
               "display": "-3.0",
@@ -142840,9 +142840,9 @@
               "value": 0.7
             },
             "oaa_in": {
-              "display": "0.0",
-              "pctile": 49,
-              "value": 0.0
+              "display": "-1.0",
+              "pctile": 23,
+              "value": -1.0
             },
             "oaa_back": {
               "display": "1.0",
@@ -142861,7 +142861,7 @@
             },
             "oaa_success": {
               "display": "76.0",
-              "pctile": 73,
+              "pctile": 74,
               "value": 76.0
             },
             "esra": {
@@ -143141,9 +143141,9 @@
               "value": -1.0
             },
             "frv": {
-              "display": "-4.8",
-              "pctile": 8,
-              "value": -4.8
+              "display": "-5.0",
+              "pctile": 6,
+              "value": -5.0
             },
             "drp": {
               "display": "0.0",
@@ -143171,9 +143171,9 @@
               "value": 0.0
             },
             "oaa_in": {
-              "display": "3.0",
-              "pctile": 95,
-              "value": 3.0
+              "display": "2.0",
+              "pctile": 90,
+              "value": 2.0
             },
             "oaa_back": {
               "display": "-1.0",
@@ -143197,7 +143197,7 @@
             },
             "esra": {
               "display": "-1.0",
-              "pctile": 41,
+              "pctile": 40,
               "value": -1.0
             },
             "frv_receiving": {
@@ -143899,7 +143899,7 @@
             },
             "frv": {
               "display": "0.0",
-              "pctile": 56,
+              "pctile": 54,
               "value": 0.0
             },
             "drp": {
@@ -145618,9 +145618,9 @@
               "value": -8.0
             },
             "frv": {
-              "display": "-4.9",
-              "pctile": 6,
-              "value": -4.9
+              "display": "-5.0",
+              "pctile": 7,
+              "value": -5.0
             },
             "drp": {
               "display": "-0.6",
@@ -145669,12 +145669,12 @@
             },
             "oaa_success": {
               "display": "62.0",
-              "pctile": 7,
+              "pctile": 6,
               "value": 62.0
             },
             "esra": {
               "display": "-6.0",
-              "pctile": 11,
+              "pctile": 10,
               "value": -6.0
             },
             "frv_receiving": {
@@ -146942,7 +146942,7 @@
             },
             "frv": {
               "display": "-0.3",
-              "pctile": 52,
+              "pctile": 53,
               "value": -0.3
             },
             "drp": {
@@ -146972,7 +146972,7 @@
             },
             "oaa_in": {
               "display": "-1.0",
-              "pctile": 24,
+              "pctile": 23,
               "value": -1.0
             },
             "oaa_back": {
@@ -146992,12 +146992,12 @@
             },
             "oaa_success": {
               "display": "69.0",
-              "pctile": 33,
+              "pctile": 31,
               "value": 69.0
             },
             "esra": {
               "display": "-1.0",
-              "pctile": 41,
+              "pctile": 40,
               "value": -1.0
             },
             "frv_receiving": {
@@ -149447,12 +149447,12 @@
             },
             "oaa": {
               "display": "1.0",
-              "pctile": 73,
+              "pctile": 74,
               "value": 1.0
             },
             "frv_range": {
               "display": "1.0",
-              "pctile": 77,
+              "pctile": 78,
               "value": 1.0
             },
             "drs_rpm": {
@@ -149467,7 +149467,7 @@
             },
             "oaa_in": {
               "display": "-1.0",
-              "pctile": 24,
+              "pctile": 23,
               "value": -1.0
             },
             "oaa_back": {
@@ -149487,12 +149487,12 @@
             },
             "oaa_success": {
               "display": "69.0",
-              "pctile": 33,
+              "pctile": 31,
               "value": 69.0
             },
             "esra": {
               "display": "1.0",
-              "pctile": 68,
+              "pctile": 69,
               "value": 1.0
             },
             "frv_receiving": {
@@ -149759,7 +149759,7 @@
             },
             "oaa": {
               "display": "0.0",
-              "pctile": 53,
+              "pctile": 54,
               "value": 0.0
             },
             "frv_range": {
@@ -149799,7 +149799,7 @@
             },
             "oaa_success": {
               "display": "74.0",
-              "pctile": 60,
+              "pctile": 61,
               "value": 74.0
             },
             "esra": {
@@ -150608,7 +150608,7 @@
             },
             "esra": {
               "display": "-1.0",
-              "pctile": 41,
+              "pctile": 40,
               "value": -1.0
             },
             "frv_receiving": {
@@ -150864,9 +150864,9 @@
             "value": -3.0
           },
           "frv": {
-            "display": "-4.1",
+            "display": "-4.2",
             "pctile": 19,
-            "value": -4.1
+            "value": -4.2
           },
           "drp": {
             "display": "-0.7",
@@ -150875,7 +150875,7 @@
           },
           "oaa": {
             "display": "-2.0",
-            "pctile": 41,
+            "pctile": 42,
             "value": -2.0
           },
           "frv_range": {
@@ -152047,7 +152047,7 @@
             },
             "oaa_success": {
               "display": "66.0",
-              "pctile": 14,
+              "pctile": 15,
               "value": 66.0
             },
             "esra": {
@@ -153773,7 +153773,7 @@
             },
             "frv": {
               "display": "-0.6",
-              "pctile": 44,
+              "pctile": 45,
               "value": -0.6
             },
             "drp": {
@@ -153783,7 +153783,7 @@
             },
             "oaa": {
               "display": "0.0",
-              "pctile": 53,
+              "pctile": 54,
               "value": 0.0
             },
             "frv_range": {
@@ -153828,7 +153828,7 @@
             },
             "esra": {
               "display": "2.0",
-              "pctile": 81,
+              "pctile": 82,
               "value": 2.0
             },
             "frv_receiving": {
@@ -154438,7 +154438,7 @@
             },
             "frv": {
               "display": "-0.5",
-              "pctile": 48,
+              "pctile": 49,
               "value": -0.5
             },
             "drp": {
@@ -154468,7 +154468,7 @@
             },
             "oaa_in": {
               "display": "-1.0",
-              "pctile": 24,
+              "pctile": 23,
               "value": -1.0
             },
             "oaa_back": {
@@ -154488,12 +154488,12 @@
             },
             "oaa_success": {
               "display": "69.0",
-              "pctile": 33,
+              "pctile": 31,
               "value": 69.0
             },
             "esra": {
               "display": "-6.0",
-              "pctile": 11,
+              "pctile": 10,
               "value": -6.0
             },
             "frv_receiving": {
@@ -157348,12 +157348,12 @@
             },
             "oaa": {
               "display": "-5.0",
-              "pctile": 10,
+              "pctile": 9,
               "value": -5.0
             },
             "frv_range": {
               "display": "-4.0",
-              "pctile": 9,
+              "pctile": 8,
               "value": -4.0
             },
             "drs_rpm": {
@@ -157368,7 +157368,7 @@
             },
             "oaa_in": {
               "display": "2.0",
-              "pctile": 89,
+              "pctile": 90,
               "value": 2.0
             },
             "oaa_back": {
@@ -157388,12 +157388,12 @@
             },
             "oaa_success": {
               "display": "74.0",
-              "pctile": 60,
+              "pctile": 61,
               "value": 74.0
             },
             "esra": {
               "display": "-2.0",
-              "pctile": 34,
+              "pctile": 33,
               "value": -2.0
             },
             "frv_receiving": {
@@ -157783,12 +157783,12 @@
             },
             "oaa": {
               "display": "1.0",
-              "pctile": 73,
+              "pctile": 74,
               "value": 1.0
             },
             "frv_range": {
               "display": "1.0",
-              "pctile": 77,
+              "pctile": 78,
               "value": 1.0
             },
             "drs_rpm": {
@@ -157823,12 +157823,12 @@
             },
             "oaa_success": {
               "display": "74.0",
-              "pctile": 60,
+              "pctile": 61,
               "value": 74.0
             },
             "esra": {
               "display": "2.0",
-              "pctile": 81,
+              "pctile": 82,
               "value": 2.0
             },
             "frv_receiving": {
@@ -158146,7 +158146,7 @@
           },
           "frv": {
             "display": "-1.6",
-            "pctile": 42,
+            "pctile": 44,
             "value": -1.6
           },
           "drp": {
@@ -158256,9 +158256,9 @@
               "value": -6.0
             },
             "frv": {
-              "display": "-5.9",
+              "display": "-6.0",
               "pctile": 4,
-              "value": -5.9
+              "value": -6.0
             },
             "drp": {
               "display": "0.0",
@@ -158287,7 +158287,7 @@
             },
             "oaa_in": {
               "display": "-1.0",
-              "pctile": 24,
+              "pctile": 23,
               "value": -1.0
             },
             "oaa_back": {
@@ -159469,9 +159469,9 @@
               "value": 6.0
             },
             "frv": {
-              "display": "3.5",
+              "display": "3.4",
               "pctile": 91,
-              "value": 3.5
+              "value": 3.4
             },
             "drp": {
               "display": "1.2",
@@ -159500,7 +159500,7 @@
             },
             "oaa_in": {
               "display": "3.0",
-              "pctile": 95,
+              "pctile": 96,
               "value": 3.0
             },
             "oaa_back": {
@@ -159525,7 +159525,7 @@
             },
             "esra": {
               "display": "1.0",
-              "pctile": 68,
+              "pctile": 69,
               "value": 1.0
             },
             "frv_receiving": {
@@ -160844,9 +160844,9 @@
               "value": 1.0
             },
             "frv": {
-              "display": "-0.2",
-              "pctile": 55,
-              "value": -0.2
+              "display": "-0.8",
+              "pctile": 42,
+              "value": -0.8
             },
             "drp": {
               "display": "-1.0",
@@ -160854,9 +160854,9 @@
               "value": -1.0
             },
             "oaa": {
-              "display": "1.0",
-              "pctile": 73,
-              "value": 1.0
+              "display": "0.0",
+              "pctile": 54,
+              "value": 0.0
             },
             "frv_range": {
               "display": "0.0",
@@ -160874,9 +160874,9 @@
               "value": -1.0
             },
             "oaa_in": {
-              "display": "0.0",
-              "pctile": 49,
-              "value": 0.0
+              "display": "-1.0",
+              "pctile": 23,
+              "value": -1.0
             },
             "oaa_back": {
               "display": "1.0",
@@ -160894,9 +160894,9 @@
               "value": 2.0
             },
             "oaa_success": {
-              "display": "77.0",
-              "pctile": 79,
-              "value": 77.0
+              "display": "76.0",
+              "pctile": 74,
+              "value": 76.0
             },
             "esra": {
               "display": "0.0",
@@ -161111,9 +161111,9 @@
             "value": -1.0
           },
           "frv": {
-            "display": "0.2",
-            "pctile": 61,
-            "value": 0.2
+            "display": "-0.3",
+            "pctile": 54,
+            "value": -0.3
           },
           "drp": {
             "display": "-3.2",
@@ -161121,13 +161121,13 @@
             "value": -3.2
           },
           "oaa": {
-            "display": "2.0",
-            "pctile": 81,
-            "value": 2.0
+            "display": "1.0",
+            "pctile": 74,
+            "value": 1.0
           },
           "frv_range": {
             "display": "1.0",
-            "pctile": 74,
+            "pctile": 76,
             "value": 1.0
           },
           "drs_rpm": {
@@ -161833,7 +161833,7 @@
             },
             "oaa_in": {
               "display": "-1.0",
-              "pctile": 24,
+              "pctile": 23,
               "value": -1.0
             },
             "oaa_back": {
@@ -162009,7 +162009,7 @@
           },
           "frv": {
             "display": "-4.8",
-            "pctile": 16,
+            "pctile": 14,
             "value": -4.8
           },
           "drp": {
@@ -162019,12 +162019,12 @@
           },
           "oaa": {
             "display": "-6.0",
-            "pctile": 13,
+            "pctile": 12,
             "value": -6.0
           },
           "frv_range": {
             "display": "-4.0",
-            "pctile": 16,
+            "pctile": 15,
             "value": -4.0
           },
           "drs_rpm": {
@@ -163596,12 +163596,12 @@
             },
             "oaa": {
               "display": "1.0",
-              "pctile": 73,
+              "pctile": 74,
               "value": 1.0
             },
             "frv_range": {
               "display": "1.0",
-              "pctile": 77,
+              "pctile": 78,
               "value": 1.0
             },
             "drs_rpm": {
@@ -163636,12 +163636,12 @@
             },
             "oaa_success": {
               "display": "76.0",
-              "pctile": 73,
+              "pctile": 74,
               "value": 76.0
             },
             "esra": {
               "display": "2.0",
-              "pctile": 81,
+              "pctile": 82,
               "value": 2.0
             },
             "frv_receiving": {
@@ -164213,7 +164213,7 @@
             },
             "esra": {
               "display": "2.0",
-              "pctile": 81,
+              "pctile": 82,
               "value": 2.0
             },
             "frv_receiving": {
@@ -165682,7 +165682,7 @@
             },
             "oaa_success": {
               "display": "69.0",
-              "pctile": 33,
+              "pctile": 31,
               "value": 69.0
             },
             "esra": {
@@ -168700,9 +168700,9 @@
               "value": -5.0
             },
             "frv": {
-              "display": "-4.7",
+              "display": "-4.4",
               "pctile": 9,
-              "value": -4.7
+              "value": -4.4
             },
             "drp": {
               "display": "-1.0",
@@ -168731,7 +168731,7 @@
             },
             "oaa_in": {
               "display": "-2.0",
-              "pctile": 9,
+              "pctile": 7,
               "value": -2.0
             },
             "oaa_back": {
@@ -168750,14 +168750,14 @@
               "value": 1.0
             },
             "oaa_success": {
-              "display": "61.0",
-              "pctile": 5,
-              "value": 61.0
+              "display": "62.0",
+              "pctile": 6,
+              "value": 62.0
             },
             "esra": {
-              "display": "-6.0",
-              "pctile": 11,
-              "value": -6.0
+              "display": "-5.0",
+              "pctile": 16,
+              "value": -5.0
             },
             "frv_receiving": {
               "display": "1.4",
@@ -169012,9 +169012,9 @@
             "value": -12.0
           },
           "frv": {
-            "display": "-8.6",
+            "display": "-8.3",
             "pctile": 2,
-            "value": -8.6
+            "value": -8.3
           },
           "drp": {
             "display": "-1.9",
@@ -169082,7 +169082,7 @@
     {
       "player_id": 682674,
       "name": "Victor Bericoto",
-      "team": "SF",
+      "team": "SFG",
       "positions": {
         "LF": {
           "innings": 143.0,
@@ -171188,7 +171188,7 @@
             },
             "frv": {
               "display": "0.7",
-              "pctile": 67,
+              "pctile": 68,
               "value": 0.7
             },
             "drp": {
@@ -171198,7 +171198,7 @@
             },
             "oaa": {
               "display": "1.0",
-              "pctile": 73,
+              "pctile": 74,
               "value": 1.0
             },
             "frv_range": {
@@ -171218,7 +171218,7 @@
             },
             "oaa_in": {
               "display": "2.0",
-              "pctile": 89,
+              "pctile": 90,
               "value": 2.0
             },
             "oaa_back": {
@@ -171238,12 +171238,12 @@
             },
             "oaa_success": {
               "display": "82.0",
-              "pctile": 94,
+              "pctile": 92,
               "value": 82.0
             },
             "esra": {
               "display": "1.0",
-              "pctile": 68,
+              "pctile": 69,
               "value": 1.0
             },
             "frv_receiving": {
@@ -171945,9 +171945,9 @@
               "value": 7.0
             },
             "frv": {
-              "display": "0.7",
-              "pctile": 68,
-              "value": 0.7
+              "display": "0.6",
+              "pctile": 67,
+              "value": 0.6
             },
             "drp": {
               "display": "1.3",
@@ -171956,13 +171956,13 @@
             },
             "oaa": {
               "display": "1.0",
-              "pctile": 73,
+              "pctile": 74,
               "value": 1.0
             },
             "frv_range": {
-              "display": "1.0",
-              "pctile": 77,
-              "value": 1.0
+              "display": "0.0",
+              "pctile": 55,
+              "value": 0.0
             },
             "drs_rpm": {
               "display": "5.0",
@@ -171976,7 +171976,7 @@
             },
             "oaa_in": {
               "display": "-2.0",
-              "pctile": 9,
+              "pctile": 7,
               "value": -2.0
             },
             "oaa_back": {
@@ -171996,7 +171996,7 @@
             },
             "oaa_success": {
               "display": "75.0",
-              "pctile": 67,
+              "pctile": 68,
               "value": 75.0
             },
             "esra": {
@@ -172067,9 +172067,9 @@
               "value": 10.0
             },
             "frv": {
-              "display": "4.9",
-              "pctile": 93,
-              "value": 4.9
+              "display": "5.8",
+              "pctile": 94,
+              "value": 5.8
             },
             "drp": {
               "display": "0.6",
@@ -172077,14 +172077,14 @@
               "value": 0.6
             },
             "oaa": {
-              "display": "4.0",
+              "display": "5.0",
               "pctile": 96,
-              "value": 4.0
+              "value": 5.0
             },
             "frv_range": {
-              "display": "3.0",
-              "pctile": 95,
-              "value": 3.0
+              "display": "4.0",
+              "pctile": 97,
+              "value": 4.0
             },
             "drs_rpm": {
               "display": "9.0",
@@ -172097,9 +172097,9 @@
               "value": 0.6
             },
             "oaa_in": {
-              "display": "-2.0",
-              "pctile": 9,
-              "value": -2.0
+              "display": "-1.0",
+              "pctile": 23,
+              "value": -1.0
             },
             "oaa_back": {
               "display": "1.0",
@@ -172117,14 +172117,14 @@
               "value": 6.0
             },
             "oaa_success": {
-              "display": "77.0",
-              "pctile": 79,
-              "value": 77.0
+              "display": "78.0",
+              "pctile": 83,
+              "value": 78.0
             },
             "esra": {
-              "display": "1.0",
-              "pctile": 68,
-              "value": 1.0
+              "display": "2.0",
+              "pctile": 82,
+              "value": 2.0
             },
             "frv_receiving": {
               "display": "0.7",
@@ -174199,7 +174199,7 @@
             },
             "oaa": {
               "display": "1.0",
-              "pctile": 73,
+              "pctile": 74,
               "value": 1.0
             },
             "frv_range": {
@@ -177282,9 +177282,9 @@
               "value": 0.0
             },
             "frv": {
-              "display": "1.6",
-              "pctile": 79,
-              "value": 1.6
+              "display": "1.5",
+              "pctile": 78,
+              "value": 1.5
             },
             "drp": {
               "display": "-0.6",
@@ -177293,12 +177293,12 @@
             },
             "oaa": {
               "display": "1.0",
-              "pctile": 73,
+              "pctile": 74,
               "value": 1.0
             },
             "frv_range": {
               "display": "1.0",
-              "pctile": 77,
+              "pctile": 78,
               "value": 1.0
             },
             "drs_rpm": {
@@ -177313,7 +177313,7 @@
             },
             "oaa_in": {
               "display": "-2.0",
-              "pctile": 9,
+              "pctile": 7,
               "value": -2.0
             },
             "oaa_back": {
@@ -177333,12 +177333,12 @@
             },
             "oaa_success": {
               "display": "74.0",
-              "pctile": 60,
+              "pctile": 61,
               "value": 74.0
             },
             "esra": {
               "display": "1.0",
-              "pctile": 68,
+              "pctile": 69,
               "value": 1.0
             },
             "frv_receiving": {
@@ -179611,7 +179611,7 @@
             },
             "frv": {
               "display": "0.4",
-              "pctile": 61,
+              "pctile": 62,
               "value": 0.4
             },
             "drp": {
@@ -179621,7 +179621,7 @@
             },
             "oaa": {
               "display": "0.0",
-              "pctile": 53,
+              "pctile": 54,
               "value": 0.0
             },
             "frv_range": {
@@ -181950,6 +181950,6 @@
       "FanGraphs",
       "BP"
     ],
-    "generated_at": "2026-12-04 14:02:49 UTC"
+    "generated_at": "2026-12-05 14:02:37 UTC"
   }
 }
