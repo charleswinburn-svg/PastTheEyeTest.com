@@ -32,7 +32,7 @@ STAGES = ["scrape", "xg", "ratings", "check", "export", "publish"]
 PICKS = ["W1", "W2", "LAM_1Y", "LAM_3Y", "QW1", "QW2", "SW1", "SW2", "LAM_ST_1Y", "LAM_ST_3Y", "SETUP_RATIO",
          "USE_SETUP", "USE_RESULTS", "LAM_SH_1Y", "LAM_SH_3Y", "HW1", "HW2", "RESULTS_USED", "GOALIE_USED",
          "G_RATIO", "GW1", "GW2"]
-MEASURED = ["GPW", "PEN_VALUE", "SCALE", "SEASON_DONE", "LATEST"]
+MEASURED = ["GPW", "PEN_VALUE", "SCALE", "SEASON_DONE", "LATEST", "PLAY_VALUE"]
 
 
 def season_now(today=None):

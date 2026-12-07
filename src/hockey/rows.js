@@ -55,6 +55,7 @@ export const SKATER_PARTS = [
   ["Penalty Kill", "war_pk", "Expected goals he takes away while shorthanded."],
   ["Shooting results", "war_shoot", "Goals above expected on his own shots."],
   ["Setup results", "war_setup", "Goals above expected on teammates' shots while he is on the ice."],
+  ["Playmaking", "war_play", "Assists, as goals: defensemen only, where they predict team results."],
   ["Penalties", "war_pen", "Minor penalties drawn minus taken, at the goal value of a minor."],
 ];
 export const GOALIE_PARTS = [
@@ -121,6 +122,7 @@ export const leaderboardColumns = (kind, v) => (kind === "skaters" ? [
   ["WAR and Impact", "PK WAR", `war_pk_${v}`, 2, "Wins from the penalty kill.", 1],
   ["WAR and Impact", "Shoot WAR", `war_shoot_${v}`, 2, "Wins from goals above expected on his own shots.", 1],
   ["WAR and Impact", "Setup WAR", `war_setup_${v}`, 2, "Wins from goals above expected on teammates' shots.", 1],
+  ["WAR and Impact", "Play WAR", `war_play_${v}`, 2, "Wins from playmaking (defensemen only).", 1],
   ["WAR and Impact", "Pen WAR", `war_pen_${v}`, 2, "Wins from penalties drawn minus taken.", 1],
   ["Season totals", "G", "goals", 0, "Goals.", 1],
   ["Season totals", "A1", "a1", 0, "Primary assists.", 1],
