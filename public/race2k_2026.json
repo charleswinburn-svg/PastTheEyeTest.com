@@ -75,7 +75,7 @@
     {
       "player_id": 607259,
       "name": "Nick Martinez",
-      "team": "CWS",
+      "team": "TB",
       "ip": 178.4,
       "gs": 31,
       "g": 31,
@@ -215,7 +215,7 @@
     {
       "player_id": 807743,
       "name": "Sean Sullivan",
-      "team": "CWS",
+      "team": "COL",
       "ip": 22.0,
       "gs": 5,
       "g": 5,
@@ -257,7 +257,7 @@
     {
       "player_id": 571510,
       "name": "Matthew Boyd",
-      "team": "TB",
+      "team": "CHC",
       "ip": 124.4,
       "gs": 22,
       "g": 22,
@@ -1069,7 +1069,7 @@
     {
       "player_id": 684007,
       "name": "Shota Imanaga",
-      "team": "TEX",
+      "team": "CHC",
       "ip": 173.0,
       "gs": 32,
       "g": 32,
@@ -1167,7 +1167,7 @@
     {
       "player_id": 543243,
       "name": "Sonny Gray",
-      "team": "MIN",
+      "team": "BOS",
       "ip": 167.4,
       "gs": 29,
       "g": 29,
@@ -1363,7 +1363,7 @@
     {
       "player_id": 669160,
       "name": "Dustin May",
-      "team": "CWS",
+      "team": "MIL",
       "ip": 144.4,
       "gs": 30,
       "g": 31,
@@ -1713,7 +1713,7 @@
     {
       "player_id": 647336,
       "name": "Michael Soroka",
-      "team": "MIL",
+      "team": "AZ",
       "ip": 115.9,
       "gs": 21,
       "g": 22,
@@ -2777,7 +2777,7 @@
     {
       "player_id": 605488,
       "name": "Jeffrey Springs",
-      "team": "TB",
+      "team": "ATH",
       "ip": 142.0,
       "gs": 29,
       "g": 29,
@@ -3087,7 +3087,7 @@
     {
       "player_id": 623465,
       "name": "Evan Phillips",
-      "team": "ATL",
+      "team": "LAD",
       "ip": 26.0,
       "gs": 0,
       "g": 31,
@@ -3241,7 +3241,7 @@
     {
       "player_id": 670970,
       "name": "Adrian Morejon",
-      "team": "TOR",
+      "team": "SD",
       "ip": 87.0,
       "gs": 0,
       "g": 76,
@@ -3605,7 +3605,7 @@
     {
       "player_id": 664126,
       "name": "Pete Fairbanks",
-      "team": "STL",
+      "team": "MIA",
       "ip": 41.4,
       "gs": 1,
       "g": 46,
@@ -3647,7 +3647,7 @@
     {
       "player_id": 595345,
       "name": "Steven Okert",
-      "team": "MIN",
+      "team": "HOU",
       "ip": 67.0,
       "gs": 1,
       "g": 68,
@@ -3717,7 +3717,7 @@
     {
       "player_id": 608718,
       "name": "Brent Suter",
-      "team": "NYY",
+      "team": "ATL",
       "ip": 90.4,
       "gs": 4,
       "g": 54,
@@ -4277,7 +4277,7 @@
     {
       "player_id": 680730,
       "name": "Mitchell Parker",
-      "team": "ATL",
+      "team": "WSH",
       "ip": 40.9,
       "gs": 0,
       "g": 22,
@@ -5495,7 +5495,7 @@
     {
       "player_id": 621074,
       "name": "Michael Rucker",
-      "team": "NYY",
+      "team": "SEA",
       "ip": 44.4,
       "gs": 0,
       "g": 37,
@@ -5719,7 +5719,7 @@
     {
       "player_id": 656464,
       "name": "Kevin Ginkel",
-      "team": "MIN",
+      "team": "AZ",
       "ip": 67.9,
       "gs": 0,
       "g": 74,
@@ -6363,7 +6363,7 @@
     {
       "player_id": 693313,
       "name": "Carson Seymour",
-      "team": "TOR",
+      "team": "SF",
       "ip": 32.4,
       "gs": 1,
       "g": 25,
@@ -6391,7 +6391,7 @@
     {
       "player_id": 642528,
       "name": "Jonathan Lo\u00e1isiga",
-      "team": "NYY",
+      "team": "AZ",
       "ip": 67.0,
       "gs": 0,
       "g": 67,
@@ -6643,7 +6643,7 @@
     {
       "player_id": 656288,
       "name": "Griffin Canning",
-      "team": "STL",
+      "team": "SD",
       "ip": 87.0,
       "gs": 11,
       "g": 30,
@@ -7119,7 +7119,7 @@
     {
       "player_id": 676254,
       "name": "Ryan Walker",
-      "team": "MIL",
+      "team": "SF",
       "ip": 32.9,
       "gs": 0,
       "g": 33,
@@ -7527,6 +7527,6 @@
     "min_ip": 20,
     "role_method": "starter_pct_gt_50",
     "total_pitches_analyzed": 716792,
-    "generated_at": "2026-12-07 15:02:16 UTC"
+    "generated_at": "2026-12-08 14:59:32 UTC"
   }
 }
