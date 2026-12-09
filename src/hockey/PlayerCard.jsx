@@ -239,7 +239,10 @@ export default function PlayerCard({ p, kind, v, season, seasonDone, zRef, histo
   const rows = goalie ? goalieRows(v) : skaterRows(v);
   const parts = (goalie ? GOALIE_PARTS : SKATER_PARTS)
     .map(([label, stem, tip]) => ({ label, value: p[`${stem}_${v}`], tip }))
-    .filter(x => x.value != null && !((x.label === "Setup results" || x.label === "Rebound control" || x.label === "Playmaking") && Math.abs(x.value) < 1e-9));
+    // Rows that are always zero for him are left out: defensemen get no shooting credit in WAR, and Setup results,
+    // Rebound control and Playmaking are zero whenever the model leaves them out.
+    .filter(x => x.value != null && !(x.label === "Shooting results" && p.pos_group === "D")
+      && !((x.label === "Setup results" || x.label === "Rebound control" || x.label === "Playmaking") && Math.abs(x.value) < 1e-9));
   const partLimit = Math.max(0.5, ...parts.map(x => Math.abs(x.value)));
   const zs = zScores(p, goalie ? goalieZ(v) : skaterZ(v), zRef?.[v]?.[p.pos_group]);
   const zForAvg = zs.filter(z => z.z != null && !(!goalie && z.label.startsWith("Quality")));

@@ -200,7 +200,8 @@ def export(data_dir, site_dir, every_season=False, picks=None):
                                          for rec in bios[keep].itertuples(index=False, name=None)]})
     written.append("players.json")
 
-    # ---- one file per season and kind; earlier seasons only when missing
+    # ---- one file per season and kind. Earlier seasons are kept as published unless missing, or unless the model
+    #      now gives them different columns (a new WAR part, say): then the old file would mix two models.
     frames = {"skaters": with_tiers(pd.read_csv(data_dir / "player_ratings.csv", low_memory=False), "skaters"),
               "goalies": with_tiers(pd.read_csv(data_dir / "goalie_ratings.csv", low_memory=False), "goalies")}
     seasons = sorted(int(y) for y in frames["skaters"].season.unique())
@@ -208,9 +209,13 @@ def export(data_dir, site_dir, every_season=False, picks=None):
     for kind, d in frames.items():
         for y in seasons:
             name = f"{kind}_{y}.json"
+            new = season_file(d[d.season == y], kind, y, flags)
             if y != latest and not every_season and (site_dir / name).exists():
-                continue
-            dump(tmp / name, season_file(d[d.season == y], kind, y, flags))
+                old_cols = json.loads((site_dir / name).read_text()).get("columns")
+                if old_cols == new.get("columns"):
+                    continue
+                log(f"export: {name}: the columns changed, so it is rewritten")
+            dump(tmp / name, new)
             written.append(name)
 
     # ---- history, built from the season files as they will be published (kept ones included)
