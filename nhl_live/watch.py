@@ -5,7 +5,7 @@
 
 A game can be scored once it is final and the NHL's shift chart covers every period, usually a few minutes after the
 horn. Each minute this looks at yesterday's and today's games (New York dates, so late West Coast games still count),
-scores the ones that just became ready, writes public/nhl/games/<date>.json and index.json, and commits and pushes
+scores the ones that just became ready, writes public/nhl/game_cards/<date>.json and index.json, and commits and pushes
 only those files. Games already up are not scored again (the nightly run rescores the recent days in full).
 
 It stops once every game of both days is up (or postponed), and in any case between 09:00 and 17:00 UTC so it never
@@ -102,7 +102,7 @@ def check(L, out, today):
 
 def watch(data_dir, site_dir, do_push=True, once=False, today=None):
     site = Path(site_dir)
-    out = site / "games"
+    out = site / "game_cards"          # not "games": a folder must not share the page /nhl/games's path
     out.mkdir(parents=True, exist_ok=True)
     rel = os.path.relpath(out, REPO)
     L = Live(data_dir, site)

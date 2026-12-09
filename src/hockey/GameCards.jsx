@@ -11,18 +11,18 @@ import { useNhl, logoUrl } from "./nhlData.js";
 // NHL GAME CARDS: pick a date and a game, then a team. The card (game/Card.jsx) shows that team's game: every
 // player's goals above replacement in parts (forwards, defensemen, goalies), the expected-goals game flow and where
 // the team's value came from. The games are scored by the nightly run (nhl_live/publish.py) into
-// public/nhl/games/<date>.json, with public/nhl/games/index.json listing the dates.
+// public/nhl/game_cards/<date>.json, with public/nhl/game_cards/index.json listing the dates.
 // ═══════════════════════════════════════════════════════════
 
 const OUTCOME = { OT: "OT", SO: "SO" };
 
 export default function GameCards({ query, setQuery, wide, toolbarSlot }) {
   const { theme: t } = useTheme();
-  const index = useNhl("games/index.json");
+  const index = useNhl("game_cards/index.json");
   const dates = index.data?.dates || [];
   const date = query.date && /^\d{4}-\d{2}-\d{2}$/.test(query.date) ? query.date : dates[dates.length - 1] || null;
   const has = dates.includes(date);
-  const day = useNhl(has ? `games/${date}.json` : null);
+  const day = useNhl(has ? `game_cards/${date}.json` : null);
   const games = has && day.data?.date === date ? day.data.games : null;
   const id = query.game && /^\d+$/.test(query.game) ? +query.game : null;
   const game = games ? games.find(g => g.game_id === id) || games[0] || null : null;

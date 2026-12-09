@@ -114,8 +114,8 @@ birth for each player. For a player who should show a different flag, add his id
 
 ## Game cards
 
-The `games` stage writes `public/nhl/games/<date>.json` (each day's finished games: every player's goals above
-replacement in parts, and the shots for the game flow) and `games/index.json`. The site's NHL **Game cards** page reads
+The `games` stage writes `public/nhl/game_cards/<date>.json` (each day's finished games: every player's goals above
+replacement in parts, and the shots for the game flow) and `game_cards/index.json`. The site's NHL **Game cards** page reads
 them. The scoring is the game-score notebook's own code (`notebooks/nhl/nhl_game_score.ipynb`, loaded by `nhl_live/`).
 
 It needs the notebook's six saved models, copied once from Drive to the droplet:
@@ -135,7 +135,7 @@ logged as "games: FAILED" and never stops the ratings from being published.
 0 17 * * * /var/www/pasttheeyetest.com/nhl/games_live.sh > /dev/null 2>&1
 ```
 
-  It checks once a minute, commits only `public/nhl/games/`, and stops once every game is up (and before 09:00 UTC
+  It checks once a minute, commits only `public/nhl/game_cards/`, and stops once every game is up (and before 09:00 UTC
   in any case, so it never overlaps the nightly run). Its log is `/var/lib/pte-nhl/logs/games_live_latest.log`.
 - **Which days, nightly:** the last three days every night, plus any day still waiting on a game (unfinished, or the NHL's shift
   chart not complete yet) for up to a week.

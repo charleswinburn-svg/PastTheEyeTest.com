@@ -1,4 +1,4 @@
-"""The site's NHL game cards: public/nhl/games/<date>.json (that day's finished games) and games/index.json.
+"""The site's NHL game cards: public/nhl/game_cards/<date>.json (that day's finished games) and game_cards/index.json.
 
     NHL_DATA=~/nhl python -m nhl_live.publish                       # recent days, and any day still waiting on a game
     NHL_DATA=~/nhl python -m nhl_live.publish --since 2026-10-07    # a backfill from that date
@@ -109,7 +109,7 @@ def write_day(L, out, day, keep=(), sched=None):
 
 
 def note_days(out, results, until):
-    """Record written days in games/index.json: results is {day: still waiting}."""
+    """Record written days in game_cards/index.json: results is {day: still waiting}."""
     ix_file = out / "index.json"
     ix = json.loads(ix_file.read_text()) if ix_file.exists() else {"dates": [], "pending": []}
     dates, pending = set(ix.get("dates", [])), set(ix.get("pending", []))
@@ -125,7 +125,7 @@ def note_days(out, results, until):
 
 def publish(data_dir, site_dir, since=None, until=None, pool=False):
     site = Path(site_dir)
-    out = site / "games"
+    out = site / "game_cards"          # not "games": a folder must not share the page /nhl/games's path
     out.mkdir(parents=True, exist_ok=True)
     ix_file = out / "index.json"
     ix = json.loads(ix_file.read_text()) if ix_file.exists() else {"dates": [], "pending": []}
