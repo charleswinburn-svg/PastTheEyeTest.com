@@ -374,6 +374,11 @@ def stage_publish(a):
     def git(*args, check=True):
         return subprocess.run(["git", "-C", str(REPO), *args], check=check, capture_output=True, text=True)
 
+    g = REPO / ".git"
+    stuck = lambda: (g / "rebase-merge").exists() or (g / "rebase-apply").exists()
+    if stuck():
+        raise SystemExit("publish: the checkout is in the middle of a rebase, so nothing was committed. "
+                         "Finish it (git rebase --continue) or undo it (git rebase --abort), then: nhl/nightly.sh --from publish")
     git("add", "--", rel)
     if git("diff", "--cached", "--quiet", "--", rel, check=False).returncode == 0:
         log("publish: no changes to commit")
@@ -383,7 +388,8 @@ def stage_publish(a):
     git(*who, "commit", "-q", "-m", f"NHL data update {date.today().isoformat()}", "--", rel)
     branch = git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
     for attempt in range(4):
-        git("pull", "--rebase", "--autostash", "origin", branch, check=False)
+        if git("pull", "--rebase", "--autostash", "origin", branch, check=False).returncode and stuck():
+            git("rebase", "--abort", check=False)        # never leave the checkout half-rebased
         push = git("push", "origin", f"HEAD:{branch}", check=False)
         if push.returncode == 0:
             log(f"publish: pushed {rel} to {branch}")

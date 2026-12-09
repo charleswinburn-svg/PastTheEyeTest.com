@@ -5,6 +5,7 @@
     NHL_DATA=~/nhl python -m nhl_live.publish --pool                # rebuild the season's "better than" pool first
 
 The nightly pipeline runs this as its `games` stage (nhl/run.py), with NHL_DATA set to $NHL_DATA_DIR/game_cards.
+During the evening nhl_live/watch.py (nhl/games_live.sh) adds each game as soon as it is ready.
 
 A day is written once its games are final. It stays "pending" (and is scored again on the next run, for up to a week)
 while one of its games is unfinished or has no complete shift chart yet, since player values need the whole chart.
@@ -66,13 +67,27 @@ def pool_is_stale(L, season):
     return time.time() - p.stat().st_mtime > POOL_AGE * 86400
 
 
-def write_day(L, out, day):
-    """Score one day's games and write its file. Returns (games written, still waiting on something)."""
-    sched = L.schedule(day.isoformat())
+def published(out, day):
+    """IDs of the day's games already on the site with player values."""
+    f = out / f"{day.isoformat()}.json"
+    if not f.exists():
+        return set()
+    return {g["game_id"] for g in json.loads(f.read_text())["games"] if g.get("players")}
+
+
+def write_day(L, out, day, keep=(), sched=None):
+    """Score one day's games and write its file. Games in `keep` that already have player values in the file are
+    reused as they are, not scored again. Returns (games written, still waiting on something)."""
+    sched = L.schedule(day.isoformat()) if sched is None else sched
+    f = out / f"{day.isoformat()}.json"
+    old = {g["game_id"]: g for g in json.loads(f.read_text())["games"]} if keep and f.exists() else {}
     games, waiting = [], False
     for g in sched:
         if not g["final"]:
             waiting = waiting or g["state"] not in ("PPD", "CNCL")      # postponed games never finish that day
+            continue
+        if g["game_id"] in keep and old.get(g["game_id"], {}).get("players"):
+            games.append(old[g["game_id"]])
             continue
         try:
             card = L.game(g["game_id"])
@@ -86,12 +101,26 @@ def write_day(L, out, day):
         if not card.get("players"):
             waiting = True
         games.append(card)
-    f = out / f"{day.isoformat()}.json"
     if games:
         f.write_text(json.dumps(_tidy({"date": day.isoformat(), "games": games}), separators=(",", ":"), allow_nan=False))
     elif f.exists() and not sched:
         f.unlink()
     return len(games), waiting
+
+
+def note_days(out, results, until):
+    """Record written days in games/index.json: results is {day: still waiting}."""
+    ix_file = out / "index.json"
+    ix = json.loads(ix_file.read_text()) if ix_file.exists() else {"dates": [], "pending": []}
+    dates, pending = set(ix.get("dates", [])), set(ix.get("pending", []))
+    for day, waiting in results.items():
+        s = day.isoformat()
+        (dates.add if (out / f"{s}.json").exists() else dates.discard)(s)
+        (pending.add if waiting else pending.discard)(s)
+    pending = {d for d in pending if (until - date.fromisoformat(d)).days <= PENDING_FOR}
+    ix = {"dates": sorted(dates), "pending": sorted(pending), "updated": datetime.now().astimezone().isoformat(timespec="seconds")}
+    ix_file.write_text(json.dumps(ix, indent=1))
+    return ix
 
 
 def publish(data_dir, site_dir, since=None, until=None, pool=False):
@@ -114,19 +143,14 @@ def publish(data_dir, site_dir, since=None, until=None, pool=False):
         todo = set(_days(until - timedelta(days=RECENT), until))
         todo |= {d for d in map(date.fromisoformat, ix.get("pending", [])) if (until - d).days <= PENDING_FOR}
 
-    dates, pending = set(ix.get("dates", [])), set(ix.get("pending", []))
-    n = 0
+    results, n = {}, 0
     for day in sorted(todo):
         k, waiting = write_day(L, out, day)
         n += k
-        s = day.isoformat()
-        (dates.add if (out / f"{s}.json").exists() else dates.discard)(s)
-        (pending.add if waiting else pending.discard)(s)
+        results[day] = waiting
         if k:
-            log(f"games: {s}: {k} game{'s' if k != 1 else ''}{' (some still waiting)' if waiting else ''}")
-    pending = {d for d in pending if (until - date.fromisoformat(d)).days <= PENDING_FOR}
-    ix = {"dates": sorted(dates), "pending": sorted(pending), "updated": datetime.now().astimezone().isoformat(timespec="seconds")}
-    ix_file.write_text(json.dumps(ix, indent=1))
+            log(f"games: {day.isoformat()}: {k} game{'s' if k != 1 else ''}{' (some still waiting)' if waiting else ''}")
+    ix = note_days(out, results, until)
     log(f"games: {n} game cards written over {len(todo)} days; {len(ix['dates'])} days on the site")
     return ix
 

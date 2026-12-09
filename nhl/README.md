@@ -128,7 +128,16 @@ mkdir -p /var/lib/pte-nhl/game_cards
 Without them the stage logs "games: skipped" and the rest of the night goes on as before. A problem while scoring is
 logged as "games: FAILED" and never stops the ratings from being published.
 
-- **Which days:** the last three days every night, plus any day still waiting on a game (unfinished, or the NHL's shift
+- **As games finish:** `nhl/games_live.sh` watches the evening's games and pushes each card as soon as the NHL's
+  shift chart is complete, usually a few minutes after the horn. Add it to cron next to the nightly line:
+
+```
+0 17 * * * /var/www/pasttheeyetest.com/nhl/games_live.sh > /dev/null 2>&1
+```
+
+  It checks once a minute, commits only `public/nhl/games/`, and stops once every game is up (and before 09:00 UTC
+  in any case, so it never overlaps the nightly run). Its log is `/var/lib/pte-nhl/logs/games_live_latest.log`.
+- **Which days, nightly:** the last three days every night, plus any day still waiting on a game (unfinished, or the NHL's shift
   chart not complete yet) for up to a week.
 - **"Better than" pool:** the season's baselines and every player-game so far are rebuilt once a week, in
   `game_cards/live/`. The first run of a season reads every game played so far, so it takes a while.
