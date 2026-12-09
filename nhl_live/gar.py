@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-PLAY_VALUE_DEFAULT = {"F": 0.0, "D": 0.6}
+PLAY_VALUE_DEFAULT = {"F": 0.3, "D": 0.6}
 # season component -> (game piece, ice time it is measured over)
 COMP = {"off": ("off", "toi_5v5"), "def": ("def", "toi_5v5"), "pp": ("pp", "toi_pp"), "pk": ("pk", "toi_pk"),
         "shoot": ("shoot", "toi_all"), "pen": ("pen", "toi_all"), "play": ("ast", "toi_all")}
