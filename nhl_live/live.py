@@ -50,6 +50,8 @@ class Live:
         self.base_rates = dict(gs["rates"])
         self.W, self.play_w = self.M.card_weights(gs)
         gs["weights"] = self.W
+        print(f"game cards: playmaking {self.M.play_value} goals per unit; per assist on the card "
+              f"F {self.play_w.get('F', 0):.3f}, D {self.play_w.get('D', 0):.3f}", flush=True)
         self.reload()
 
     # ---- season baselines and the percentile pool (rebuilt by nhl_live.season)

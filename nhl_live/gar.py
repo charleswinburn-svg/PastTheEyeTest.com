@@ -54,9 +54,14 @@ class SeasonModel:
                              if (self.site / f"skaters_{y}.json").exists()], ignore_index=True)
         self.gk = pd.concat([_frame(json.loads((self.site / f"goalies_{y}.json").read_text())) for y in seasons
                              if (self.site / f"goalies_{y}.json").exists()], ignore_index=True)
-        self.play_rebuilt = "gaa_play_1y" not in self.sk or self.sk["gaa_play_1y"].isna().all()
+        # Seasons whose file predates Playmaking in WAR get it rebuilt with section 12's formula, season by season:
+        # a gap there would otherwise count as zero and pull the card's goals-per-assist weight toward zero.
+        if "gaa_play_1y" not in self.sk:
+            self.sk["gaa_play_1y"] = np.nan
+        miss = self.sk["gaa_play_1y"].isna()
+        self.play_rebuilt = bool(miss.any())
         if self.play_rebuilt:
-            self.sk["gaa_play_1y"] = self._rebuild_play()
+            self.sk.loc[miss, "gaa_play_1y"] = self._rebuild_play()[miss]
         self.repl = self._replacement()
         self.g_base = self._goalie_base()
 
