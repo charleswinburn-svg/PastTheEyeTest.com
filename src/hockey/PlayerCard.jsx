@@ -90,7 +90,7 @@ export function CardHeader({ name, team, flag, subtitle, playerId, season, k }) 
 
 // html2canvas does not draw SVG <img>s (the team logos), so for the capture each one is
 // redrawn as a PNG at three times its size. Returns a function that puts the originals back.
-async function rasterizeSvgImages(root) {
+export async function rasterizeSvgImages(root) {
   const swapped = [];
   await Promise.all([...root.querySelectorAll("img")].map(async img => {
     if (!/\.svg(\?|$)/i.test(img.src)) return;
@@ -113,7 +113,7 @@ async function rasterizeSvgImages(root) {
 
 // Wait until every image under `root` has loaded or failed (a headshot may swap to its
 // fallback address after failing, hence the second look), or until the time is up.
-async function imagesSettled(root, ms = 6000) {
+export async function imagesSettled(root, ms = 6000) {
   const end = Date.now() + ms;
   for (let pass = 0; pass < 2; pass++) {
     while (Date.now() < end && [...root.querySelectorAll("img")].some(img => !img.complete)) {

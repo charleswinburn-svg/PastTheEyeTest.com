@@ -112,6 +112,35 @@ the baseball update uses, and commits only `public/nhl/`.
 birth for each player. For a player who should show a different flag, add his id to
 `nhl/flag_overrides.json`.
 
+## Game cards
+
+The `games` stage writes `public/nhl/games/<date>.json` (each day's finished games: every player's goals above
+replacement in parts, and the shots for the game flow) and `games/index.json`. The site's NHL **Game cards** page reads
+them. The scoring is the game-score notebook's own code (`notebooks/nhl/nhl_game_score.ipynb`, loaded by `nhl_live/`).
+
+It needs the notebook's six saved models, copied once from Drive to the droplet:
+
+```bash
+mkdir -p /var/lib/pte-nhl/game_cards
+# then copy into it: game_score_model.json, live_xg_meta.json, live_xg_EV.json, live_xg_PP.json, live_xg_SH.json, live_xg_EN.json
+```
+
+Without them the stage logs "games: skipped" and the rest of the night goes on as before. A problem while scoring is
+logged as "games: FAILED" and never stops the ratings from being published.
+
+- **Which days:** the last three days every night, plus any day still waiting on a game (unfinished, or the NHL's shift
+  chart not complete yet) for up to a week.
+- **"Better than" pool:** the season's baselines and every player-game so far are rebuilt once a week, in
+  `game_cards/live/`. The first run of a season reads every game played so far, so it takes a while.
+- **Backfill or rebuild by hand:**
+
+```bash
+NHL_DATA=/var/lib/pte-nhl/game_cards /var/lib/pte-nhl/venv/bin/python -m nhl_live.publish --since 2026-10-07 --pool
+```
+
+When you change `nhl_game_score.ipynb` in Colab, copy the notebook over `notebooks/nhl/nhl_game_score.ipynb` and its
+saved models into `game_cards/`.
+
 ## Handy commands
 
 Run from the repository root with the pipeline's Python (`/var/lib/pte-nhl/venv/bin/python`).
@@ -124,10 +153,12 @@ Run from the repository root with the pipeline's Python (`/var/lib/pte-nhl/venv/
 | `python -m nhl.run ratings --skip-diagnostics` | Fit the ratings without section 15's leader and repeatability tables |
 | `python -m nhl.run check` | The pre-publish checks on what is on disk |
 | `python -m nhl.run export --all` | Rewrite every season's site files |
+| `python -m nhl.run games` | Score the recent days' game cards |
 | `python -m nhl.run xg --set xg.N_TRIALS=10` | Override a notebook setting for one run (`scraper.`, `xg.` or `ratings.` then the setting's name) |
 
 Environment variables: `NHL_DATA_DIR` (default `/var/lib/pte-nhl`), `NHL_SITE_DIR` (default
-`public/nhl` in this repository), `NHL_VENV`, `NHL_FIRST_SEASON` (default 2019).
+`public/nhl` in this repository), `NHL_VENV`, `NHL_FIRST_SEASON` (default 2019), `NHL_GAME_MODELS`
+(default `$NHL_DATA_DIR/game_cards`).
 
 ## If a notebook's layout changes
 

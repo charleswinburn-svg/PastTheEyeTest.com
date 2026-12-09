@@ -3,7 +3,7 @@
 #
 #   nhl/nightly.sh                 the normal run (cron calls this); does nothing when no new games finished
 #   nhl/nightly.sh --force         run every stage even with no new games
-#   nhl/nightly.sh --from ratings  pick up after a failed stage (scrape, xg, ratings, check, export, publish)
+#   nhl/nightly.sh --from ratings  pick up after a failed stage (scrape, xg, ratings, check, export, games, publish)
 #   nhl/nightly.sh --no-push       build the site files but do not commit or push
 #   nhl/nightly.sh --tune          search for the xG model settings again (hours)
 #

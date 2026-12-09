@@ -8,6 +8,7 @@ import { SearchableSelect, NUM_FONT } from "../baseball/SharedComponents.jsx";
 import PlayerCard from "./PlayerCard.jsx";
 import Leaderboard from "./Leaderboard.jsx";
 import Scatter from "./Scatter.jsx";
+import GameCards from "./GameCards.jsx";
 import { useNhl, toObjects, seasonLabel, periodLabel, logoUrl, headshotUrl } from "./nhlData.js";
 import { VERSIONS } from "./rows.js";
 
@@ -69,6 +70,19 @@ function Hockey() {
   useEffect(() => { if (team && teams.length && !teams.includes(team)) setTeam(""); }, [teams, team]);
 
   const error = meta.error || file.error;
+
+  if (view === "games") {
+    return (
+      <div style={{ background: t.bg, color: t.text, fontFamily: NUM_FONT, padding: mobile ? "14px 10px 40px" : "20px 24px 60px" }}>
+        <div style={{ maxWidth: 1300, margin: "0 auto" }}>
+          <GameCards query={q} setQuery={setQuery} wide={wide}
+            toolbarSlot={c => (mobile
+              ? <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 10px", paddingBottom: 4 }}>{c}</div>
+              : <Toolbar>{c}</Toolbar>)} />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div style={{ background: t.bg, color: t.text, fontFamily: NUM_FONT }}>

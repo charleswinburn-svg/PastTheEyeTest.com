@@ -1,7 +1,11 @@
-"""NHL pipeline driver: scrape -> xG -> ratings -> check -> export -> publish.
+"""NHL pipeline driver: scrape -> xG -> ratings -> check -> export -> games -> publish.
 
     python -m nhl.run nightly            everything, skipping the model stages when no new games finished
-    python -m nhl.run scrape|xg|ratings|check|export|publish     one stage
+    python -m nhl.run scrape|xg|ratings|check|export|games|publish     one stage
+
+The games stage writes the game cards (nhl_live/publish.py). It needs the game-score models in
+$NHL_GAME_MODELS (default $NHL_DATA_DIR/game_cards); without them it is skipped, and a problem there
+is logged without stopping the night's ratings from being published.
 
 The model code is not here. It is in the three notebooks in notebooks/nhl/, which this
 driver executes with nhl/nbrun.py. Data lives in $NHL_DATA_DIR (default /var/lib/pte-nhl)
@@ -26,7 +30,7 @@ NB = REPO / "notebooks" / "nhl"
 DATA = Path(os.environ.get("NHL_DATA_DIR", "/var/lib/pte-nhl"))
 SITE = Path(os.environ.get("NHL_SITE_DIR", REPO / "public" / "nhl"))
 STATE = DATA / "state"
-STAGES = ["scrape", "xg", "ratings", "check", "export", "publish"]
+STAGES = ["scrape", "xg", "ratings", "check", "export", "games", "publish"]
 
 # Settings the ratings notebook chooses by search. Saved after every run so a change is visible in the log.
 PICKS = ["W1", "W2", "LAM_1Y", "LAM_3Y", "QW1", "QW2", "SW1", "SW2", "LAM_ST_1Y", "LAM_ST_3Y", "SETUP_RATIO",
@@ -343,6 +347,21 @@ def stage_check(a):
 def stage_export(a):
     from .export_site import export
     export(DATA, SITE, every_season=a.all, picks=read_json(STATE / "ratings_meta.json", {}))
+
+
+def stage_games(a):
+    """The game cards: every finished game's players in goals above replacement (nhl_live/publish.py)."""
+    models = Path(os.environ.get("NHL_GAME_MODELS", DATA / "game_cards"))
+    try:
+        from nhl_live import notebook
+        miss = notebook.missing(models)
+        if miss:
+            log(f"games: skipped, the game-score models are not in {models} ({', '.join(miss)}). See nhl/README.md")
+            return
+        from nhl_live.publish import publish
+        publish(models, SITE)
+    except Exception as e:                                  # the cards are extra: never hold up the ratings
+        log(f"games: FAILED ({type(e).__name__}: {e}); the rest of the night's data is still published")
 
 
 def stage_publish(a):

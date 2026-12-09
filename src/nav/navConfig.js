@@ -64,6 +64,7 @@ export const NHL_NAV = [
     { id: "lb_goalies", label: "Goalies", path: "/nhl/leaderboards/goalies", view: "leaderboard", kind: "goalies" },
   ] },
   { key: "nhl-scatter", label: "Scatter plots", id: "scatter", path: "/nhl/scatter", view: "scatter", isNew: true },
+  { key: "nhl-games", label: "Game cards", id: "nhl_games", path: "/nhl/games", view: "games", isNew: true },
   { key: "nhl-about", label: "About the numbers", id: "about", path: "/nhl/about", view: "about" },
 ];
 
