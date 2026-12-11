@@ -10,8 +10,8 @@ import { useNhl, logoUrl } from "./nhlData.js";
 // ═══════════════════════════════════════════════════════════
 // NHL GAME CARDS: pick a date and a game, then a team. The card (game/Card.jsx) shows that team's game: every
 // player's goals above replacement in parts (forwards, defensemen, goalies), the expected-goals game flow and where
-// the team's value came from. The games are scored by the nightly run (nhl_live/publish.py) into
-// public/nhl/game_cards/<date>.json, with public/nhl/game_cards/index.json listing the dates.
+// the team's value came from. Each game is scored a few minutes after it ends, once the NHL posts its shift chart
+// (nhl_live/watch.py; the nightly run rescores the recent days), into public/nhl/game_cards/<date>.json, with public/nhl/game_cards/index.json listing the dates.
 // ═══════════════════════════════════════════════════════════
 
 const OUTCOME = { OT: "OT", SO: "SO" };
@@ -80,8 +80,8 @@ export default function GameCards({ query, setQuery, wide, toolbarSlot }) {
       )}
 
       {index.error && <Notice t={t}>Could not load the list of game cards ({index.error}).</Notice>}
-      {index.data && !dates.length && <Notice t={t}>No game cards yet. They are posted the morning after each game.</Notice>}
-      {date && dates.length > 0 && !has && <Notice t={t}>No game cards for {date}. Pick another date: cards are posted the morning after each game.</Notice>}
+      {index.data && !dates.length && <Notice t={t}>No game cards yet. Each game's card goes up a few minutes after it ends.</Notice>}
+      {date && dates.length > 0 && !has && <Notice t={t}>No game cards for {date}. Each game's card goes up a few minutes after it ends, once the NHL posts its shift chart.</Notice>}
       {has && day.error && <Notice t={t}>Could not load the games of {date} ({day.error}).</Notice>}
       {has && !games && !day.error && <Notice t={t}>Loading…</Notice>}
       {game && !model && <Notice t={t}>{game.note || "This game has no player values yet."}</Notice>}
