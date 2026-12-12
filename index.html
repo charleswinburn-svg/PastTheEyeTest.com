@@ -15,6 +15,23 @@
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:site" content="@pasttheeyetest" />
   <!-- social:end -->
+  <!-- Google Analytics 4. Loads only on the live domain, so local dev and Vercel preview
+       deployments aren't counted. In-app page changes (history.pushState) are counted by
+       GA4's Enhanced measurement setting "Page changes based on browser history events". -->
+  <script>
+    (function () {
+      var GA_ID = 'G-X6LPBVXSGD';
+      if (!/(^|\.)pasttheeyetest\.com$/.test(location.hostname)) return;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', GA_ID);
+    })();
+  </script>
   <link rel="icon" href="/logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
