@@ -45,8 +45,12 @@ export default function GameCards({ query, setQuery, wide, toolbarSlot }) {
       if (!ref.current) return;
       await imagesSettled(ref.current);
       const restore = await rasterizeSvgImages(ref.current);
+      // The card's height can end on a fraction of a pixel, which leaves the PNG's last row mostly page background.
+      // Round it up to a whole pixel for the capture (the card's own background fills the extra).
+      const root = ref.current.firstElementChild, r = root.getBoundingClientRect();
+      root.style.height = `${Math.ceil(r.height * root.offsetWidth / r.width - 0.01)}px`;
       try { await saveCardAsPng(ref, `${game.date}_${game.teams[side].abbr}_nhl_game_card.png`); }
-      finally { restore(); }
+      finally { root.style.height = ""; restore(); }
     } finally { setSaving(false); }
   };
 
@@ -92,7 +96,7 @@ export default function GameCards({ query, setQuery, wide, toolbarSlot }) {
             <Segmented t={t} value={side} onChange={s => setQuery({ side: s === "away" ? null : s })}
               options={[["away", game.teams.away.abbr], ["home", game.teams.home.abbr]]} />
           </div>
-          <FitToWidth designWidth={W}><div ref={cardRef}><GameCard m={model} t={t} wide={wide} /></div></FitToWidth>
+          <FitToWidth designWidth={W} lit={false}><div ref={cardRef}><GameCard m={model} t={t} wide={wide} /></div></FitToWidth>
           {saving && !wide && (
             <div aria-hidden="true" style={{ position: "fixed", left: -20000, top: 0, width: cardWidth(true), pointerEvents: "none" }}>
               <div ref={captureRef}><GameCard m={model} t={t} wide /></div>
