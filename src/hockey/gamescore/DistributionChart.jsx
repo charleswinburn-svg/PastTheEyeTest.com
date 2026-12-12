@@ -9,6 +9,8 @@ import { PAD, ChartBox, GameTip, GradientKey, Legend, Txt, GROUP_WORD, pctColor,
 // hang directly under it as dots, one per game, in their "better than" color. His median game is marked on the curve,
 // and the arrow above it runs from the league average to his median, labeled with the gap between them.
 // ═══════════════════════════════════════════════════════════
+const ordinal = n => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"}`;
+
 export default function DistributionChart({ games, league, group, width, height, fs, t, isDark, onOpen, multiTeam }) {
   const [hover, setHover] = useState(null);
   const uid = useId().replace(/[^a-zA-Z0-9]/g, ""), clip = `gs-dist-${uid}`, grad = `gs-grad-${uid}`;
@@ -62,8 +64,11 @@ export default function DistributionChart({ games, league, group, width, height,
     const byGame = Object.fromEntries(dots.map(p => [p.d.i, p]));
     const sorted = [...vals].sort((a, b) => a - b), n = sorted.length;
     const median = n % 2 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+    // his median game's percentile: the median of his games' "better than" values (the game cards' own numbers)
+    const pcts = games.map(d => d.pct).filter(v => v != null).sort((a, b) => a - b), m = pcts.length;
+    const medianPct = !m ? null : m % 2 ? pcts[(m - 1) / 2] : (pcts[m / 2 - 1] + pcts[m / 2]) / 2;
     const mean = vals.reduce((a, b) => a + b, 0) / n;
-    return { x, lo, hi, plotW, plotH, base, bottom, gapY, arrowY, area, curveAt, stops, dots, byGame, r, median, mean, avg,
+    return { x, lo, hi, plotW, plotH, base, bottom, gapY, arrowY, area, curveAt, stops, dots, byGame, r, median, medianPct, mean, avg,
              ticks: niceTicks(lo, hi, 7), above: games.filter(d => d.gar > avg).length };
   }, [games, L, width, height, fs.tick]);
   const { x } = g, h = hover == null ? null : games[hover], hp = h ? g.byGame[h.i] : null;
@@ -78,6 +83,7 @@ export default function DistributionChart({ games, league, group, width, height,
   };
   const inside = (px, w) => Math.max(PAD.left + w / 2 + 4, Math.min(width - PAD.right - w / 2 - 4, px));
   const word = GROUP_WORD[group];
+  const pctText = g.medianPct == null ? "" : ` · ${ordinal(Math.round(g.medianPct))} pct`;
 
   return (
     <div>
@@ -117,10 +123,10 @@ export default function DistributionChart({ games, league, group, width, height,
           {Math.abs(gap).toFixed(2)} {ahead ? "above" : "below"} league average
         </Txt>
         <Txt x={xl - 7} y={g.arrowY} align="right" size={fs.tick} weight={xl === xMed ? 800 : 700} color={xl === xMed ? t.text : t.textMuted} halo={t.inputBg}>
-          {xl === xMed ? `his median ${signed(g.median, 2)}` : `league avg ${signed(g.avg, 2)}`}
+          {xl === xMed ? `his median ${signed(g.median, 2)}${pctText}` : `league avg ${signed(g.avg, 2)}`}
         </Txt>
         <Txt x={xr + 7} y={g.arrowY} align="left" size={fs.tick} weight={xr === xMed && xl !== xr ? 800 : 700} color={xr === xMed && xl !== xr ? t.text : t.textMuted} halo={t.inputBg}>
-          {xr === xMed && xl !== xr ? `his median ${signed(g.median, 2)}` : `league avg ${signed(g.avg, 2)}`}
+          {xr === xMed && xl !== xr ? `his median ${signed(g.median, 2)}${pctText}` : `league avg ${signed(g.avg, 2)}`}
         </Txt>
         {[[10, "10th pct"], [90, "90th pct"]].map(([p, name]) => (
           <Txt key={p} x={x(L.q[p])} y={g.base - fs.tick * 0.7 - 3} size={fs.tick - 1} color={t.textMuted} halo={t.inputBg}>{name}</Txt>
