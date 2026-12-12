@@ -23,7 +23,7 @@ function SpreadView(props) {
   return (
     <div>
       <DistributionChart {...props} height={Math.round(props.height * 0.86)} />
-      <Rolling14Chart {...props} height={Math.round(props.height * 0.62)} />
+      <Rolling14Chart {...props} height={Math.round(props.height * 0.62) - 18} />
     </div>
   );
 }

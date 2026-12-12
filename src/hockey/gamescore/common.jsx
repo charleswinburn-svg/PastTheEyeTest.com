@@ -117,8 +117,8 @@ export function MonthAxis({ games, x, y, fs, t, right = PAD.right, width }) {
 }
 
 // ── legend keys ──
-export function Legend({ fs, t, children }) {
-  return <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 14px", marginBottom: 10, fontSize: fs.legend, fontWeight: 600, color: t.textSecondary }}>{children}</div>;
+export function Legend({ fs, t, children, gap = 10 }) {
+  return <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 14px", marginBottom: gap, fontSize: fs.legend, fontWeight: 600, color: t.textSecondary }}>{children}</div>;
 }
 export function Key({ fs, color, dashed, line, t, children, title }) {
   return (

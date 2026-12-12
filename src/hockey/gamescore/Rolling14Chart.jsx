@@ -51,13 +51,13 @@ export default function Rolling14Chart({ games, league, group, width, height, fs
   };
 
   return (
-    <div style={{ marginTop: fs.legend + 8 }}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 8 }}>
+    <div style={{ marginTop: fs.legend + 18 }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 12 }}>
         <div style={{ fontSize: fs.legend, fontWeight: 800, color: t.text, letterSpacing: "0.06em", textTransform: "uppercase" }}>
           14-day average <span style={{ color: t.textFaint, fontWeight: 700 }}>· GAR per game</span>
         </div>
         <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: fs.legend, fontWeight: 600, color: t.textSecondary }}>
-          <span style={{ width: fs.sw + 8, borderTop: `2px dashed ${t.textMuted}` }} />League avg {signed(avg, 2)}
+          <span style={{ width: fs.sw + 8, borderTop: `2px dashed ${t.textMuted}` }} />League average {signed(avg, 2)}
         </span>
       </div>
       <ChartBox width={width} height={height} hover={hover} setHover={setHover} onOpen={onOpen && (i => onOpen(games[i]))} pick={pick}>

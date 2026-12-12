@@ -26,8 +26,8 @@ export default function DistributionChart({ games, league, group, width, height,
     const plotW = width - PAD.left - PAD.right, plotH = height - PAD.top - PAD.bottom, bottom = PAD.top + plotH;
     const x = v => PAD.left + (v - lo) / (hi - lo) * plotW;
     // rows from the top: the gap label, the arrow, then the curve down to its base line, then his dots
-    const gapY = PAD.top + fs.tick * 0.7 + 4, arrowY = gapY + fs.tick + 6;
-    const curveTop = arrowY + fs.tick * 0.6 + 8, base = PAD.top + Math.round(plotH * 0.6);
+    const gapY = PAD.top + fs.tick * 0.7 + 7, arrowY = gapY + fs.tick + 11;
+    const curveTop = arrowY + fs.tick + 10, base = PAD.top + Math.round(plotH * 0.58);
     // the league curve: the histogram, lightly smoothed
     const sm = bins.map((_, i) => {
       let s = 0, w = 0;
@@ -47,14 +47,14 @@ export default function DistributionChart({ games, league, group, width, height,
       .map(([p, v]) => ({ p, at: Math.max(0, Math.min(1, (x(v) - PAD.left) / plotW)) }));
     // his games: dots hanging from the curve's base line, each dropped until it clears the ones above it, squeezed
     // if the pile would run past the bottom
-    const r = Math.max(3, Math.min(6.5, 150 / Math.sqrt(games.length * 6)));
-    const top = base + r + 3, placed = [];
+    const r = Math.max(2.8, Math.min(6, 140 / Math.sqrt(games.length * 6)));
+    const top = base + r + 6, placed = [];
     [...games].sort((a, b) => Math.abs(a.gar - avg) - Math.abs(b.gar - avg)).forEach(d => {
       const cx = x(d.gar);
       let cy = top;
       for (let k = 0; k < 120; k++) {
-        cy = top + k * (2 * r + 1) * 0.5;
-        if (!placed.some(p => (p.cx - cx) ** 2 + (p.cy - cy) ** 2 < (2 * r + 0.8) ** 2)) break;
+        cy = top + k * (2 * r + 1.8) * 0.5;
+        if (!placed.some(p => (p.cx - cx) ** 2 + (p.cy - cy) ** 2 < (2 * r + 1.6) ** 2)) break;
       }
       placed.push({ cx, cy, d });
     });
@@ -83,11 +83,11 @@ export default function DistributionChart({ games, league, group, width, height,
   };
   const inside = (px, w) => Math.max(PAD.left + w / 2 + 4, Math.min(width - PAD.right - w / 2 - 4, px));
   const word = GROUP_WORD[group];
-  const pctText = g.medianPct == null ? "" : ` · ${ordinal(Math.round(g.medianPct))} pct`;
+  const yMedDot = g.curveAt(g.median), pctRight = xMed < width - PAD.right - fs.tick * 9;
 
   return (
     <div>
-      <Legend fs={fs} t={t}>
+      <Legend fs={fs} t={t} gap={14}>
         <GradientKey fs={fs} isDark={isDark}>Better than % of {word} games</GradientKey>
       </Legend>
       <ChartBox width={width} height={height} hover={hover} setHover={setHover} onOpen={onOpen && (i => onOpen(games[i]))} pick={pick}>
@@ -123,14 +123,19 @@ export default function DistributionChart({ games, league, group, width, height,
           {Math.abs(gap).toFixed(2)} {ahead ? "above" : "below"} league average
         </Txt>
         <Txt x={xl - 7} y={g.arrowY} align="right" size={fs.tick} weight={xl === xMed ? 800 : 700} color={xl === xMed ? t.text : t.textMuted} halo={t.inputBg}>
-          {xl === xMed ? `his median ${signed(g.median, 2)}${pctText}` : `league avg ${signed(g.avg, 2)}`}
+          {xl === xMed ? `his median ${signed(g.median, 2)}` : `league average ${signed(g.avg, 2)}`}
         </Txt>
         <Txt x={xr + 7} y={g.arrowY} align="left" size={fs.tick} weight={xr === xMed && xl !== xr ? 800 : 700} color={xr === xMed && xl !== xr ? t.text : t.textMuted} halo={t.inputBg}>
-          {xr === xMed && xl !== xr ? `his median ${signed(g.median, 2)}${pctText}` : `league avg ${signed(g.avg, 2)}`}
+          {xr === xMed && xl !== xr ? `his median ${signed(g.median, 2)}` : `league average ${signed(g.avg, 2)}`}
         </Txt>
-        {[[10, "10th pct"], [90, "90th pct"]].map(([p, name]) => (
-          <Txt key={p} x={x(L.q[p])} y={g.base - fs.tick * 0.7 - 3} size={fs.tick - 1} color={t.textMuted} halo={t.inputBg}>{name}</Txt>
+        {[[10, "10th percentile", "right", -6], [90, "90th percentile", "left", 6]].map(([p, name, align, dx]) => (
+          <Txt key={p} x={x(L.q[p]) + dx} y={g.base - fs.tick * 0.7 - 5} align={align} size={fs.tick - 1} color={t.textMuted} halo={t.inputBg}>{name}</Txt>
         ))}
+        {g.medianPct != null && (
+          <Txt x={xMed + (pctRight ? 10 : -10)} y={yMedDot - 1} align={pctRight ? "left" : "right"} size={fs.tick} weight={800} color={t.text} halo={t.inputBg}>
+            {ordinal(Math.round(g.medianPct))} percentile
+          </Txt>
+        )}
         {g.ticks.ticks.map(v => <Txt key={v} x={x(v)} y={height - PAD.bottom + 12} size={fs.tick} color={t.textMuted}>{v === 0 ? "0" : signed(v, g.ticks.decimals)}</Txt>)}
         {h && hp && <GameTip g={h} group={group} x={hp.cx} y={hp.cy} width={width} height={height} t={t} isDark={isDark} fs={fs} multiTeam={multiTeam} canOpen={!!onOpen} />}
       </ChartBox>
