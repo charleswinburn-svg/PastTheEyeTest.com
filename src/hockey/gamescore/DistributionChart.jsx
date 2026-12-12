@@ -4,11 +4,10 @@ import { spectrum } from "../nhlColors.js";
 import { PAD, ChartBox, GameTip, GradientKey, Legend, Txt, GROUP_WORD, pctColor, signed } from "./common.jsx";
 
 // ═══════════════════════════════════════════════════════════
-// 5. HIS GAMES VS THE LEAGUE: the curve is every single-game goals above replacement at his position this season,
-// shaded from ice to fire by percentile. His games
-// hang directly under it as dots, one per game, in their "better than" color. His median game is marked on the curve with
-// its percentile among the other players' median games at his position, and the arrow above it runs from the league
-// average to his median, labeled with the gap between them.
+// HIS GAMES VS THE LEAGUE: the curve is the shape of every qualified player's median game (goals above replacement)
+// at his position this season, shaded from ice to fire by percentile. His games hang directly under it as dots, one
+// per game, in their "better than" color. His median game is marked on the curve with its percentile among the other
+// players' median games, and the arrow above it runs from the average median game to his, labeled with the gap.
 // ═══════════════════════════════════════════════════════════
 const PLURAL = { F: "forwards", D: "defensemen", G: "goalies" };
 const ordinal = n => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"}`;
@@ -18,34 +17,31 @@ export default function DistributionChart({ games, league, group, width, height,
   const uid = useId().replace(/[^a-zA-Z0-9]/g, ""), clip = `gs-dist-${uid}`, grad = `gs-grad-${uid}`;
   const L = league.dist[group];
   const g = useMemo(() => {
-    const { bins, step } = L, vals = games.map(d => d.gar);
-    const avg = L.mean ?? bins.reduce((a, b, i) => a + b * (L.lo + (i + 0.5) * step), 0) / L.n;   // older files: from the histogram
-    // x range: where the league's games are (0.4% to 99.6%), widened to take in his best and worst
-    const total = bins.reduce((a, b) => a + b, 0);
-    let acc = 0, qlo = L.lo, qhi = L.hi;
-    bins.forEach((b, i) => { acc += b; if (acc / total < 0.004) qlo = L.lo + (i + 1) * step; if (acc / total <= 0.996) qhi = L.lo + (i + 1) * step; });
-    const lo = Math.min(qlo, ...vals) - 2 * step, hi = Math.max(qhi, ...vals) + 2 * step;
+    const vals = games.map(d => d.gar), medians = L.medians || [];
+    // the league's median games, sorted; the average of them is the reference his median is measured from
+    const avg = medians.length ? medians.reduce((a, b) => a + b, 0) / medians.length : L.mean ?? 0;
+    const quant = p => (medians.length ? medians[Math.min(medians.length - 1, Math.floor(p / 100 * medians.length))] : avg);
+    // x range: every median game and every one of his games
+    const lo0 = Math.min(...medians, ...vals), hi0 = Math.max(...medians, ...vals), padX = (hi0 - lo0 || 1) * 0.04;
+    const lo = lo0 - padX, hi = hi0 + padX;
     const plotW = width - PAD.left - PAD.right, plotH = height - PAD.top - PAD.bottom, bottom = PAD.top + plotH;
     const x = v => PAD.left + (v - lo) / (hi - lo) * plotW;
     // rows from the top: the gap label, the arrow, then the curve down to its base line, then his dots
     const gapY = PAD.top + fs.tick * 0.7 + 7, arrowY = gapY + fs.tick + 11;
     const curveTop = arrowY + fs.tick + 10, base = PAD.top + Math.round(plotH * 0.58);
-    // the league curve: the histogram, lightly smoothed
-    const sm = bins.map((_, i) => {
-      let s = 0, w = 0;
-      for (let k = -3; k <= 3; k++) { const j = i + k; if (j < 0 || j >= bins.length) continue; const q = Math.exp(-k * k / 4.5); s += bins[j] * q; w += q; }
-      return s / w;
-    });
-    const peak = Math.max(...sm), dy = v => base - v / peak * (base - curveTop);
-    // the end bins hold every game past the histogram's range, so they are left off the curve
-    const pts = sm.map((v, i) => [x(L.lo + (i + 0.5) * step), dy(v), i])
-      .filter(p => p[2] > 0 && p[2] < sm.length - 1 && p[0] >= PAD.left - 4 && p[0] <= width - PAD.right + 4);
-    const area = `M${pts[0][0].toFixed(1)},${base} ${pts.map(p => `L${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ")} L${pts[pts.length - 1][0].toFixed(1)},${base} Z`;
+    // the curve: the shape of the median games, a kernel density (Silverman's bandwidth) on a fine grid
+    const m = medians.length, sd = m > 1 ? Math.sqrt(medians.reduce((a, v) => a + (v - avg) ** 2, 0) / (m - 1)) : 0.1;
+    const iqr = quant(75) - quant(25), bw = Math.max(0.005, 0.9 * Math.min(sd, iqr > 0 ? iqr / 1.34 : sd) * Math.pow(Math.max(m, 1), -0.2));
+    const N = 240, gridX = i => lo + (hi - lo) * i / (N - 1);
+    const dens = Array.from({ length: N }, (_, i) => medians.reduce((a, v) => a + Math.exp(-0.5 * ((gridX(i) - v) / bw) ** 2), 0));
+    const peak = Math.max(...dens, 1e-9), dy = v => base - v / peak * (base - curveTop);
+    const area = `M${PAD.left},${base} ${dens.map((v, i) => `L${x(gridX(i)).toFixed(1)},${dy(v).toFixed(1)}`).join(" ")} L${width - PAD.right},${base} Z`;
     const curveAt = v => {                                     // the curve's height at a value
-      const f = (v - L.lo) / step - 0.5, i = Math.max(0, Math.min(sm.length - 2, Math.floor(f))), u = Math.max(0, Math.min(1, f - i));
-      return dy(sm[i] + (sm[i + 1] - sm[i]) * u);
+      const f = (v - lo) / (hi - lo) * (N - 1), i = Math.max(0, Math.min(N - 2, Math.floor(f))), u = Math.max(0, Math.min(1, f - i));
+      return dy(dens[i] + (dens[i + 1] - dens[i]) * u);
     };
-    const stops = [[0, lo], [10, L.q[10]], [25, L.q[25]], [50, L.q[50]], [75, L.q[75]], [90, L.q[90]], [100, hi]]
+    // shaded from ice to fire by percentile of the median games
+    const stops = [[0, lo], [10, quant(10)], [25, quant(25)], [50, quant(50)], [75, quant(75)], [90, quant(90)], [100, hi]]
       .map(([p, v]) => ({ p, at: Math.max(0, Math.min(1, (x(v) - PAD.left) / plotW)) }));
     // his games: dots hanging from the curve's base line, each dropped until it clears the ones above it, squeezed
     // if the pile would run past the bottom
@@ -73,9 +69,8 @@ export default function DistributionChart({ games, league, group, width, height,
     if (n >= (L.median_min_gp ?? Infinity)) { const k = pool.indexOf(mine); if (k >= 0) pool = [...pool.slice(0, k), ...pool.slice(k + 1)]; }
     const below = pool.filter(v => v < mine).length, ties = pool.filter(v => v === mine).length;
     const medianPct = pool.length ? 100 * (below + ties / 2) / pool.length : null;
-    const mean = vals.reduce((a, b) => a + b, 0) / n;
-    return { x, lo, hi, plotW, plotH, base, bottom, gapY, arrowY, area, curveAt, stops, dots, byGame, r, median, medianPct, mean, avg,
-             ticks: niceTicks(lo, hi, 7), above: games.filter(d => d.gar > avg).length };
+    return { x, lo, hi, plotW, plotH, base, bottom, gapY, arrowY, area, curveAt, stops, dots, byGame, r, median, medianPct, avg,
+             ticks: niceTicks(lo, hi, 7) };
   }, [games, L, width, height, fs.tick]);
   const { x } = g, h = hover == null ? null : games[hover], hp = h ? g.byGame[h.i] : null;
   const xAvg = x(g.avg), xMed = x(g.median), gap = g.median - g.avg, ahead = gap >= 0;
@@ -89,7 +84,7 @@ export default function DistributionChart({ games, league, group, width, height,
   };
   const inside = (px, w) => Math.max(PAD.left + w / 2 + 4, Math.min(width - PAD.right - w / 2 - 4, px));
   const word = GROUP_WORD[group];
-  const yMedDot = g.curveAt(g.median), pctRight = xMed < width - PAD.right - fs.tick * 16;
+  const yMedDot = g.curveAt(g.median), yPct = Math.min(yMedDot - 1, g.base - fs.tick * 1.25 - 8), pctRight = xMed < width - PAD.right - fs.tick * 16;
 
   return (
     <div>
@@ -112,7 +107,7 @@ export default function DistributionChart({ games, league, group, width, height,
             <path d={g.area} fill={`url(#${grad})`} fillOpacity="0.45" />
             <path d={g.area} fill="none" stroke={t.textMuted} strokeWidth="1.2" />
             <line x1={PAD.left} x2={width - PAD.right} y1={g.base} y2={g.base} stroke={t.textFaint} />
-            {/* the league average: from the arrow down through the curve */}
+            {/* the average median game: from the arrow down through the curve */}
             <line x1={xAvg} x2={xAvg} y1={g.arrowY} y2={g.base} stroke={t.textMuted} strokeWidth="1.5" />
             {/* his median: from the arrow to the curve, then on through his dots */}
             <line x1={xMed} x2={xMed} y1={g.arrowY} y2={g.curveAt(g.median)} stroke={t.text} strokeWidth="2" strokeDasharray="2 3" />
@@ -125,16 +120,16 @@ export default function DistributionChart({ games, league, group, width, height,
         </svg>
         {/* the gap, over the arrow; then each end named outward */}
         <Txt x={inside((xl + xr) / 2, fs.tick * 10)} y={g.gapY} size={fs.tick + 1} weight={800} color={t.text} halo={t.inputBg}>
-          {Math.abs(gap).toFixed(2)} {ahead ? "above" : "below"} league average
+          {Math.abs(gap).toFixed(2)} {ahead ? "above" : "below"} the average median
         </Txt>
         <Txt x={xl - 7} y={g.arrowY} align="right" size={fs.tick} weight={xl === xMed ? 800 : 700} color={xl === xMed ? t.text : t.textMuted} halo={t.inputBg}>
-          {xl === xMed ? `his median ${signed(g.median, 2)}` : `league average ${signed(g.avg, 2)}`}
+          {xl === xMed ? `his median ${signed(g.median, 2)}` : `average median ${signed(g.avg, 2)}`}
         </Txt>
         <Txt x={xr + 7} y={g.arrowY} align="left" size={fs.tick} weight={xr === xMed && xl !== xr ? 800 : 700} color={xr === xMed && xl !== xr ? t.text : t.textMuted} halo={t.inputBg}>
-          {xr === xMed && xl !== xr ? `his median ${signed(g.median, 2)}` : `league average ${signed(g.avg, 2)}`}
+          {xr === xMed && xl !== xr ? `his median ${signed(g.median, 2)}` : `average median ${signed(g.avg, 2)}`}
         </Txt>
         {g.medianPct != null && (
-          <Txt x={xMed + (pctRight ? 10 : -10)} y={yMedDot - 1} align={pctRight ? "left" : "right"} size={fs.tick} weight={800} color={t.text} halo={t.inputBg}
+          <Txt x={xMed + (pctRight ? 10 : -10)} y={yPct} align={pctRight ? "left" : "right"} size={fs.tick} weight={800} color={t.text} halo={t.inputBg}
             style={{ textAlign: pctRight ? "left" : "right", lineHeight: 1.25 }}>
             <div>{ordinal(Math.round(g.medianPct))} percentile</div>
             <div style={{ fontWeight: 600, color: t.textSecondary }}>among {PLURAL[group]}' median games</div>

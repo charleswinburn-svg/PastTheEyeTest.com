@@ -5,8 +5,8 @@ show: each game's goals above replacement, its parts and its "better than" perce
 final only. Written to game_cards/logs/:
 
     <season>_league.json   which team file each player is in, and by position (forwards, defensemen, goalies) the
-                           league's spread of single-game GAR (a histogram, its percentiles and its average) and
-                           every qualified player's median game, to rank a player's median among them
+                           average single game and every qualified player's median game (the curve a player's
+                           median is drawn on and ranked against)
     <season>_<TEAM>.json   that team's players (a traded player is in his latest team's file, with all his games)
     index.json             the seasons that have logs
 
@@ -30,8 +30,6 @@ COLS = ["date", "game", "team", "opp", "home", "res", "gf", "ga", "gar", "pct", 
 
 # games a player needs for his median game to be in his position's pool of medians
 MEDIAN_MIN_GP = {"F": 10, "D": 10, "G": 5}
-# the league's spread of single-game GAR: histogram range and bin width by position
-DIST_RANGE = {"F": (-1.0, 1.6, 0.025), "D": (-1.0, 1.6, 0.025), "G": (-4.0, 4.0, 0.05)}
 
 
 def _r(x, d=3):
@@ -82,20 +80,16 @@ def build_season(games):
     for pid, rs in rows.items():
         players[pid]["teams"] = list(dict.fromkeys(r[2] for r in rs))
 
+    # by position: the average single game (the 14-day chart's reference line) and every qualified player's median
+    # game, sorted (the curve his median is drawn on and ranked against)
     dist = {}
-    for grp, (lo, hi, step) in DIST_RANGE.items():
-        vals = sorted(r[8] for pid, p in players.items() if p["group"] == grp for r in rows[pid])
+    for grp, min_gp in MEDIAN_MIN_GP.items():
+        vals = [r[8] for pid, p in players.items() if p["group"] == grp for r in rows[pid]]
         if not vals:
             continue
-        bins = [0] * int(round((hi - lo) / step))
-        for v in vals:
-            bins[int((min(max(v, lo), hi - 1e-9) - lo) / step)] += 1
-        q = {p: round(vals[min(len(vals) - 1, int(p / 100 * len(vals)))], 3) for p in (10, 25, 50, 75, 90)}
-        # each qualified player's median game, sorted: a player's median is ranked against these
         medians = sorted(round(statistics.median(r[8] for r in rows[pid]), 4) for pid, p in players.items()
-                         if p["group"] == grp and len(rows[pid]) >= MEDIAN_MIN_GP[grp])
-        dist[grp] = {"lo": lo, "hi": hi, "step": step, "bins": bins, "n": len(vals), "q": q,
-                     "mean": round(sum(vals) / len(vals), 4), "medians": medians, "median_min_gp": MEDIAN_MIN_GP[grp]}
+                         if p["group"] == grp and len(rows[pid]) >= min_gp)
+        dist[grp] = {"n": len(vals), "mean": round(sum(vals) / len(vals), 4), "medians": medians, "median_min_gp": min_gp}
 
     league = {
         "season": games[0]["season"], "updated": games[-1]["date"], "cols": COLS, "stack": STACK,
