@@ -5,7 +5,7 @@ import { PAD, ChartBox, GameTip, GradientKey, Legend, Txt, GROUP_WORD, pctColor,
 
 // ═══════════════════════════════════════════════════════════
 // 5. HIS GAMES VS THE LEAGUE: the curve is every single-game goals above replacement at his position this season,
-// shaded from ice to fire by percentile, with dashed lines at the league's 10th and 90th percentile games. His games
+// shaded from ice to fire by percentile. His games
 // hang directly under it as dots, one per game, in their "better than" color. His median game is marked on the curve,
 // and the arrow above it runs from the league average to his median, labeled with the gap between them.
 // ═══════════════════════════════════════════════════════════
@@ -105,7 +105,6 @@ export default function DistributionChart({ games, league, group, width, height,
             <rect x={PAD.left} y={PAD.top} width={g.plotW} height={g.plotH} fill={t.inputBg} />
             <path d={g.area} fill={`url(#${grad})`} fillOpacity="0.45" />
             <path d={g.area} fill="none" stroke={t.textMuted} strokeWidth="1.2" />
-            {[10, 90].map(p => <line key={p} x1={x(L.q[p])} x2={x(L.q[p])} y1={g.curveAt(L.q[p])} y2={g.base} stroke={t.textFaint} strokeDasharray="3 3" />)}
             <line x1={PAD.left} x2={width - PAD.right} y1={g.base} y2={g.base} stroke={t.textFaint} />
             {/* the league average: from the arrow down through the curve */}
             <line x1={xAvg} x2={xAvg} y1={g.arrowY} y2={g.base} stroke={t.textMuted} strokeWidth="1.5" />
@@ -128,9 +127,6 @@ export default function DistributionChart({ games, league, group, width, height,
         <Txt x={xr + 7} y={g.arrowY} align="left" size={fs.tick} weight={xr === xMed && xl !== xr ? 800 : 700} color={xr === xMed && xl !== xr ? t.text : t.textMuted} halo={t.inputBg}>
           {xr === xMed && xl !== xr ? `his median ${signed(g.median, 2)}` : `league average ${signed(g.avg, 2)}`}
         </Txt>
-        {[[10, "10th percentile", "right", -6], [90, "90th percentile", "left", 6]].map(([p, name, align, dx]) => (
-          <Txt key={p} x={x(L.q[p]) + dx} y={g.base - fs.tick * 0.7 - 5} align={align} size={fs.tick - 1} color={t.textMuted} halo={t.inputBg}>{name}</Txt>
-        ))}
         {g.medianPct != null && (
           <Txt x={xMed + (pctRight ? 10 : -10)} y={yMedDot - 1} align={pctRight ? "left" : "right"} size={fs.tick} weight={800} color={t.text} halo={t.inputBg}>
             {ordinal(Math.round(g.medianPct))} percentile
