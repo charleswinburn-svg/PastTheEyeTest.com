@@ -5,7 +5,8 @@ show: each game's goals above replacement, its parts and its "better than" perce
 final only. Written to game_cards/logs/:
 
     <season>_league.json   which team file each player is in, every team's game dates, the tier pace lines and
-                           the league's spread of single-game GAR by position (forwards, defensemen, goalies)
+                           the league's spread of single-game GAR by position (forwards, defensemen, goalies): a
+                           histogram, its percentiles and its average
     <season>_<TEAM>.json   that team's players (a traded player is in his latest team's file, with all his games)
     index.json             the seasons that have logs
 
@@ -32,7 +33,7 @@ TIER_SLOTS = {"F": [("1st line", 3), ("2nd line", 3), ("3rd line", 3), ("4th lin
               "G": [("Starter (1)", 1), ("1B", 0.5)]}
 TIER_LAST = {"F": "Depth", "D": "Depth", "G": "Backup"}
 # the league's spread of single-game GAR: histogram range and bin width by position
-DIST_RANGE = {"F": (-1.0, 1.6, 0.025), "D": (-1.0, 1.6, 0.025), "G": (-3.0, 3.0, 0.05)}
+DIST_RANGE = {"F": (-1.0, 1.6, 0.025), "D": (-1.0, 1.6, 0.025), "G": (-4.0, 4.0, 0.05)}
 
 
 def _r(x, d=3):
@@ -112,7 +113,8 @@ def build_season(games):
         for v in vals:
             bins[int((min(max(v, lo), hi - 1e-9) - lo) / step)] += 1
         q = {p: round(vals[min(len(vals) - 1, int(p / 100 * len(vals)))], 3) for p in (10, 25, 50, 75, 90)}
-        dist[grp] = {"lo": lo, "hi": hi, "step": step, "bins": bins, "n": len(vals), "q": q}
+        dist[grp] = {"lo": lo, "hi": hi, "step": step, "bins": bins, "n": len(vals), "q": q,
+                     "mean": round(sum(vals) / len(vals), 4)}
 
     league = {
         "season": games[0]["season"], "updated": games[-1]["date"], "cols": COLS, "stack": STACK,
