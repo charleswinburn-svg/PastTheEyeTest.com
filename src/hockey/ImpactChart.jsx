@@ -60,7 +60,7 @@ export default function ImpactChart({ rows, cuts, games, perSeason, pos, seasons
   const g = useMemo(() => {
     const tiers = TIERS[pos] || [];
     const edges = tiers.slice(0, -1);                           // tiers that have a lower edge
-    const banded = pos === "G" ? tiers : edges;                 // tiers drawn as a coloured band
+    const banded = pos === "G" ? tiers : edges;                 // tiers drawn as a colored band
     const scaled = perSeason && games;                             // older history files have no games played
     const all = (rows || []).map(r => {
       const raw = r[COL[M.col]], gp = r[GP_COL] ?? null;

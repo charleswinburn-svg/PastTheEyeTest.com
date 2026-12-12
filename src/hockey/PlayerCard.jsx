@@ -4,6 +4,8 @@ import { NUM_FONT, saveCardAsPng } from "../baseball/SharedComponents.jsx";
 import FitToWidth from "../FitToWidth.jsx";
 import { BoxStrip } from "../ui/PercentileBoxes.jsx";
 import ImpactChart from "./ImpactChart.jsx";
+import GameScoreChart, { CHART_VIEWS, IMPACT, viewOf, savedView, saveView } from "./gamescore/GameScoreChart.jsx";
+import { useGameLog, useLogSeasons } from "./gamescore/data.js";
 import { spectrum, spectrumRgb, inkOn, luminance, POSITIVE, NEGATIVE } from "./nhlColors.js";
 import {
   skaterRows, goalieRows, rawValue, SKATER_PARTS, GOALIE_PARTS, skaterZ, goalieZ, zScores,
@@ -210,6 +212,13 @@ export default function PlayerCard({ p, kind, v, season, seasonDone, zRef, histo
   const [basis, setBasis] = useState("full");         // impact chart: "full" = per full season (82 or 84 GP), "raw" = season totals
   const [saving, setSaving] = useState(false);
   const [showNumbers, setShowNumbers] = useState(false);
+  // the chart under the percentiles: the impact chart or one of the game score charts, as the reader last chose
+  const [chartView, setChartView] = useState(savedView);
+  const logSeasons = useLogSeasons();
+  const hasLogs = !!logSeasons?.includes(season);
+  const gameView = chartView !== IMPACT && hasLogs;
+  const gameLog = useGameLog(p?.player_id, season, !!p && gameView);
+  const pickView = v => { setChartView(v); saveView(v); };
   if (!p) return <div style={{ color: t.textFaint, padding: 40, textAlign: "center" }}>Select a player</div>;
 
   const goalie = kind === "goalies";
@@ -288,9 +297,25 @@ export default function PlayerCard({ p, kind, v, season, seasonDone, zRef, histo
       </div>
     </Section>
   );
-  const chart = (
+  const picker = (
+    <select data-html2canvas-ignore="" value={gameView ? chartView : IMPACT} onChange={e => pickView(e.target.value)} aria-label="Chart"
+      title="Choose the chart shown here"
+      style={{ padding: "3px 6px", fontSize: 11, fontWeight: 700, fontFamily: "inherit", color: t.accent, background: `${t.accent}1a`,
+               border: `1px solid ${t.inputBorder}`, borderRadius: 6, cursor: "pointer", colorScheme: isDark ? "dark" : "light" }}>
+      {CHART_VIEWS.map(([id, name]) => (
+        <option key={id} value={id} disabled={id !== IMPACT && !hasLogs}>{name}{id !== IMPACT && !hasLogs ? " (game card seasons only)" : ""}</option>
+      ))}
+    </select>
+  );
+  const chart = gameView ? (
+    <Section t={t} k={k} title={`${viewOf(chartView)[2]} · ${seasonLabel(season)}`}
+      right={<div style={{ display: "flex", gap: 6, flexShrink: 0 }}>{picker}</div>}>
+      <GameScoreChart view={chartView} log={gameLog} season={season} width={leftW} height={k.chartH} big={wide} t={t} isDark={isDark} />
+    </Section>
+  ) : (
     <Section t={t} k={k} title={`${basis === "full" ? "Impact per full season" : "Impact by season"} · ${unit}`}
-      right={<div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
+      right={<div style={{ display: "flex", gap: 6, flexShrink: 0, flexWrap: "wrap", justifyContent: "flex-end" }}>
+        {picker}
         <Segmented small t={t} value={basis} onChange={setBasis} options={[["full", "Full season"], ["raw", "Total"]]} />
         <Segmented small t={t} value={measure} onChange={setMeasure} options={MEASURES.map(m => [m.id, m.id])} />
       </div>}>

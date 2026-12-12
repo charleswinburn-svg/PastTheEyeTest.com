@@ -7,8 +7,8 @@ import { sgn, Avatar, initials, forTheme, HEAD_FONT, SectionTitle } from "./ui.j
 // THE NHL GAME CARD, saved as one PNG and about ONE team: summary tiles, its expected-goals game flow (expected
 // linescore + game flow), where its goals above replacement came from, and every player's goals above replacement in
 // parts, split into forwards, defensemen and goalies. The other team appears only in the final score and the matchup.
-// m = model.js nhlCardModel; t = theme; wide = desktop size (else phone size). What goes in it (unit, parts, colours,
-// groups, tiles, team colours) is m.S (config.js NHL_CARD).
+// m = model.js nhlCardModel; t = theme; wide = desktop size (else phone size). What goes in it (unit, parts, colors,
+// groups, tiles, team colors) is m.S (config.js NHL_CARD).
 //
 // Sized to be read at a glance where the PNG is shown small (an X timeline shows the 1600px card at about a third of
 // its size): the player rows take whatever height the team column leaves them (within ROW_H), so they come out as
@@ -66,7 +66,7 @@ function Pct({ p, S, size = 11 }) {
     {Math.round(p.pct)}%</span>;
 }
 
-// a player's parts as one stacked bar: gains right of 0, costs left; every part a solid colour
+// a player's parts as one stacked bar: gains right of 0, costs left; every part a solid color
 function PartBar({ p, S, lo, hi, width, height = 12, t }) {
   const X = v => (v - lo) / (hi - lo) * width;
   let pos = 0, neg = 0;
@@ -85,7 +85,7 @@ function PartBar({ p, S, lo, hi, width, height = 12, t }) {
   );
 }
 
-// the part legend, filling the width: each family (its label and its colours) kept together, the families split into
+// the part legend, filling the width: each family (its label and its colors) kept together, the families split into
 // balanced lines and spread from edge to edge
 function PartLegend({ S, t, T, width }) {
   return (
@@ -224,7 +224,7 @@ function Group({ list, title, m, t, T, R }) {
 const groupChrome = T => T.gTitle * 1.3 + 8 + T.colHead * 2.3 + 12 + T.tick + 8;
 
 // the header, in the same style as every other card on the site (baseball/SharedComponents PlayerHeader): the team's
-// primary colour as it is, white or black text by its brightness, a big centred name with an italic uppercase line
+// primary color as it is, white or black text by its brightness, a big centered name with an italic uppercase line
 // under it, the logo on the right. The score sits where the player cards have their headshot.
 const mdy = d => { const [y, mo, da] = String(d || "").split("-"); return y && mo && da ? `${mo}/${da}/${y}` : String(d || ""); };
 const TAG_BG = tag => (tag === "WIN" ? "#2fc79a" : tag === "LOSS" ? "#e66767" : "#c3cad6");
@@ -262,7 +262,7 @@ function Band({ m, wide }) {
 
 export default function GameCard({ m: raw, t, wide }) {
   if (!raw) return null;
-  const acc = forTheme(raw.acc, t);                          // the team colour, readable on this theme
+  const acc = forTheme(raw.acc, t);                          // the team color, readable on this theme
   const S = raw.S;
   const m = { ...raw, S, acc, A: { ...raw.A, color: acc } };
   const L = wide ? "split" : "phone";

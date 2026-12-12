@@ -104,8 +104,8 @@ export const MEASURES = [
   { id: "GAA", col: "gaa", tier: "tier_gaa", unit: "Goals above average" },
 ];
 
-// ── leaderboard columns: [group, header, column, decimals, what it is, colour direction]
-//    colour direction: 1 = higher is better, -1 = lower is better, 0 = never coloured.
+// ── leaderboard columns: [group, header, column, decimals, what it is, color direction]
+//    color direction: 1 = higher is better, -1 = lower is better, 0 = never colored.
 //    `perGame`: a one-season count that the "/82" view scales to a full season (season totals,
 //    and the 1-year WAR / GAR / GAA columns; 3-year WAR is already on a one-season scale).
 //    `invert`: lower is better (defense against, penalties taken, goals against), so the scatter

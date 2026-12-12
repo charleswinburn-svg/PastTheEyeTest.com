@@ -1,5 +1,5 @@
-// Colours for the NHL tab. Everything comes from the site-wide scale in
-// src/ui/colorScale.js: ice = below average, grey = average, fire = above.
+// Colors for the NHL tab. Everything comes from the site-wide scale in
+// src/ui/colorScale.js: ice = below average, gray = average, fire = above.
 
 import { pctRgb, pctHex, inkOn as scaleInkOn } from "../ui/colorScale.js";
 

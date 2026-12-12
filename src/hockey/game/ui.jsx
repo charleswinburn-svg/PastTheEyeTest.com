@@ -2,7 +2,7 @@ import { useState } from "react";
 import { HEADSHOT_IMG_STYLE, hexLuminance, mixHex } from "../../baseball/SharedComponents.jsx";
 
 // ═══════════════════════════════════════════════════════════
-// Small pieces the NHL game card (Card.jsx, FlowCharts.jsx) shares: number formats, the player photo, the team colour
+// Small pieces the NHL game card (Card.jsx, FlowCharts.jsx) shares: number formats, the player photo, the team color
 // on a light card, and the section title.
 // ═══════════════════════════════════════════════════════════
 
@@ -27,7 +27,7 @@ export function Avatar({ size, ring, fallback, src: srcs }) {
   );
 }
 
-// a team colour readable on this theme: very light colours are darkened on a light card
+// a team color readable on this theme: very light colors are darkened on a light card
 export function forTheme(c, t) {
   if (!c || t?.id === "dark") return c;
   let x = c;
@@ -37,7 +37,7 @@ export function forTheme(c, t) {
 
 // headings use the site's text font (Inter, as on every player card); numbers keep NUM_FONT
 export const HEAD_FONT = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
-// a section title: bright, bold, one line, with a thin team-coloured marker
+// a section title: bright, bold, one line, with a thin team-colored marker
 export const SectionTitle = ({ children, t, acc, size = 15 }) => (
   <div style={{ display: "flex", alignItems: "center", gap: 8, fontFamily: HEAD_FONT, lineHeight: 1.2, minWidth: 0 }}>
     <span style={{ width: 3.5, alignSelf: "stretch", borderRadius: 2, background: acc || t.text, flexShrink: 0 }} />

@@ -31,7 +31,7 @@ export const PART_NAME = {
 const FAMILIES = [["Offense", ["off", "shoot", "ast"]], ["Defense", ["def"]], ["Special teams", ["pp", "pk"]],
                   ["Replacement", ["base", "qot", "qoc"]], ["Penalties", ["pen"]], ["Goaltending", ["save_5v5", "save_pk", "save_other"]]];
 
-// a bright team colour for rings and lines (the primary, lifted when it is too dark to read on a dark card)
+// a bright team color for rings and lines (the primary, lifted when it is too dark to read on a dark card)
 const ACCENT = { LAK: "#A2AAAD", SEA: "#68A2B9", FLA: "#C8102E", CBJ: "#CE1126", WPG: "#7B9CD6", TBL: "#4a7fd6", TOR: "#4a7fd6",
                  NYR: "#4a7fd6", STL: "#4a7fd6", BUF: "#FFB81C", NYI: "#F47D30", UTA: "#71B2C9", MIN: "#3aa36b" };
 export function accent(abbr) {
@@ -42,10 +42,10 @@ export function accent(abbr) {
 
 const POS = { L: "LW", R: "RW" };
 
-// teams whose usual (light) logo fades into their own colour in the card's header, so the header shows the NHL's
+// teams whose usual (light) logo fades into their own color in the card's header, so the header shows the NHL's
 // logo for dark backgrounds instead: Tampa Bay's blue bolt and Toronto's leaf vanish on their blue, and Vancouver,
 // the Islanders, Los Angeles, Calgary and Philadelphia read clearer (measured: the share of the logo, and of its
-// outline, that stands apart from the header colour)
+// outline, that stands apart from the header color)
 const DARK_LOGO = new Set(["TBL", "TOR", "VAN", "NYI", "LAK", "CGY", "PHI"]);
 
 export const NHL_CARD = {

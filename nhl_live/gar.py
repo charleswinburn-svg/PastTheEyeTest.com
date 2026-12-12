@@ -10,7 +10,7 @@ Everything is read from the site's season files (public/nhl/), which carry each 
 the baselines come back exactly as (gaa_c - war_c * GPW) / minutes_c.
 
 Playmaking (`gaa_play`, section 12) is new. Until the nightly run has refit the ratings with it, it is rebuilt here
-with the notebook's own formula: the Playmaking score centred within position over all-situations minutes, times the
+with the notebook's own formula: the Playmaking score centered within position over all-situations minutes, times the
 goal value per position (PLAY_VALUE: forwards 0, defencemen 0.6), times the 1-year calibration multiplier.
 
 The game score's own weights (game_score_model.json) are kept, with two changes so the game pieces match season WAR:

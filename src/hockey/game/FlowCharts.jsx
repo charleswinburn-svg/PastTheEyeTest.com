@@ -122,7 +122,7 @@ function Linescore({ D, A, L, width, height, t, k }) {
 export default function GameFlowPanel({ A, t, width, linescoreH = 150, raceH = 200, ...props }) {
   const color = forTheme(A.color, t);
   const textLum = t.id === "dark" ? 0.9 : 0.05;
-  const act = Math.abs(hexLuminance(color) - textLum) < 0.35 ? "#ff8a3d" : t.text;   // goals stand apart from the team colour
+  const act = Math.abs(hexLuminance(color) - textLum) < 0.35 ? "#ff8a3d" : t.text;   // goals stand apart from the team color
   const AA = { ...A, color, act };
   return (
     <div style={{ display: "grid", gap: 4 }}>

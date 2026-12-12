@@ -1,4 +1,5 @@
-"""The site's NHL game cards: public/nhl/game_cards/<date>.json (that day's finished games) and game_cards/index.json.
+"""The site's NHL game cards: public/nhl/game_cards/<date>.json (that day's finished games) and game_cards/index.json,
+plus game_cards/logs/ (every player's games, for the player cards' game score charts: nhl_live/game_logs.py).
 
     NHL_DATA=~/nhl python -m nhl_live.publish                       # recent days, and any day still waiting on a game
     NHL_DATA=~/nhl python -m nhl_live.publish --since 2026-10-07    # a backfill from that date
@@ -21,6 +22,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from . import game_logs
 from . import season as seasons
 from .live import Live
 
@@ -120,6 +122,10 @@ def note_days(out, results, until):
     pending = {d for d in pending if (until - date.fromisoformat(d)).days <= PENDING_FOR}
     ix = {"dates": sorted(dates), "pending": sorted(pending), "updated": datetime.now().astimezone().isoformat(timespec="seconds")}
     ix_file.write_text(json.dumps(ix, indent=1))
+    try:                                        # the player cards' game score charts (never stops the cards)
+        game_logs.write(out.parent)
+    except Exception as e:
+        log(f"games: game logs FAILED: {type(e).__name__}: {e}")
     return ix
 
 

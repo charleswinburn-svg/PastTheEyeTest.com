@@ -10,7 +10,7 @@ import { Segmented } from "./PlayerCard.jsx";
 // LEADERBOARD
 // One sortable table per kind. Filters: team, position, tier, minimum games, name search.
 // Column groups switch on and off. "Color" shades each number by where it ranks among the
-// players shown (blue low, grey middle, red high; reversed for columns where lower is better).
+// players shown (blue low, gray middle, red high; reversed for columns where lower is better).
 // "/82" (or "/84" from 2026-27) puts the one-season counting columns on a full-season pace:
 // his total × season length ÷ his games played.
 // ═══════════════════════════════════════════════════════════
@@ -58,7 +58,7 @@ export default function Leaderboard({ players: given, kind, v, season, teams, te
     return rows;
   }, [players, pos, tier, least, search, sortCol, sort.dir, gpKey]);
 
-  // percentile of every coloured cell among the players shown
+  // percentile of every colored cell among the players shown
   const rank = useMemo(() => {
     if (!colored) return null;
     const out = {};
