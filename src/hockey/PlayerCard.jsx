@@ -212,7 +212,7 @@ export default function PlayerCard({ p, kind, v, season, seasonDone, zRef, histo
   const [basis, setBasis] = useState("full");         // impact chart: "full" = per full season (82 or 84 GP), "raw" = season totals
   const [saving, setSaving] = useState(false);
   const [showNumbers, setShowNumbers] = useState(false);
-  // the chart under the percentiles: the impact chart or one of the game score charts, as the reader last chose
+  // the chart under the percentiles: the impact chart or the game score chart, as the reader last chose
   const [chartView, setChartView] = useState(savedView);
   const logSeasons = useLogSeasons();
   const hasLogs = !!logSeasons?.includes(season);

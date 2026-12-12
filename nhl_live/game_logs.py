@@ -1,12 +1,12 @@
-"""Every player's season, game by game, for the player cards' game score charts (src/hockey/gamescore/).
+"""Every player's season, game by game, for the player cards' game score chart (src/hockey/gamescore/).
 
 Built from the game cards already on the site (public/nhl/game_cards/<date>.json), so it holds exactly what the cards
 show: each game's goals above replacement, its parts and its "better than" percentile. Regular-season games that are
 final only. Written to game_cards/logs/:
 
-    <season>_league.json   which team file each player is in, every team's game dates, the tier pace lines and
-                           the league's spread of single-game GAR by position (forwards, defensemen, goalies): a
-                           histogram, its percentiles and its average
+    <season>_league.json   which team file each player is in, and by position (forwards, defensemen, goalies) the
+                           league's spread of single-game GAR (a histogram, its percentiles and its average) and
+                           every qualified player's median game, to rank a player's median among them
     <season>_<TEAM>.json   that team's players (a traded player is in his latest team's file, with all his games)
     index.json             the seasons that have logs
 
@@ -17,7 +17,8 @@ nhl_live.publish.note_days runs it after each day is written, so the logs keep u
 """
 import argparse
 import json
-from collections import Counter, defaultdict
+import statistics
+from collections import defaultdict
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -27,11 +28,8 @@ STACK = ["base", "qot", "qoc", "off", "shoot", "ast", "pp", "def", "pk", "pen", 
 COLS = ["date", "game", "team", "opp", "home", "res", "gf", "ga", "gar", "pct", "toi", "g", "a1", "a2", "sog",
         "gsax", "sv", "sa", "xgf_pct", "parts"]
 
-# the impact tiers (nhl/export_site.py): roster spots per team in each tier, best first
-TIER_SLOTS = {"F": [("1st line", 3), ("2nd line", 3), ("3rd line", 3), ("4th line", 3)],
-              "D": [("1st pair", 2), ("2nd pair", 2), ("3rd pair", 2)],
-              "G": [("Starter (1)", 1), ("1B", 0.5)]}
-TIER_LAST = {"F": "Depth", "D": "Depth", "G": "Backup"}
+# games a player needs for his median game to be in his position's pool of medians
+MEDIAN_MIN_GP = {"F": 10, "D": 10, "G": 5}
 # the league's spread of single-game GAR: histogram range and bin width by position
 DIST_RANGE = {"F": (-1.0, 1.6, 0.025), "D": (-1.0, 1.6, 0.025), "G": (-4.0, 4.0, 0.05)}
 
@@ -65,11 +63,7 @@ def build_season(games):
     """(league file, {team: team file}) for one season's games."""
     games = sorted(games, key=lambda g: (g["date"], g["game_id"]))
     players, rows = {}, defaultdict(list)
-    team_dates, team_games = defaultdict(set), Counter()
     for g in games:
-        for side in ("home", "away"):
-            team_dates[g["teams"][side]["abbr"]].add(g["date"])
-            team_games[g["teams"][side]["abbr"]] += 1
         for p in g["players"]:
             if p.get("gar") is None:
                 continue
@@ -88,22 +82,6 @@ def build_season(games):
     for pid, rs in rows.items():
         players[pid]["teams"] = list(dict.fromkeys(r[2] for r in rs))
 
-    # Tier pace: rank each position's players by their season GAR from these games, as the impact tiers rank them.
-    # A tier's edge is the total of the last player in it; read per game, it is that total over the games the
-    # average team has played.
-    n_teams = len(team_games) or 1
-    avg_games = sum(team_games.values()) / n_teams
-    tiers = {}
-    for grp, slots in TIER_SLOTS.items():
-        totals = sorted((sum(r[8] for r in rows[pid]) for pid, p in players.items() if p["group"] == grp), reverse=True)
-        top, edges = 0, []
-        for name, n in slots:
-            top += n
-            k = int(round(top * n_teams))
-            if 0 < k <= len(totals):
-                edges.append({"name": name, "edge": round(totals[k - 1], 3), "rate": round(totals[k - 1] / avg_games, 4)})
-        tiers[grp] = {"tiers": edges, "last": TIER_LAST[grp]}
-
     dist = {}
     for grp, (lo, hi, step) in DIST_RANGE.items():
         vals = sorted(r[8] for pid, p in players.items() if p["group"] == grp for r in rows[pid])
@@ -113,13 +91,15 @@ def build_season(games):
         for v in vals:
             bins[int((min(max(v, lo), hi - 1e-9) - lo) / step)] += 1
         q = {p: round(vals[min(len(vals) - 1, int(p / 100 * len(vals)))], 3) for p in (10, 25, 50, 75, 90)}
+        # each qualified player's median game, sorted: a player's median is ranked against these
+        medians = sorted(round(statistics.median(r[8] for r in rows[pid]), 4) for pid, p in players.items()
+                         if p["group"] == grp and len(rows[pid]) >= MEDIAN_MIN_GP[grp])
         dist[grp] = {"lo": lo, "hi": hi, "step": step, "bins": bins, "n": len(vals), "q": q,
-                     "mean": round(sum(vals) / len(vals), 4)}
+                     "mean": round(sum(vals) / len(vals), 4), "medians": medians, "median_min_gp": MEDIAN_MIN_GP[grp]}
 
     league = {
         "season": games[0]["season"], "updated": games[-1]["date"], "cols": COLS, "stack": STACK,
-        "avg_team_games": round(avg_games, 2), "tiers": tiers, "dist": dist,
-        "teams": {t: sorted(ds) for t, ds in sorted(team_dates.items())},
+        "dist": dist,
         "index": {str(pid): p["team"] for pid, p in players.items()},
     }
     by_team = defaultdict(dict)

@@ -6,9 +6,11 @@ import { PAD, ChartBox, GameTip, GradientKey, Legend, Txt, GROUP_WORD, pctColor,
 // ═══════════════════════════════════════════════════════════
 // 5. HIS GAMES VS THE LEAGUE: the curve is every single-game goals above replacement at his position this season,
 // shaded from ice to fire by percentile. His games
-// hang directly under it as dots, one per game, in their "better than" color. His median game is marked on the curve,
-// and the arrow above it runs from the league average to his median, labeled with the gap between them.
+// hang directly under it as dots, one per game, in their "better than" color. His median game is marked on the curve with
+// its percentile among the other players' median games at his position, and the arrow above it runs from the league
+// average to his median, labeled with the gap between them.
 // ═══════════════════════════════════════════════════════════
+const PLURAL = { F: "forwards", D: "defensemen", G: "goalies" };
 const ordinal = n => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"}`;
 
 export default function DistributionChart({ games, league, group, width, height, fs, t, isDark, onOpen, multiTeam }) {
@@ -64,9 +66,13 @@ export default function DistributionChart({ games, league, group, width, height,
     const byGame = Object.fromEntries(dots.map(p => [p.d.i, p]));
     const sorted = [...vals].sort((a, b) => a - b), n = sorted.length;
     const median = n % 2 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
-    // his median game's percentile: the median of his games' "better than" values (the game cards' own numbers)
-    const pcts = games.map(d => d.pct).filter(v => v != null).sort((a, b) => a - b), m = pcts.length;
-    const medianPct = !m ? null : m % 2 ? pcts[(m - 1) / 2] : (pcts[m / 2 - 1] + pcts[m / 2]) / 2;
+    // his median game's percentile among the other qualified players' median games at his position (the pool is
+    // every player with enough games, nhl_live/game_logs.py; he is taken out of it when he is in it)
+    let pool = L.medians || [];
+    const mine = Math.round(median * 1e4) / 1e4;
+    if (n >= (L.median_min_gp ?? Infinity)) { const k = pool.indexOf(mine); if (k >= 0) pool = [...pool.slice(0, k), ...pool.slice(k + 1)]; }
+    const below = pool.filter(v => v < mine).length, ties = pool.filter(v => v === mine).length;
+    const medianPct = pool.length ? 100 * (below + ties / 2) / pool.length : null;
     const mean = vals.reduce((a, b) => a + b, 0) / n;
     return { x, lo, hi, plotW, plotH, base, bottom, gapY, arrowY, area, curveAt, stops, dots, byGame, r, median, medianPct, mean, avg,
              ticks: niceTicks(lo, hi, 7), above: games.filter(d => d.gar > avg).length };
@@ -83,7 +89,7 @@ export default function DistributionChart({ games, league, group, width, height,
   };
   const inside = (px, w) => Math.max(PAD.left + w / 2 + 4, Math.min(width - PAD.right - w / 2 - 4, px));
   const word = GROUP_WORD[group];
-  const yMedDot = g.curveAt(g.median), pctRight = xMed < width - PAD.right - fs.tick * 9;
+  const yMedDot = g.curveAt(g.median), pctRight = xMed < width - PAD.right - fs.tick * 16;
 
   return (
     <div>
@@ -128,8 +134,10 @@ export default function DistributionChart({ games, league, group, width, height,
           {xr === xMed && xl !== xr ? `his median ${signed(g.median, 2)}` : `league average ${signed(g.avg, 2)}`}
         </Txt>
         {g.medianPct != null && (
-          <Txt x={xMed + (pctRight ? 10 : -10)} y={yMedDot - 1} align={pctRight ? "left" : "right"} size={fs.tick} weight={800} color={t.text} halo={t.inputBg}>
-            {ordinal(Math.round(g.medianPct))} percentile
+          <Txt x={xMed + (pctRight ? 10 : -10)} y={yMedDot - 1} align={pctRight ? "left" : "right"} size={fs.tick} weight={800} color={t.text} halo={t.inputBg}
+            style={{ textAlign: pctRight ? "left" : "right", lineHeight: 1.25 }}>
+            <div>{ordinal(Math.round(g.medianPct))} percentile</div>
+            <div style={{ fontWeight: 600, color: t.textSecondary }}>among {PLURAL[group]}' median games</div>
           </Txt>
         )}
         {g.ticks.ticks.map(v => <Txt key={v} x={x(v)} y={height - PAD.bottom + 12} size={fs.tick} color={t.textMuted}>{v === 0 ? "0" : signed(v, g.ticks.decimals)}</Txt>)}

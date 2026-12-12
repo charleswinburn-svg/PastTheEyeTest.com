@@ -3,65 +3,26 @@ import { spectrum, spectrumRgb, inkOn } from "../nhlColors.js";
 import { COLORS as PART_COLOR, PART_NAME } from "../game/config.js";
 
 // ═══════════════════════════════════════════════════════════
-// Pieces the six game score charts share: sizes, number and date formats, the hover box, the game tooltip, the
-// legend keys and the axis labels. As on the impact chart, shapes are SVG and every piece of text is HTML laid over
+// Pieces the game score charts share: sizes, number and date formats, the hover box, the game tooltip, the legend
+// key and the axis labels. As on the impact chart, shapes are SVG and every piece of text is HTML laid over
 // it, so the numbers stay in the site's number font on screen and in the saved PNG (html2canvas draws an <svg> as a
 // picture, where web fonts are not available).
 // ═══════════════════════════════════════════════════════════
 
-export { PART_COLOR, PART_NAME };
 export const PAD = { left: 46, right: 14, top: 12, bottom: 24 };
 export const fontSizes = big => (big
   ? { tick: 12, point: 15, legend: 14, note: 12, sw: 14, tip: 12.5, cal: 12 }
   : { tick: 10, point: 12, legend: 11, note: 10, sw: 12, tip: 11, cal: 10 });
 export const GROUP_WORD = { F: "forward", D: "defenseman", G: "goalie" };
-export const ROLLING = 10;                                   // games in the rolling average
 
 const MINUS = "−";
 export const signed = (v, d = 2) => (v == null || !isFinite(v) ? "–" : `${v >= 0 ? "+" : MINUS}${Math.abs(v).toFixed(d)}`);
-// a short signed value for a small tile: +.42, −.18, +1.6
-export const signedShort = v => (Math.abs(v) >= 0.995 ? signed(v, 1) : signed(v, 2).replace(/^([+−])0\./, "$1."));
-
 export const pctColor = (pct, isDark) => (pct == null ? "#888888" : spectrum(pct, isDark));
 export const pctInk = (pct, isDark) => inkOn(spectrumRgb(pct ?? 50, isDark));
-export const hexInk = hex => inkOn([1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)));
-
 export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 export const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 export const dateOf = s => new Date(`${s}T12:00:00`);
 export const dateText = s => { const d = dateOf(s); return `${WEEKDAYS[d.getDay()]} ${MONTHS[d.getMonth()]} ${d.getDate()}`; };
-
-// the mean of each game and the ones before it, up to k games
-export function trailing(vals, k = ROLLING) {
-  return vals.map((_, i) => { const s = vals.slice(Math.max(0, i - k + 1), i + 1); return s.reduce((a, b) => a + b, 0) / s.length; });
-}
-
-// a monotone cubic through the points (never overshoots a value), as the impact chart draws its line
-export function smoothPath(pts) {
-  const n = pts.length;
-  if (n < 2) return "";
-  const f = v => v.toFixed(1);
-  if (n === 2) return `M${f(pts[0][0])},${f(pts[0][1])} L${f(pts[1][0])},${f(pts[1][1])}`;
-  const dx = [], m = [];
-  for (let i = 0; i < n - 1; i++) { dx.push(pts[i + 1][0] - pts[i][0]); m.push((pts[i + 1][1] - pts[i][1]) / dx[i]); }
-  const t = [m[0]];
-  for (let i = 1; i < n - 1; i++) {
-    t.push(m[i - 1] * m[i] <= 0 ? 0 : 3 * (dx[i - 1] + dx[i]) / ((2 * dx[i] + dx[i - 1]) / m[i - 1] + (dx[i] + 2 * dx[i - 1]) / m[i]));
-  }
-  t.push(m[n - 2]);
-  let d = `M${f(pts[0][0])},${f(pts[0][1])}`;
-  for (let i = 0; i < n - 1; i++) {
-    const h = dx[i] / 3;
-    d += ` C${f(pts[i][0] + h)},${f(pts[i][1] + t[i] * h)} ${f(pts[i + 1][0] - h)},${f(pts[i + 1][1] - t[i + 1] * h)} ${f(pts[i + 1][0])},${f(pts[i + 1][1])}`;
-  }
-  return d;
-}
-
-// x positions for charts with one slot per game
-export function gameSlots(n, width, right = PAD.right) {
-  const plotW = width - PAD.left - right, bw = plotW / n;
-  return { bw, plotW, x: i => PAD.left + (i + 0.5) * bw, at: px => Math.max(0, Math.min(n - 1, Math.floor((px - PAD.left) / bw))) };
-}
 
 // the chart's box: turns the pointer into chart coordinates (the card may be scaled to fit a phone) and asks `pick`
 // which game is under it. A mouse click on a game opens its game card.
@@ -101,34 +62,9 @@ export function YTicks({ ticks, y, fs, t, format }) {
 }
 const signedAxis = (v, d) => (v === 0 ? "0" : `${v < 0 ? MINUS : ""}${Math.abs(v).toFixed(d)}`);
 
-// month names under a game-numbered axis, at each month's first game, and the games played at the right
-export function MonthAxis({ games, x, y, fs, t, right = PAD.right, width }) {
-  let last = -1, lastX = -99;
-  const marks = [];
-  for (const g of games) {
-    const m = dateOf(g.date).getMonth(), px = x(g);
-    if (m === last) continue;
-    last = m;
-    if (px - lastX < fs.tick * 3) marks.pop();                 // a month of only a game or two: the next month's name wins
-    lastX = px;
-    marks.push(<Txt key={g.date} x={px} y={y} align="left" size={fs.tick} color={t.textMuted}>{MONTHS[m]}</Txt>);
-  }
-  return <>{marks}<Txt x={width - right} y={y} align="right" size={fs.tick} color={t.textFaint}>{games.length} GP</Txt></>;
-}
-
 // ── legend keys ──
 export function Legend({ fs, t, children, gap = 10 }) {
   return <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 14px", marginBottom: gap, fontSize: fs.legend, fontWeight: 600, color: t.textSecondary }}>{children}</div>;
-}
-export function Key({ fs, color, dashed, line, t, children, title }) {
-  return (
-    <span title={title} style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
-      <span style={line
-        ? { width: fs.sw + 6, height: 3, borderRadius: 2, background: color }
-        : { width: fs.sw, height: fs.sw, borderRadius: 3, background: dashed ? "transparent" : color, border: dashed ? `1.5px dashed ${t.textFaint}` : "none", boxSizing: "border-box" }} />
-      {children}
-    </span>
-  );
 }
 export function GradientKey({ fs, isDark, children }) {
   const stops = [0, 15, 30, 45, 50, 55, 70, 85, 100].map(p => spectrum(p, isDark)).join(", ");
@@ -139,8 +75,6 @@ export function GradientKey({ fs, isDark, children }) {
     </span>
   );
 }
-export const Note = ({ fs, t, children }) => <div style={{ fontSize: fs.note, color: t.textFaint, marginTop: 6, lineHeight: 1.45 }}>{children}</div>;
-
 // ── the tooltip: one game, as its game card tells it ──
 const mmss = m => `${Math.floor(m)}:${String(Math.round((m % 1) * 60)).padStart(2, "0")}`;
 export function GameTip({ g, group, x, y, width, height, t, isDark, fs, multiTeam, canOpen, extra }) {

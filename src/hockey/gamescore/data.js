@@ -4,8 +4,8 @@ import { useNhl } from "../nhlData.js";
 // ═══════════════════════════════════════════════════════════
 // GAME SCORE DATA for the player card: one player's season, game by game, as the game cards scored it
 // (public/nhl/game_cards/logs/, written by nhl_live/game_logs.py). Three files: logs/index.json (the seasons that have
-// logs), <season>_league.json (which team file holds each player, the tier pace lines and the league's spread of
-// single-game GAR) and <season>_<TEAM>.json (that team's players and their games).
+// logs), <season>_league.json (which team file holds each player, the league's spread of single-game GAR and each
+// qualified player's median game, by position) and <season>_<TEAM>.json (that team's players and their games).
 // ═══════════════════════════════════════════════════════════
 
 const DIR = "game_cards/logs";
