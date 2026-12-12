@@ -26,7 +26,7 @@ export const skaterRows = v => [
 export const goalieRows = v => [
   ["WAR", `war_${v}_pct`, "Wins above replacement: total value, so it rewards playing more."],
   ["Individual Impact", `impact_${v}_pct`, "Goals saved above average per game's worth of shots: the rate behind WAR."],
-  ["Team-adjusted GSAA", `adj100_${v}_pct`, "Goals saved above average per 100 shots after allowing for the team in front of him and the shooters he faced."],
+  ["Team-adjusted GSAx", `adj100_${v}_pct`, "GSAx (goals saved above expected) per 100 shots after allowing for the team in front of him and the shooters he faced."],
   ["GSAx, all shots", `gsax100_${v}_pct`, "Goals saved above expected per 100 shots, before any adjustment."],
   ["5v5 GSAx", `gsax5v5_100_${v}_pct`, "Goals saved above expected per 100 shots at 5v5."],
   ["GSAx vs power play", `gsaxpk_100_${v}_pct`, "Goals saved above expected per 100 shots while his team is shorthanded."],
@@ -75,7 +75,7 @@ export const skaterZ = v => [
   ["Quality of competition", `competition_${v}`], ["Quality of teammates", `teammates_${v}`],
 ];
 export const goalieZ = v => [
-  ["Team-adj. GSAA /100", `adj100_${v}`], ["GSAx /100", `gsax100_${v}`],
+  ["Team-adj. GSAx /100", `adj100_${v}`], ["GSAx /100", `gsax100_${v}`],
   ["5v5 GSAx /100", `gsax5v5_100_${v}`], ["GSAx vs PP /100", `gsaxpk_100_${v}`],
   ["Low danger /100", `gsaxlow_100_${v}`], ["Medium danger /100", `gsaxmed_100_${v}`],
   ["High danger /100", `gsaxhigh_100_${v}`], ["Rebound control /100", `reb100_${v}`],
@@ -158,7 +158,7 @@ export const leaderboardColumns = (kind, v) => (kind === "skaters" ? [
 ] : [
   ["WAR and Impact", "WAR", `war_${v}`, 2, "Wins above replacement, built on GSAx.", 1],
   ["WAR and Impact", "GAR", `gar_${v}`, 1, "Goals saved above replacement.", 1],
-  ["WAR and Impact", "GSAA", `gaa_${v}`, 1, "Goals saved above average, as used in WAR.", 1],
+  ["WAR and Impact", "GAA", `gaa_${v}`, 1, "Goals saved above average, as used in WAR.", 1],
   ["WAR and Impact", "Impact/GP", `impact_${v}`, 2, "Individual Impact: goals saved above average per game's worth of shots.", 1],
   ["WAR and Impact", "5v5 WAR", `war_5v5_${v}`, 2, "Wins from GSAx at 5v5.", 1],
   ["WAR and Impact", "vs PP WAR", `war_pk_${v}`, 2, "Wins from GSAx against the power play.", 1],
@@ -175,7 +175,7 @@ export const leaderboardColumns = (kind, v) => (kind === "skaters" ? [
   ["Season totals", "High GSAx", "gsax_high", 1, "High-danger shots.", 1],
   ["Season totals", "Rebound GS", "reb_saved", 1, "Goals saved through rebound control.", 1],
   ["Season totals", "WPA", "wpa", 2, "Win probability added, in wins.", 1],
-  ["Ratings", "Team-adj/100", `adj100_${v}`, 3, "Team-adjusted goals saved above average per 100 shots.", 1],
+  ["Ratings", "Team-adj/100", `adj100_${v}`, 3, "Team-adjusted GSAx per 100 shots.", 1],
   ["Ratings", "GSAx/100", `gsax100_${v}`, 2, "Goals saved above expected per 100 shots.", 1],
   ["Ratings", "5v5/100", `gsax5v5_100_${v}`, 2, "At 5v5, per 100 shots.", 1],
   ["Ratings", "vs PP/100", `gsaxpk_100_${v}`, 2, "Against the power play, per 100 shots.", 1],
