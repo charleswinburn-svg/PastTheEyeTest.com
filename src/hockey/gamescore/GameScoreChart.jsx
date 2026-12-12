@@ -7,6 +7,7 @@ import RaceChart from "./RaceChart.jsx";
 import CalendarChart from "./CalendarChart.jsx";
 import DistributionChart from "./DistributionChart.jsx";
 import BetterThanChart from "./BetterThanChart.jsx";
+import Rolling14Chart from "./Rolling14Chart.jsx";
 
 // ═══════════════════════════════════════════════════════════
 // GAME SCORE ON THE PLAYER CARD: the chart under the percentiles can be the impact chart (value by season) or one of
@@ -16,6 +17,16 @@ import BetterThanChart from "./BetterThanChart.jsx";
 // ═══════════════════════════════════════════════════════════
 
 export const IMPACT = "impact";
+
+// his games against the league's spread, with his rolling 14-day average under it
+function SpreadView(props) {
+  return (
+    <div>
+      <DistributionChart {...props} height={Math.round(props.height * 0.86)} />
+      <Rolling14Chart {...props} height={Math.round(props.height * 0.62)} />
+    </div>
+  );
+}
 // [id, name in the picker, the section's title, component]
 export const CHART_VIEWS = [
   [IMPACT, "Impact by season", null, null],
@@ -23,7 +34,7 @@ export const CHART_VIEWS = [
   ["parts", "Where it came from", "Game score · where it came from", PartsChart],
   ["race", "Season race", "Game score · season race", RaceChart],
   ["calendar", "Calendar", "Game score · calendar", CalendarChart],
-  ["spread", "Vs. the league", "Game score · his games vs. the league", DistributionChart],
+  ["spread", "Vs. the league", "Game score", SpreadView],
   ["pct", "Better than", "Game score · better than", BetterThanChart],
 ];
 export const viewOf = id => CHART_VIEWS.find(v => v[0] === id) || CHART_VIEWS[0];

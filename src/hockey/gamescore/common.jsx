@@ -143,7 +143,7 @@ export const Note = ({ fs, t, children }) => <div style={{ fontSize: fs.note, co
 
 // ── the tooltip: one game, as its game card tells it ──
 const mmss = m => `${Math.floor(m)}:${String(Math.round((m % 1) * 60)).padStart(2, "0")}`;
-export function GameTip({ g, group, x, y, width, height, t, isDark, fs, multiTeam, canOpen }) {
+export function GameTip({ g, group, x, y, width, height, t, isDark, fs, multiTeam, canOpen, extra }) {
   if (!g) return null;
   const parts = Object.keys(g.parts).filter(k => Math.abs(g.parts[k]) > 0.004)
     .sort((a, b) => Math.abs(g.parts[b]) - Math.abs(g.parts[a])).slice(0, 4);
@@ -151,7 +151,7 @@ export function GameTip({ g, group, x, y, width, height, t, isDark, fs, multiTea
     ? `${g.sv ?? "–"} saves on ${g.sa ?? "–"} shots · GSAx ${signed(g.gsax, 2)}`
     : `${g.g} G · ${g.a1 + g.a2} A · ${g.sog} SOG · ${mmss(g.toi)} TOI${g.xgf_pct != null ? ` · ${Math.round(g.xgf_pct)}% xG share` : ""}`;
   const result = g.res.startsWith("W") ? "Won" : g.res === "OTL" ? "Lost in OT" : "Lost";
-  const extra = g.res.includes("-") ? ` (${g.res.split("-")[1]})` : "";
+  const ot = g.res.includes("-") ? ` (${g.res.split("-")[1]})` : "";
   return (
     <div data-html2canvas-ignore="" style={{
       position: "absolute", pointerEvents: "none", zIndex: 5, top: Math.max(4, Math.min(height - 4, y)), transform: "translateY(-50%)",
@@ -159,7 +159,8 @@ export function GameTip({ g, group, x, y, width, height, t, isDark, fs, multiTea
       background: t.cardBg, border: `1px solid ${t.cardBorder}`, borderRadius: 8, padding: "8px 10px", boxShadow: `0 6px 18px ${t.shadow}`,
       fontSize: fs.tip, lineHeight: 1.5, color: t.textSecondary, whiteSpace: "nowrap" }}>
       <div style={{ fontWeight: 800, color: t.text }}>Game {g.n} · {dateText(g.date)} · {g.home ? "vs" : "@"} {g.opp}</div>
-      <div>{result} {g.gf}–{g.ga}{extra}{multiTeam ? ` · with ${g.team}` : ""}</div>
+      <div>{result} {g.gf}–{g.ga}{ot}{multiTeam ? ` · with ${g.team}` : ""}</div>
+      {extra && <div style={{ color: t.text, fontWeight: 700 }}>{extra}</div>}
       <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
         GAR <b style={{ color: t.text }}>{signed(g.gar, 2)}</b>
         {g.pct != null && <span style={{ padding: "0 7px", borderRadius: 999, fontWeight: 800, background: pctColor(g.pct, isDark), color: pctInk(g.pct, isDark) }}>{Math.round(g.pct)}%</span>}

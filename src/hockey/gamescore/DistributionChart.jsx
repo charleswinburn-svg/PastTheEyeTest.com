@@ -1,7 +1,7 @@
 import { useId, useMemo, useState } from "react";
 import { niceTicks } from "../rows.js";
 import { spectrum } from "../nhlColors.js";
-import { PAD, ChartBox, GameTip, GradientKey, Legend, Note, Txt, GROUP_WORD, pctColor, signed } from "./common.jsx";
+import { PAD, ChartBox, GameTip, GradientKey, Legend, Txt, GROUP_WORD, pctColor, signed } from "./common.jsx";
 
 // ═══════════════════════════════════════════════════════════
 // 5. HIS GAMES VS THE LEAGUE: the curve is every single-game goals above replacement at his position this season,
@@ -25,7 +25,7 @@ export default function DistributionChart({ games, league, group, width, height,
     const x = v => PAD.left + (v - lo) / (hi - lo) * plotW;
     // rows from the top: the gap label, the arrow, then the curve down to its base line, then his dots
     const gapY = PAD.top + fs.tick * 0.7 + 4, arrowY = gapY + fs.tick + 6;
-    const curveTop = arrowY + fs.tick * 0.6 + 8, base = PAD.top + Math.round(plotH * 0.56);
+    const curveTop = arrowY + fs.tick * 0.6 + 8, base = PAD.top + Math.round(plotH * 0.6);
     // the league curve: the histogram, lightly smoothed
     const sm = bins.map((_, i) => {
       let s = 0, w = 0;
@@ -82,8 +82,7 @@ export default function DistributionChart({ games, league, group, width, height,
   return (
     <div>
       <Legend fs={fs} t={t}>
-        <span>Curve: all {L.n.toLocaleString("en-US")} {word} games this season</span>
-        <GradientKey fs={fs} isDark={isDark}>Dot: one of his games, by better than %</GradientKey>
+        <GradientKey fs={fs} isDark={isDark}>Better than % of {word} games</GradientKey>
       </Legend>
       <ChartBox width={width} height={height} hover={hover} setHover={setHover} onOpen={onOpen && (i => onOpen(games[i]))} pick={pick}>
         <svg width={width} height={height} style={{ position: "absolute", inset: 0, display: "block" }}>
@@ -114,8 +113,8 @@ export default function DistributionChart({ games, league, group, width, height,
           <circle cx={xMed} cy={g.curveAt(g.median)} r="5.5" fill={t.text} stroke={t.cardBg} strokeWidth="2.5" />
         </svg>
         {/* the gap, over the arrow; then each end named outward */}
-        <Txt x={inside((xl + xr) / 2, fs.tick * 14)} y={g.gapY} size={fs.tick + 1} weight={800} color={t.text} halo={t.inputBg}>
-          His median game: {Math.abs(gap).toFixed(2)} {ahead ? "above" : "below"} the league average
+        <Txt x={inside((xl + xr) / 2, fs.tick * 10)} y={g.gapY} size={fs.tick + 1} weight={800} color={t.text} halo={t.inputBg}>
+          {Math.abs(gap).toFixed(2)} {ahead ? "above" : "below"} league average
         </Txt>
         <Txt x={xl - 7} y={g.arrowY} align="right" size={fs.tick} weight={xl === xMed ? 800 : 700} color={xl === xMed ? t.text : t.textMuted} halo={t.inputBg}>
           {xl === xMed ? `his median ${signed(g.median, 2)}` : `league avg ${signed(g.avg, 2)}`}
@@ -129,10 +128,6 @@ export default function DistributionChart({ games, league, group, width, height,
         {g.ticks.ticks.map(v => <Txt key={v} x={x(v)} y={height - PAD.bottom + 12} size={fs.tick} color={t.textMuted}>{v === 0 ? "0" : signed(v, g.ticks.decimals)}</Txt>)}
         {h && hp && <GameTip g={h} group={group} x={hp.cx} y={hp.cy} width={width} height={height} t={t} isDark={isDark} fs={fs} multiTeam={multiTeam} canOpen={!!onOpen} />}
       </ChartBox>
-      <Note fs={fs} t={t}>
-        The average {word} game is {signed(g.avg, 2)} GAR. His average is {signed(g.mean, 2)} ({signed(g.mean - g.avg, 2)} from it) and his median {signed(g.median, 2)};
-        {" "}{Math.round(100 * g.above / games.length)}% of his games beat the league average.
-      </Note>
     </div>
   );
 }
