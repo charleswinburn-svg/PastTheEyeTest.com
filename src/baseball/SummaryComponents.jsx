@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { PITCH_COLORS, PITCH_NAMES, HIT_COLORS } from "./mlbApi.js";
 import { useTheme } from "./ThemeContext.jsx";
 import { NUM_FONT, NUM_WEIGHT } from "./SharedComponents.jsx";
@@ -15,10 +15,17 @@ function mixOver(fg, bg, alpha) {
 // MOVEMENT PLOT (Horizontal Break vs Induced Vertical Break)
 // ═══════════════════════════════════════════════════════════
 export function MovementPlot({ pitches, width = 500, height = 500, maxPitches = 200, onPitchClick = null,
+  onSelectPitches = null,
   expectedMovement = null, showExpected = false, armAngle = null, pitchPlus, perPitchScores, pitchKey }) {
   const { theme: t, isDark } = useTheme();
   const [hovered, setHovered] = useState(null);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
+  // Lasso selection (reclassify mode): `lasso` is the in-progress polygon in SVG px.
+  // A press that never travels past LASSO_MIN_PX stays a plain click on the dot under it.
+  const svgRef = useRef(null);
+  const dragRef = useRef(null);          // { pointerId, pts, travelled }
+  const suppressClickRef = useRef(false); // swallow the click that follows a lasso release
+  const [lasso, setLasso] = useState(null);
   const _pitchKey = pitchKey ?? ((p) => {
     const abNum = p.at_bat_number != null ? p.at_bat_number : p.atBatIndex != null ? p.atBatIndex + 1 : "";
     return `${p.gamePk ?? p.game_pk ?? ""}_${abNum}_${p.pitchNumber ?? p.pitch_number ?? ""}`;
@@ -48,6 +55,74 @@ export function MovementPlot({ pitches, width = 500, height = 500, maxPitches = 
     displayPitches = displayPitches.filter((_, i) => Math.floor(i / step) !== Math.floor((i - 1) / step) || i === 0);
     displayPitches = displayPitches.slice(0, maxPitches);
   }
+
+  // ── Lasso helpers ──
+  const LASSO_MIN_PX = 6;
+  const toSvgPoint = (e) => {
+    const svg = svgRef.current;
+    if (!svg) return null;
+    // getScreenCTM accounts for ancestor CSS transforms (FitToWidth scales the card).
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return null;
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX; pt.y = e.clientY;
+    const r = pt.matrixTransform(ctm.inverse());
+    return [r.x, r.y];
+  };
+  const pointInPoly = (x, y, poly) => {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [xi, yi] = poly[i], [xj, yj] = poly[j];
+      if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside;
+  };
+  const inLasso = (p, poly) => pointInPoly(scaleX(p.hBreak), scaleY(p.vBreak), poly);
+  const lassoActive = !!(lasso && lasso.length >= 3);
+  const lassoHits = lassoActive ? new Set(displayPitches.filter(p => inLasso(p, lasso))) : null;
+  // Live count over the FULL set (dots may be downsampled) — matches what release selects.
+  const lassoCount = lassoActive
+    ? pitches.reduce((n, p) => n + (p.hBreak != null && p.vBreak != null && inLasso(p, lasso) ? 1 : 0), 0)
+    : 0;
+
+  const onLassoDown = (e) => {
+    if (!onSelectPitches || e.button !== 0) return;
+    const pt = toSvgPoint(e);
+    if (!pt) return;
+    dragRef.current = { pointerId: e.pointerId, pts: [pt], travelled: false };
+  };
+  const onLassoMove = (e) => {
+    const d = dragRef.current;
+    if (!d || d.pointerId !== e.pointerId) return;
+    const pt = toSvgPoint(e);
+    if (!pt) return;
+    if (!d.travelled) {
+      const [x0, y0] = d.pts[0];
+      if (Math.hypot(pt[0] - x0, pt[1] - y0) < LASSO_MIN_PX) return;
+      d.travelled = true;
+      try { svgRef.current?.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+      setHovered(null);
+    }
+    const [lx, ly] = d.pts[d.pts.length - 1];
+    if (Math.hypot(pt[0] - lx, pt[1] - ly) < 2) return;
+    d.pts.push(pt);
+    setLasso(d.pts.slice());
+  };
+  const onLassoUp = (e) => {
+    const d = dragRef.current;
+    if (!d || d.pointerId !== e.pointerId) return;
+    dragRef.current = null;
+    setLasso(null);
+    if (!d.travelled) return;            // a plain click — let the dot's onClick handle it
+    suppressClickRef.current = true;     // the click event fires after pointerup
+    setTimeout(() => { suppressClickRef.current = false; }, 0);
+    if (d.pts.length < 3) return;
+    // Select from the FULL pitch set, not just the downsampled dots, so a lasso over a
+    // cluster reclassifies every pitch in that region of the plot.
+    const hits = pitches.filter(p => p.hBreak != null && p.vBreak != null && inLasso(p, d.pts));
+    if (hits.length) onSelectPitches(hits);
+  };
+  const onLassoCancel = () => { dragRef.current = null; setLasso(null); };
 
   // Actual per-pitch-type mean from the FULL data (not the downsampled set) so the
   // expected-vs-actual line and residuals are accurate.
@@ -138,10 +213,21 @@ export function MovementPlot({ pitches, width = 500, height = 500, maxPitches = 
   const labelFill = isDark ? "#888" : "#666";
 
   const interactive = !!onPitchClick;
+  const lassoEnabled = !!onSelectPitches;
 
   return (
     <div style={{ display: "inline-block" }}>
-    <svg width={width} height={height} style={{ display: "block" }}>
+    <svg ref={svgRef} width={width} height={height}
+      style={{
+        display: "block",
+        ...(lassoEnabled ? { cursor: "crosshair", userSelect: "none", WebkitUserSelect: "none", touchAction: "none" } : null),
+      }}
+      onPointerDown={lassoEnabled ? onLassoDown : undefined}
+      onPointerMove={lassoEnabled ? onLassoMove : undefined}
+      onPointerUp={lassoEnabled ? onLassoUp : undefined}
+      onPointerCancel={lassoEnabled ? onLassoCancel : undefined}
+      onClickCapture={lassoEnabled ? (e) => { if (suppressClickRef.current) { e.stopPropagation(); e.preventDefault(); } } : undefined}
+    >
       <rect x={pL} y={pT} width={side} height={side} fill={plotBg} rx={4} />
 
       {ticks.map(tk => (
@@ -183,17 +269,37 @@ export function MovementPlot({ pitches, width = 500, height = 500, maxPitches = 
         );
       })}
 
-      {displayPitches.map((p, i) => (
-        <circle key={i}
-          cx={scaleX(p.hBreak)} cy={scaleY(p.vBreak)} r={5.5}
-          fill={PITCH_COLORS[p.pitchType] || "#888"} fillOpacity={0.9}
-          stroke={isDark ? "rgba(0,0,0,0.4)" : "rgba(0,0,0,0.15)"} strokeWidth={0.5}
-          style={{ cursor: interactive ? "crosshair" : "pointer" }}
-          onClick={interactive ? () => onPitchClick(p) : undefined}
-          onMouseEnter={(e) => { setHovered(p); setTooltipPos({ x: e.clientX, y: e.clientY }); }}
-          onMouseLeave={() => setHovered(null)}
-        />
-      ))}
+      {displayPitches.map((p, i) => {
+        const hit = lassoHits?.has(p);
+        return (
+          <circle key={i}
+            cx={scaleX(p.hBreak)} cy={scaleY(p.vBreak)} r={5.5}
+            fill={PITCH_COLORS[p.pitchType] || "#888"}
+            fillOpacity={lassoActive && !hit ? 0.35 : 0.9}
+            stroke={hit ? (isDark ? "#fff" : "#000") : (isDark ? "rgba(0,0,0,0.4)" : "rgba(0,0,0,0.15)")}
+            strokeWidth={hit ? 1.5 : 0.5}
+            style={{ cursor: interactive ? "crosshair" : "pointer" }}
+            onClick={interactive ? () => onPitchClick(p) : undefined}
+            onMouseEnter={(e) => { if (!dragRef.current?.travelled) { setHovered(p); setTooltipPos({ x: e.clientX, y: e.clientY }); } }}
+            onMouseLeave={() => setHovered(null)}
+          />
+        );
+      })}
+
+      {/* In-progress lasso outline */}
+      {lassoActive && (
+        <g pointerEvents="none">
+          <polygon points={lasso.map(([x, y]) => `${x},${y}`).join(" ")}
+            fill={isDark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.06)"}
+            stroke={isDark ? "#fff" : "#000"} strokeOpacity={0.7} strokeWidth={1.25}
+            strokeDasharray="5,4" strokeLinejoin="round" />
+          <text x={lasso[lasso.length - 1][0] + 10} y={lasso[lasso.length - 1][1] - 8}
+            fontSize={10} fontWeight={700} fill={t.text}
+            fontFamily={NUM_FONT}>
+            {lassoCount}
+          </text>
+        </g>
+      )}
 
       {/* Per-pitch-type residual callouts — placed in blank space above; a faint leader
           line ties each box back to its expected circle. */}
@@ -237,9 +343,10 @@ export function MovementPlot({ pitches, width = 500, height = 500, maxPitches = 
 // ═══════════════════════════════════════════════════════════
 // RECLASSIFY MODAL
 // ═══════════════════════════════════════════════════════════
-// Supports two modes via the `target` prop:
+// Supports three modes via the `target` prop:
 //   - { kind: "single", pitch }  → reclassify just this pitch
 //   - { kind: "bulk", type, count } → reclassify every pitch of `type`
+//   - { kind: "group", pitches } → reclassify a lasso-selected set of pitches
 // The caller decides what to do with the picked pitch type via onPick.
 export function ReclassifyModal({ target, onPick, onClose }) {
   const { theme: t, isDark } = useTheme();
@@ -254,12 +361,29 @@ export function ReclassifyModal({ target, onPick, onClose }) {
   if (!target) return null;
 
   const isBulk = target.kind === "bulk";
-  const pitch = !isBulk ? target.pitch : null;
-  const currentType = isBulk ? target.type : pitch?.pitchType;
+  const isGroup = target.kind === "group";
+  const pitch = target.kind === "single" ? target.pitch : null;
 
-  const title = isBulk ? "Reclassify pitch type" : "Reclassify pitch";
+  // Group: per-type breakdown of the selection (most common first).
+  const groupMix = isGroup
+    ? Object.entries((target.pitches || []).reduce((acc, p) => {
+        const k = p.pitchType || "UN"; acc[k] = (acc[k] || 0) + 1; return acc;
+      }, {})).sort((a, b) => b[1] - a[1])
+    : [];
+  const groupVelo = isGroup ? (() => {
+    const v = (target.pitches || []).map(p => p.velo).filter(x => x != null);
+    return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+  })() : null;
+
+  const currentType = isBulk ? target.type
+    : isGroup ? (groupMix.length === 1 ? groupMix[0][0] : null)
+    : pitch?.pitchType;
+
+  const title = isBulk ? "Reclassify pitch type" : isGroup ? "Reclassify selection" : "Reclassify pitch";
   const subtitle = isBulk
     ? `All ${PITCH_NAMES[target.type] || target.type}${target.count != null ? ` (${target.count} pitches)` : ""} → choose a new type`
+    : isGroup
+    ? `${target.pitches?.length ?? 0} pitch${target.pitches?.length === 1 ? "" : "es"} selected${groupVelo != null ? ` · avg ${groupVelo.toFixed(1)} mph` : ""} → choose a new type`
     : `${pitch?.velo != null ? `${pitch.velo.toFixed(1)} mph · ` : ""}${
         pitch?.hBreak != null && pitch?.vBreak != null
           ? `${pitch.hBreak.toFixed(1)}\u2033 / ${pitch.vBreak.toFixed(1)}\u2033`
@@ -295,9 +419,24 @@ export function ReclassifyModal({ target, onPick, onClose }) {
         }}>
           {title}
         </div>
-        <div style={{ fontSize: 11, color: t.textMuted, marginBottom: 14 }}>
+        <div style={{ fontSize: 11, color: t.textMuted, marginBottom: isGroup ? 8 : 14 }}>
           {subtitle}
         </div>
+        {isGroup && groupMix.length > 0 && (
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 14 }}>
+            {groupMix.map(([pt, n]) => (
+              <span key={pt} style={{
+                display: "inline-flex", alignItems: "center", gap: 5,
+                padding: "2px 8px", borderRadius: 10, fontSize: 10.5, fontWeight: 600,
+                background: t.inputBg, color: t.textSecondary, border: `1px solid ${t.divider}`,
+              }}>
+                <span style={{ width: 8, height: 8, borderRadius: "50%", background: PITCH_COLORS[pt] || "#888" }} />
+                {PITCH_NAMES[pt] || pt}
+                <span style={{ fontFamily: NUM_FONT, fontWeight: NUM_WEIGHT, color: t.textMuted }}>{n}</span>
+              </span>
+            ))}
+          </div>
+        )}
         <div style={{
           display: "grid",
           gridTemplateColumns: "repeat(5, 1fr)",

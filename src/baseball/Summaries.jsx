@@ -1282,7 +1282,7 @@ export default function Summaries({ season, initialSubTab = "pitcher_game", urlS
               borderRadius: 5, cursor: "pointer",
               letterSpacing: "0.04em", textTransform: "uppercase",
             }}
-            title="Click pitches in the movement plot to reclassify"
+            title="Click a pitch, or click-and-drag to lasso a group, in the movement plot to reclassify"
           >
             {reclassifyMode ? "✓ Reclassify on" : "Reclassify"}
           </button>
@@ -1302,6 +1302,7 @@ export default function Summaries({ season, initialSubTab = "pitcher_game", urlS
           reclassifyMode={reclassifyMode}
           dateFrom={dateFrom} dateTo={dateTo}
           onPitchClick={(p) => setReclassifyTarget({ kind: "single", pitch: p })}
+          onSelectPitches={(ps) => setReclassifyTarget({ kind: "group", pitches: ps })}
           onTypeClick={(type, count) => setReclassifyTarget({ kind: "bulk", type, count })}
         />
       )}
@@ -1340,6 +1341,14 @@ export default function Summaries({ season, initialSubTab = "pitcher_game", urlS
                 // just leave them alone — the apply step prefers single over
                 // bulk anyway, which is the right precedence.
                 return prev;
+              });
+            } else if (reclassifyTarget.kind === "group") {
+              // Lasso selection: one single-pitch override per selected pitch, so it
+              // composes with (and takes precedence over) bulk type overrides.
+              setPitchOverrides(prev => {
+                const next = new Map(prev);
+                for (const p of reclassifyTarget.pitches) next.set(pitchOverrideKey(p), newType);
+                return next;
               });
             } else {
               const pitch = reclassifyTarget.pitch;
@@ -1402,7 +1411,7 @@ function ScoringNotice({ scoring, t }) {
   );
 }
 
-function PitcherView({ data, player, game, season, seasonType, isGame, isAAA, leagueAvgs, pitchPlus, seasonGrades = null, perPitchScores, pitchKey, scoring = null, reclassifyMode = false, onPitchClick = null, onTypeClick = null, dateFrom = "", dateTo = "" }) {
+function PitcherView({ data, player, game, season, seasonType, isGame, isAAA, leagueAvgs, pitchPlus, seasonGrades = null, perPitchScores, pitchKey, scoring = null, reclassifyMode = false, onPitchClick = null, onSelectPitches = null, onTypeClick = null, dateFrom = "", dateTo = "" }) {
   const { theme: t } = useTheme();
   const cardRef = useRef(null);
   const pitchRows = useMemo(() => aggregateByPitchType(data.pitches), [data.pitches]);
@@ -1564,6 +1573,7 @@ function PitcherView({ data, player, game, season, seasonType, isGame, isAAA, le
             pitches={data.pitches}
             width={420} height={400} maxPitches={200}
             onPitchClick={reclassifyMode ? onPitchClick : null}
+            onSelectPitches={reclassifyMode ? onSelectPitches : null}
             expectedMovement={expectedMovement?.pitch_types}
             showExpected={showExpected}
             armAngle={expectedMovement?.arm_angle ?? null}
