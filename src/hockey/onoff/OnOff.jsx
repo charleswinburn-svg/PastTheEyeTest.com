@@ -5,13 +5,13 @@ import FitToWidth from "../../FitToWidth.jsx";
 import { seasonSelectStyle, seasonOptionStyle, searchStyle, searchPanelProps } from "../../nav/toolbarStyles.js";
 import { CardHeader, Segmented, imagesSettled, rasterizeSvgImages } from "../PlayerCard.jsx";
 import { POSITION_NAME } from "../rows.js";
-import { seasonLabel, logoUrl, headshotUrl, headshotFallback } from "../nhlData.js";
-import { spectrum } from "../nhlColors.js";
+import { seasonLabel, logoUrl, headshotUrl, headshotFallback, NHL_TEAM_PRIMARY } from "../nhlData.js";
+import { spectrum, luminance } from "../nhlColors.js";
 import { fontSizes, dateText } from "../gamescore/common.jsx";
 import OnOffPanel, { axisOf } from "./OnOffPanel.jsx";
 import {
   METRICS, METRIC, GROUPS, DEFAULT_METRICS, MAX_PANELS, MAX_PLAYERS, fmt, fmtDiff,
-  useOnOffSeasons, useFiles, rosterOf, teamFilesFor, timelineOf, seriesOf, totalsOf, minMinutes,
+  useOnOffSeasons, useFiles, rosterOf, teamFilesFor, timelineOf, seriesOf, totalsOf, minMinutes, playedFor,
 } from "./metrics.js";
 
 // ═══════════════════════════════════════════════════════════
@@ -38,17 +38,22 @@ export default function OnOff({ query, setQuery, wide, mobile, toolbarSlot }) {
   const range = useMemo(() => (seasons || []).filter(s => s >= from && s <= to), [seasons, from, to]);
   const indexes = useFiles(range.map(s => `${s}_index.json`));
   const roster = useMemo(() => (indexes.data ? rosterOf(indexes.data, range) : null), [indexes.data, range]);
-  // the players asked for, or else the skater with the most 5v5 minutes
+  // the players asked for, or else the skater with the most 5v5 minutes. Players compared share a team: the first
+  // one's (his latest in the seasons asked for), and only that team's games count for any of them.
   const ids = useMemo(() => {
     if (!roster) return [];
-    const asked = String(query.ids || "").split(",").filter(x => roster[x]).slice(0, MAX_PLAYERS);
-    if (asked.length) return [...new Set(asked)];
-    const top = Object.values(roster).sort((a, b) => b.toi - a.toi)[0];
-    return top ? [String(top.id)] : [];
-  }, [roster, query.ids]);
+    const asked = [...new Set(String(query.ids || "").split(",").filter(x => roster[x]))];
+    if (!asked.length) {
+      const top = Object.values(roster).sort((a, b) => b.toi - a.toi)[0];
+      return top ? [String(top.id)] : [];
+    }
+    const team = roster[asked[0]].team;
+    return [asked[0], ...asked.slice(1).filter(x => playedFor(roster[x], team, range))].slice(0, MAX_PLAYERS);
+  }, [roster, query.ids, range]);
   const who = useMemo(() => ids.map(id => roster[id]), [ids, roster]);
-  const files = useFiles([...new Set(who.flatMap(w => teamFilesFor(w, range)))]);
-  const timelines = useMemo(() => (files.data ? who.map(w => timelineOf(w, range, files.data)) : null), [files.data, who, range]);
+  const team = who.length > 1 ? who[0].team : null;
+  const files = useFiles([...new Set(who.flatMap(w => teamFilesFor(w, range, team)))]);
+  const timelines = useMemo(() => (files.data ? who.map(w => timelineOf(w, range, files.data, team)) : null), [files.data, who, range, team]);
   const metrics = useMemo(() => {
     const m = String(query.m || "").split(",").filter(x => METRIC[x]);
     return (m.length ? [...new Set(m)].slice(0, MAX_PANELS) : DEFAULT_METRICS).map(x => METRIC[x]);
@@ -57,7 +62,7 @@ export default function OnOff({ query, setQuery, wide, mobile, toolbarSlot }) {
   const win = useMemo(() => (n ? { n, unit: query.u === "d" ? "d" : "g" } : null), [n, query.u]);
 
   const options = useMemo(() => (roster ? Object.values(roster).sort((a, b) => b.toi - a.toi).map(p => ({
-    value: String(p.id), label: p.name, sublabel: `${p.team} · ${p.pos}`, image: headshotUrl(p.id, p.team, p.last), logo: logoUrl(p.team),
+    value: String(p.id), label: p.name, sublabel: `${p.team} · ${p.pos}`, image: headshotUrl(p.id, p.team, p.last), logo: logoUrl(p.team), p,
   })) : []), [roster]);
   const setIds = list => setQuery({ ids: list.length ? list.join(",") : null });
 
@@ -85,7 +90,8 @@ export default function OnOff({ query, setQuery, wide, mobile, toolbarSlot }) {
   else {
     body = (
       <>
-        <Controls t={t} isDark={isDark} mobile={mobile} who={who} options={options} setIds={setIds} metrics={metrics} win={win}
+        <Controls t={t} isDark={isDark} mobile={mobile} who={who} options={options} setIds={setIds}
+          teammates={options.filter(o => playedFor(o.p, who[0].team, range))} metrics={metrics} win={win}
           setMetrics={list => setQuery({ m: list.join(",") === DEFAULT_METRICS.join(",") ? null : list.join(",") })}
           setWin={w => setQuery({ w: w ? w.n : null, u: w && w.unit === "d" ? "d" : null })} />
         <OnOffCard who={who} timelines={timelines} range={range} metrics={metrics} win={win} wide={wide} t={t} isDark={isDark} />
@@ -101,7 +107,7 @@ export default function OnOff({ query, setQuery, wide, mobile, toolbarSlot }) {
 }
 
 // ── the controls above the card: players, the window and the panels ──
-function Controls({ t, isDark, mobile, who, options, setIds, metrics, setMetrics, win, setWin }) {
+function Controls({ t, isDark, mobile, who, options, teammates, setIds, metrics, setMetrics, win, setWin }) {
   const [adding, setAdding] = useState(false);
   const ids = who.map(w => String(w.id));
   const label = { fontSize: 11, fontWeight: 700, color: t.textFaint, letterSpacing: "0.06em", textTransform: "uppercase" };
@@ -123,7 +129,7 @@ function Controls({ t, isDark, mobile, who, options, setIds, metrics, setMetrics
         {ids.map((id, k) => (
           <span key={id} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
             <span style={{ width: 10, height: 10, borderRadius: 2, background: colors[k] }} />
-            <SearchableSelect value={id} options={options.filter(o => o.value === id || !ids.includes(o.value))}
+            <SearchableSelect value={id} options={(k ? teammates : options).filter(o => o.value === id || !ids.includes(o.value))}
               onChange={v => setIds(ids.map(x => (x === id ? String(v) : x)))} placeholder="Search player…"
               {...searchPanelProps(mobile)} style={searchStyle(t, mobile)} />
             {ids.length > 1 && <button type="button" aria-label={`Remove ${who[k].name}`} onClick={() => setIds(ids.filter(x => x !== id))}
@@ -131,7 +137,7 @@ function Controls({ t, isDark, mobile, who, options, setIds, metrics, setMetrics
           </span>
         ))}
         {ids.length < MAX_PLAYERS && (adding ? (
-          <SearchableSelect value="" options={options.filter(o => !ids.includes(o.value))} placeholder="Add a player…"
+          <SearchableSelect value="" options={teammates.filter(o => !ids.includes(o.value))} placeholder={`Add a ${who[0].team} player…`}
             onChange={v => { setAdding(false); setIds([...ids, String(v)]); }} {...searchPanelProps(mobile)} style={searchStyle(t, mobile)} />
         ) : (
           <button type="button" onClick={() => setAdding(true)} style={{ ...small, cursor: "pointer", color: t.accent }}>+ Add player</button>
@@ -313,26 +319,31 @@ function OnOffCard({ who, timelines, range, metrics, win, wide, t, isDark }) {
   );
 }
 
-// the header for two or three players: each one's headshot, name, team and position, ringed in his line's color
+// the header for two or three teammates: the team's color and logo, then each one's headshot, name and position,
+// ringed in his line's color
 function MultiHeader({ who, colors, span, k }) {
-  const size = Math.round(k.img * 0.72);
+  const size = Math.round(k.img * 0.72), team = who[0].team;
+  const bg = NHL_TEAM_PRIMARY[team] || "#1e293b", light = luminance(bg) > 0.179;
+  const ink = light ? "#111111" : "#ffffff", sub = light ? "rgba(0,0,0,0.62)" : "rgba(255,255,255,0.74)";
   return (
-    <div style={{ background: "#1e293b", padding: `${k.pad - 8}px ${k.pad}px`, display: "flex", alignItems: "center", gap: k.pad, color: "#fff" }}>
+    <div style={{ background: bg, padding: `${k.pad - 8}px ${k.pad}px`, display: "flex", alignItems: "center", gap: k.pad, color: ink }}>
+      <img src={logoUrl(team, light ? "light" : "dark")} alt={team} style={{ width: k.img, height: k.img, objectFit: "contain", flexShrink: 0, filter: "drop-shadow(0 2px 8px rgba(0,0,0,0.4))" }}
+        onError={e => { e.currentTarget.style.display = "none"; }} />
       <div style={{ display: "flex", flexWrap: "wrap", gap: `10px ${k.pad}px`, flex: 1 }}>
         {who.map((w, j) => (
           <div key={w.id} style={{ display: "flex", alignItems: "center", gap: 12 }}>
             <Face id={w.id} team={w.team} season={w.last} size={size} ring={colors[j]} />
             <div>
               <div style={{ fontSize: Math.round(k.name * 0.62), fontWeight: 800, letterSpacing: "-0.01em" }}>{w.name}</div>
-              <div style={{ fontSize: k.sub - 3, color: "rgba(255,255,255,0.72)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em", marginTop: 3 }}>
-                {w.team} · {posName(w.pos)}
+              <div style={{ fontSize: k.sub - 3, color: sub, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em", marginTop: 3 }}>
+                {posName(w.pos)}
               </div>
             </div>
           </div>
         ))}
       </div>
-      <div style={{ textAlign: "right", fontSize: k.sub, fontWeight: 700, fontStyle: "italic", textTransform: "uppercase", letterSpacing: "0.06em", color: "rgba(255,255,255,0.8)" }}>
-        5v5 on/off<br />{span}
+      <div style={{ textAlign: "right", fontSize: k.sub, fontWeight: 700, fontStyle: "italic", textTransform: "uppercase", letterSpacing: "0.06em", color: sub }}>
+        {team} · 5v5 on/off<br />{span}
       </div>
     </div>
   );

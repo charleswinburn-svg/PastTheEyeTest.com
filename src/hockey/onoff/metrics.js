@@ -93,15 +93,18 @@ export function rosterOf(indexes, seasons) {
   return out;
 }
 
-export const teamFilesFor = (who, seasons) =>
-  seasons.flatMap(s => (who?.seasons[s] || []).map(t => `${s}_${t}.json`));
+// only: one team (when several players are compared), or null for every team he played for
+const teamsOf = (who, s, only) => (who?.seasons[s] || []).filter(t => !only || t === only);
+export const playedFor = (who, team, seasons) => seasons.some(s => teamsOf(who, s, team).length);
+export const teamFilesFor = (who, seasons, only = null) =>
+  seasons.flatMap(s => teamsOf(who, s, only).map(t => `${s}_${t}.json`));
 
 // One player's games over the seasons asked for, in order: every game of the teams he played for (each team counted
 // over his time with it), { date, season, team, opp, home, played, on: totals, team: totals }.
-export function timelineOf(who, seasons, files) {
+export function timelineOf(who, seasons, files, only = null) {
   const out = [];
   for (const s of seasons) {
-    const teams = who.seasons[s] || [];
+    const teams = teamsOf(who, s, only);
     const spans = teams.map(t => {
       const f = files[`${s}_${t}.json`];
       const mine = f?.players?.[String(who.id)]?.games || [];
