@@ -33,7 +33,7 @@
     {
       "player_id": 669373,
       "name": "Tarik Skubal",
-      "team": "NYM",
+      "team": "LAD",
       "ip": 160.0,
       "gs": 26,
       "g": 26,
@@ -1433,7 +1433,7 @@
     {
       "player_id": 656849,
       "name": "David Peterson",
-      "team": "CHC",
+      "team": "COL",
       "ip": 150.9,
       "gs": 23,
       "g": 32,
@@ -1587,7 +1587,7 @@
     {
       "player_id": 663436,
       "name": "Davis Martin",
-      "team": "CWS",
+      "team": "COL",
       "ip": 145.4,
       "gs": 28,
       "g": 29,
@@ -1657,7 +1657,7 @@
     {
       "player_id": 622491,
       "name": "Luis Castillo",
-      "team": "CWS",
+      "team": "COL",
       "ip": 132.0,
       "gs": 23,
       "g": 29,
@@ -1825,7 +1825,7 @@
     {
       "player_id": 663776,
       "name": "Patrick Sandoval",
-      "team": "BOS",
+      "team": "COL",
       "ip": 70.0,
       "gs": 13,
       "g": 15,
@@ -2903,7 +2903,7 @@
     {
       "player_id": 669456,
       "name": "Shane Bieber",
-      "team": "TOR",
+      "team": "SD",
       "ip": 55.9,
       "gs": 11,
       "g": 11,
@@ -2961,7 +2961,7 @@
     {
       "player_id": 681402,
       "name": "Gus Varland",
-      "team": "NYM",
+      "team": "WSH",
       "ip": 33.4,
       "gs": 0,
       "g": 34,
@@ -5257,7 +5257,7 @@
     {
       "player_id": 668941,
       "name": "JoJo Romero",
-      "team": "MIL",
+      "team": "SD",
       "ip": 56.9,
       "gs": 0,
       "g": 55,
@@ -5537,7 +5537,7 @@
     {
       "player_id": 666808,
       "name": "Camilo Doval",
-      "team": "PIT",
+      "team": "SF",
       "ip": 61.0,
       "gs": 0,
       "g": 66,
@@ -5775,7 +5775,7 @@
     {
       "player_id": 681911,
       "name": "Alex Vesia",
-      "team": "NYM",
+      "team": "LAD",
       "ip": 58.4,
       "gs": 0,
       "g": 72,
@@ -5789,7 +5789,7 @@
     {
       "player_id": 445276,
       "name": "Kenley Jansen",
-      "team": "DET",
+      "team": "SF",
       "ip": 45.0,
       "gs": 0,
       "g": 50,
@@ -6139,7 +6139,7 @@
     {
       "player_id": 650556,
       "name": "Bryan Abreu",
-      "team": "HOU",
+      "team": "SD",
       "ip": 61.4,
       "gs": 0,
       "g": 66,
@@ -6307,7 +6307,7 @@
     {
       "player_id": 680802,
       "name": "Ryan Weiss",
-      "team": "HOU",
+      "team": "SD",
       "ip": 26.0,
       "gs": 2,
       "g": 9,
@@ -7527,6 +7527,6 @@
     "min_ip": 20,
     "role_method": "starter_pct_gt_50",
     "total_pitches_analyzed": 716792,
-    "generated_at": "2026-12-16 15:07:33 UTC"
+    "generated_at": "2026-12-17 15:03:37 UTC"
   }
 }
