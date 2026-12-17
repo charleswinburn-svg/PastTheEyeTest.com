@@ -1,5 +1,6 @@
 """The site's NHL game cards: public/nhl/game_cards/<date>.json (that day's finished games) and game_cards/index.json,
-plus game_cards/logs/ (every player's games, for the player cards' game score chart: nhl_live/game_logs.py).
+plus game_cards/logs/ (every player's games, for the player cards' game score chart: nhl_live/game_logs.py) and game_cards/onoff/
+(5v5 on/off for the On/Off page: nhl_live/onoff.py).
 
     NHL_DATA=~/nhl python -m nhl_live.publish                       # recent days, and any day still waiting on a game
     NHL_DATA=~/nhl python -m nhl_live.publish --since 2026-10-07    # a backfill from that date
@@ -22,7 +23,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import game_logs
+from . import game_logs, onoff
 from . import season as seasons
 from .live import Live
 
@@ -110,8 +111,9 @@ def write_day(L, out, day, keep=(), sched=None):
     return len(games), waiting
 
 
-def note_days(out, results, until):
-    """Record written days in game_cards/index.json: results is {day: still waiting}."""
+def note_days(out, results, until, data_dir=None):
+    """Record written days in game_cards/index.json: results is {day: still waiting}. Then the files built from the
+    cards: game logs and 5v5 on/off (data_dir adds the past seasons nhl_live.season saved there)."""
     ix_file = out / "index.json"
     ix = json.loads(ix_file.read_text()) if ix_file.exists() else {"dates": [], "pending": []}
     dates, pending = set(ix.get("dates", [])), set(ix.get("pending", []))
@@ -123,9 +125,13 @@ def note_days(out, results, until):
     ix = {"dates": sorted(dates), "pending": sorted(pending), "updated": datetime.now().astimezone().isoformat(timespec="seconds")}
     ix_file.write_text(json.dumps(ix, indent=1))
     try:                                        # the player cards' game score chart (never stops the cards)
-        game_logs.write(out.parent)
+        game_logs.write(out.parent, data_dir)
     except Exception as e:
         log(f"games: game logs FAILED: {type(e).__name__}: {e}")
+    try:                                        # the On/Off page (never stops the cards)
+        onoff.export(out.parent, data_dir)
+    except Exception as e:
+        log(f"games: on/off FAILED: {type(e).__name__}: {e}")
     return ix
 
 
@@ -156,7 +162,7 @@ def publish(data_dir, site_dir, since=None, until=None, pool=False):
         results[day] = waiting
         if k:
             log(f"games: {day.isoformat()}: {k} game{'s' if k != 1 else ''}{' (some still waiting)' if waiting else ''}")
-    ix = note_days(out, results, until)
+    ix = note_days(out, results, until, data_dir)
     log(f"games: {n} game cards written over {len(todo)} days; {len(ix['dates'])} days on the site")
     return ix
 

@@ -9,6 +9,7 @@ import PlayerCard from "./PlayerCard.jsx";
 import Leaderboard from "./Leaderboard.jsx";
 import Scatter from "./Scatter.jsx";
 import GameCards from "./GameCards.jsx";
+import OnOff from "./onoff/OnOff.jsx";
 import { useNhl, toObjects, seasonLabel, periodLabel, logoUrl, headshotUrl } from "./nhlData.js";
 import { VERSIONS } from "./rows.js";
 
@@ -71,11 +72,12 @@ function Hockey() {
 
   const error = meta.error || file.error;
 
-  if (view === "games") {
+  if (view === "games" || view === "onoff") {
+    const Page = view === "games" ? GameCards : OnOff;
     return (
       <div style={{ background: t.bg, color: t.text, fontFamily: NUM_FONT, padding: mobile ? "14px 10px 40px" : "20px 24px 60px" }}>
-        <div style={{ maxWidth: 1300, margin: "0 auto" }}>
-          <GameCards query={q} setQuery={setQuery} wide={wide}
+        <div style={{ maxWidth: view === "games" ? 1300 : 1320, margin: "0 auto" }}>
+          <Page query={q} setQuery={setQuery} wide={wide} mobile={mobile}
             toolbarSlot={c => (mobile
               ? <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 10px", paddingBottom: 4 }}>{c}</div>
               : <Toolbar>{c}</Toolbar>)} />

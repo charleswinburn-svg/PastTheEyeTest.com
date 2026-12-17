@@ -150,6 +150,25 @@ NHL_DATA=/var/lib/pte-nhl/game_cards /var/lib/pte-nhl/venv/bin/python -m nhl_liv
 When you change `nhl_game_score.ipynb` in Colab, copy the notebook over `notebooks/nhl/nhl_game_score.ipynb` and its
 saved models into `game_cards/`.
 
+### Game logs and on/off for past seasons
+
+Each day's run also rewrites `public/nhl/game_cards/logs/` (every player's games, for the player cards' game score
+chart) and `public/nhl/game_cards/onoff/` (every skater's 5v5 on/off, game by game, for the **On/off** page). Seasons
+before the first game cards come from `nhl_live.season`, which reads every game of a season and keeps the results in
+`game_cards/live/`. Run it once for each past season, then rebuild both folders:
+
+```bash
+cd /var/www/pasttheeyetest.com
+for y in 2019 2020 2021 2022 2023 2024 2025 2026; do
+  NHL_DATA=/var/lib/pte-nhl/game_cards /var/lib/pte-nhl/venv/bin/python -m nhl_live.season $y
+done
+NHL_DATA=/var/lib/pte-nhl/game_cards /var/lib/pte-nhl/venv/bin/python -m nhl_live.game_logs
+NHL_DATA=/var/lib/pte-nhl/game_cards /var/lib/pte-nhl/venv/bin/python -m nhl_live.onoff
+```
+
+A season the NHL has already cached takes a few minutes; one it hasn't takes longer, since every game's play-by-play
+and shift chart is downloaded first. Running a season again replaces it.
+
 ## Handy commands
 
 Run from the repository root with the pipeline's Python (`/var/lib/pte-nhl/venv/bin/python`).

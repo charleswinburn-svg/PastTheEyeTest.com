@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import notebook
+from . import notebook, onoff
 from .gar import SeasonModel, PARTS
 from .shifts import complete_shifts
 
@@ -119,7 +119,10 @@ class Live:
                         "report is used, which can take longer." if final else
                         "Player values appear once the game is final and the NHL's shift chart is out." if
                         pbp.get("gameState") not in ("FUT", "PRE") else "This game hasn't started.")
-        return self._card(pbp, shots, players, final, note), T
+        card = self._card(pbp, shots, players, final, note)
+        if T is not None:
+            card["onice"] = onoff.game_rows(shots, T)        # 5v5 on/off for the On/Off page (nhl_live.onoff)
+        return card, T
 
     def _shots_only(self, pbp):
         """xG from the play-by-play alone (no shift chart yet): the line features are left blank."""

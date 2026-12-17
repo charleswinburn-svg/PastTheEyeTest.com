@@ -115,7 +115,7 @@ def watch(data_dir, site_dir, do_push=True, once=False, today=None):
             log(f"games: check failed: {type(e).__name__}: {e}")
             changed, names, left = {}, [], 1
         if changed:
-            note_days(out, changed, day)
+            note_days(out, changed, day, data_dir)
             log(f"games: up: {', '.join(names)}")
             if do_push:
                 push(rel, f"NHL game cards: {', '.join(names)}")

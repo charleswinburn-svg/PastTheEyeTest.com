@@ -9,7 +9,13 @@ What it does, as the game-score notebook does for past seasons (section 4), on t
      forwards, among defencemen and among goalies over the season (`centering`), saved to
      NHL_DATA/live/season_rates.json and used for that season's live games from then on;
   3. every player's game in goals above replacement, saved to NHL_DATA/live/game_scores.parquet (the pool the card's
-     "better than" percentiles come from; other seasons already in it are kept).
+     "better than" percentiles come from; other seasons already in it are kept), with the game's score and the
+     player's goals, shots, saves and 5v5 xG share, so past seasons' game logs read like the cards
+     (nhl_live.game_logs);
+  4. every skater's 5v5 on/off, game by game, saved to NHL_DATA/live/onoff.parquet (nhl_live.onoff).
+
+Run it once for each past season the site shows (they are cached and kept), then `python -m nhl_live.game_logs` and
+`python -m nhl_live.onoff` to write the site's files.
 """
 import argparse
 import json
@@ -22,6 +28,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from . import onoff
 from .live import Live
 from .shifts import complete_shifts, final_pbp
 
@@ -67,6 +74,40 @@ def _prefetch_hands(L, pbps, workers=6):
     log(f"shooting hand: {len(todo)} new players looked up")
 
 
+INFO_COLS = ["home", "gf", "ga", "last_period", "goals", "sog", "saves", "shots_against", "gsax", "xgf_pct"]
+
+
+def game_info(pbp, shots, rows):
+    """Per player in one game: the game's score from his team's side, his goals and shots on goal, a goalie's saves,
+    shots against and goals saved above expected, and a skater's 5v5 xG share (as the game card shows them)."""
+    home, away = pbp["homeTeam"]["abbrev"], pbp["awayTeam"]["abbrev"]
+    score = {home: pbp["homeTeam"].get("score"), away: pbp["awayTeam"].get("score")}
+    last = (pbp.get("gameOutcome") or {}).get("lastPeriodType")
+    s = shots[shots.period.astype(int) <= 4] if len(shots) else shots      # period 5 is the shootout
+    goals = s[s.is_goal == 1].groupby("shooter_id").size()
+    sog = s[s.event.isin(onoff.ON_GOAL)].groupby("shooter_id").size()
+    faced = s[s.event.isin(onoff.ON_GOAL) & s.goalie_id.notna() & (s.empty_net_against != 1)]
+    out = []
+    team_of = {int(p["playerId"]): (home if p["teamId"] == pbp["homeTeam"]["id"] else away) for p in pbp.get("rosterSpots", [])}
+    for pid, t in team_of.items():
+        o = away if t == home else home
+        mine = faced[faced.goalie_id == pid]
+        row = {"game_id": int(pbp["id"]), "player_id": pid, "home": int(t == home), "gf": score[t], "ga": score[o],
+               "last_period": last, "goals": int(goals.get(pid, 0)), "sog": int(sog.get(pid, 0)),
+               "saves": None, "shots_against": None, "gsax": None, "xgf_pct": None}
+        if len(mine):
+            ga = int((mine.is_goal == 1).sum())
+            row.update(saves=len(mine) - ga, shots_against=len(mine),
+                       gsax=float(s[(s.goalie_id == pid) & s.xg_flurry.notna() & (s.empty_net_against != 1)].xg_flurry.sum()) - ga)
+        p = rows["players"].get(str(pid))
+        if p:
+            c = dict(zip(onoff.KEYS, p[1]))
+            if c["xgf"] + c["xga"] > 0:
+                row["xgf_pct"] = 100 * c["xgf"] / (c["xgf"] + c["xga"])
+        out.append(row)
+    return pd.DataFrame(out)
+
+
 def season_ids(L, season, last=None):
     """Regular-season game IDs up to today's games (the IDs follow the schedule), or the whole season once it is over:
     games not yet played are not asked about on every run."""
@@ -93,12 +134,18 @@ def build(L, season, limit=None, workers=6):
     _prefetch_hands(L, pbps.values(), workers)
 
     # 1. parse every game: the notebook's own tables, with the live xG model
-    ST, SH, EV, TOI = [], [], [], []
+    ST, SH, EV, TOI, ON, INFO = [], [], [], [], [], []
     for k, g in enumerate(done, 1):
         try:
             shots, events, toi, stints = ns["parse_finished"](pbps[g], complete_shifts(ns, g, pbps[g]))
             shots = ns["live_xg"](shots)
             ST.append(ns["attach_xg"](stints, shots)); SH.append(shots); EV.append(events); TOI.append(toi)
+            pbp = pbps[g]
+            home, away = pbp["homeTeam"]["abbrev"], pbp["awayTeam"]["abbrev"]
+            rows = onoff.game_rows(shots, toi)
+            names = {int(r.player_id): (r.player, r.pos) for r in toi.itertuples(index=False)}
+            ON += onoff.frame(season, g, str(pbp.get("gameDate")), home, away, rows, names)
+            INFO.append(game_info(pbp, shots, rows))
         except Exception as e:                                   # a broken feed: skip that game, say so
             log(f"  skipped {g}: {type(e).__name__}: {e}")
         if k % 200 == 0:
@@ -134,17 +181,22 @@ def build(L, season, limit=None, workers=6):
     T["toi_min"] = who.toi_all.reindex(idx).values / 60
     T = L.M.to_gar(T)
     T["season"] = season
+    if INFO:
+        T = T.drop(columns=[c for c in INFO_COLS if c in T]).merge(pd.concat(INFO, ignore_index=True),
+                                                                   on=["game_id", "player_id"], how="left")
     keep = ["season", "game_id", "game_date", "team", "opponent", "player_id", "player", "pos", "group", "toi_min",
             "toi_5v5", "toi_pp", "toi_pk", "toi_all", "faced", "a1_n", "a2_n", "gaa", "gar"] + \
-           [c for c in ("off", "def", "pp", "pk", "shoot", "ast", "pen", "qot", "qoc", "save_5v5", "save_pk", "save_other", "base")]
+           [c for c in ("off", "def", "pp", "pk", "shoot", "ast", "pen", "qot", "qoc", "save_5v5", "save_pk", "save_other", "base")] + \
+           INFO_COLS
     T = T.reindex(columns=keep)
     p = L.data / "live" / "game_scores.parquet"
     old = pd.read_parquet(p) if p.exists() else pd.DataFrame()
     if len(old):
         old = old[old.season != season]
     pd.concat([old, T], ignore_index=True).to_parquet(p, index=False)
-    log(f"{season}: {T.game_id.nunique()} games, {len(T):,} player-games saved; baselines in {f.name} "
-        f"({time.time() - t0:.0f}s)")
+    onoff.save_season(L.data, season, ON)
+    log(f"{season}: {T.game_id.nunique()} games, {len(T):,} player-games saved; baselines in {f.name}; "
+        f"5v5 on/off in onoff.parquet ({time.time() - t0:.0f}s)")
     L.reload()
     return T
 
