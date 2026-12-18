@@ -1433,7 +1433,7 @@
     {
       "player_id": 656849,
       "name": "David Peterson",
-      "team": "COL",
+      "team": "CHC",
       "ip": 150.9,
       "gs": 23,
       "g": 32,
@@ -1587,7 +1587,7 @@
     {
       "player_id": 663436,
       "name": "Davis Martin",
-      "team": "COL",
+      "team": "CWS",
       "ip": 145.4,
       "gs": 28,
       "g": 29,
@@ -1657,7 +1657,7 @@
     {
       "player_id": 622491,
       "name": "Luis Castillo",
-      "team": "COL",
+      "team": "CWS",
       "ip": 132.0,
       "gs": 23,
       "g": 29,
@@ -1825,7 +1825,7 @@
     {
       "player_id": 663776,
       "name": "Patrick Sandoval",
-      "team": "COL",
+      "team": "BOS",
       "ip": 70.0,
       "gs": 13,
       "g": 15,
@@ -2903,7 +2903,7 @@
     {
       "player_id": 669456,
       "name": "Shane Bieber",
-      "team": "SD",
+      "team": "TOR",
       "ip": 55.9,
       "gs": 11,
       "g": 11,
@@ -5257,7 +5257,7 @@
     {
       "player_id": 668941,
       "name": "JoJo Romero",
-      "team": "SD",
+      "team": "MIL",
       "ip": 56.9,
       "gs": 0,
       "g": 55,
@@ -5537,7 +5537,7 @@
     {
       "player_id": 666808,
       "name": "Camilo Doval",
-      "team": "SF",
+      "team": "PIT",
       "ip": 61.0,
       "gs": 0,
       "g": 66,
@@ -5789,7 +5789,7 @@
     {
       "player_id": 445276,
       "name": "Kenley Jansen",
-      "team": "SF",
+      "team": "DET",
       "ip": 45.0,
       "gs": 0,
       "g": 50,
@@ -6139,7 +6139,7 @@
     {
       "player_id": 650556,
       "name": "Bryan Abreu",
-      "team": "SD",
+      "team": "HOU",
       "ip": 61.4,
       "gs": 0,
       "g": 66,
@@ -6307,7 +6307,7 @@
     {
       "player_id": 680802,
       "name": "Ryan Weiss",
-      "team": "SD",
+      "team": "HOU",
       "ip": 26.0,
       "gs": 2,
       "g": 9,
@@ -7527,6 +7527,6 @@
     "min_ip": 20,
     "role_method": "starter_pct_gt_50",
     "total_pitches_analyzed": 716792,
-    "generated_at": "2026-12-17 15:03:37 UTC"
+    "generated_at": "2026-12-18 15:08:36 UTC"
   }
 }
