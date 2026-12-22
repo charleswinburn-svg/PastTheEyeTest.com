@@ -1226,14 +1226,14 @@
               "value": 12.3
             },
             "drp": {
-              "display": "5.7",
+              "display": "5.8",
               "pctile": 94,
-              "value": 5.7
+              "value": 5.8
             },
             "bp_cda": {
-              "display": "5.7",
+              "display": "5.9",
               "pctile": 94,
-              "value": 5.7
+              "value": 5.9
             },
             "framing": {
               "display": "6.4",
@@ -1251,9 +1251,9 @@
               "value": 3.0
             },
             "bp_frm": {
-              "display": "4.5",
-              "pctile": 93,
-              "value": 4.5
+              "display": "4.7",
+              "pctile": 95,
+              "value": 4.7
             },
             "arm_strength": {
               "display": "85.3",
@@ -1282,7 +1282,7 @@
             },
             "bp_tr": {
               "display": "0.1",
-              "pctile": 88,
+              "pctile": 87,
               "value": 0.1
             },
             "bp_sr": {
@@ -1297,7 +1297,7 @@
             },
             "bp_blk": {
               "display": "-0.1",
-              "pctile": 38,
+              "pctile": 35,
               "value": -0.1
             },
             "abs_raa": {
@@ -2410,19 +2410,19 @@
               "value": -4.0
             },
             "drp": {
-              "display": "-0.7",
-              "pctile": 33,
-              "value": -0.7
+              "display": "-0.8",
+              "pctile": 29,
+              "value": -0.8
             },
             "bp_cda": {
-              "display": "-0.6",
-              "pctile": 33,
-              "value": -0.6
+              "display": "-0.8",
+              "pctile": 29,
+              "value": -0.8
             },
             "bp_frm": {
-              "display": "-0.3",
-              "pctile": 41,
-              "value": -0.3
+              "display": "-0.5",
+              "pctile": 36,
+              "value": -0.5
             },
             "arm_strength": {
               "display": "82.7",
@@ -2446,17 +2446,17 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "-0.1",
-              "pctile": 36,
+              "pctile": 37,
               "value": -0.1
             },
             "bp_blk": {
               "display": "-0.2",
-              "pctile": 26,
+              "pctile": 22,
               "value": -0.2
             },
             "abs_raa": {
@@ -3079,14 +3079,14 @@
               "value": 10.9
             },
             "drp": {
-              "display": "4.7",
-              "pctile": 93,
-              "value": 4.7
+              "display": "3.7",
+              "pctile": 90,
+              "value": 3.7
             },
             "bp_cda": {
-              "display": "4.7",
-              "pctile": 93,
-              "value": 4.7
+              "display": "3.7",
+              "pctile": 90,
+              "value": 3.7
             },
             "framing": {
               "display": "7.0",
@@ -3104,9 +3104,9 @@
               "value": 5.0
             },
             "bp_frm": {
-              "display": "5.0",
-              "pctile": 95,
-              "value": 5.0
+              "display": "4.1",
+              "pctile": 91,
+              "value": 4.1
             },
             "arm_strength": {
               "display": "79.8",
@@ -3135,7 +3135,7 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
@@ -3149,9 +3149,9 @@
               "value": 15.0
             },
             "bp_blk": {
-              "display": "0.9",
+              "display": "0.8",
               "pctile": 98,
-              "value": 0.9
+              "value": 0.8
             },
             "abs_raa": {
               "display": "1.0",
@@ -4752,18 +4752,18 @@
               "value": -4.3
             },
             "drp": {
-              "display": "-1.7",
-              "pctile": 22,
-              "value": -1.7
+              "display": "-1.5",
+              "pctile": 23,
+              "value": -1.5
             },
             "bp_cda": {
-              "display": "-1.7",
+              "display": "-1.5",
               "pctile": 23,
-              "value": -1.7
+              "value": -1.5
             },
             "bp_frm": {
               "display": "-1.5",
-              "pctile": 25,
+              "pctile": 24,
               "value": -1.5
             },
             "arm_strength": {
@@ -4783,18 +4783,18 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "-0.1",
-              "pctile": 36,
+              "pctile": 37,
               "value": -0.1
             },
             "bp_blk": {
-              "display": "-0.1",
-              "pctile": 38,
-              "value": -0.1
+              "display": "0.0",
+              "pctile": 55,
+              "value": 0.0
             },
             "abs_raa": {
               "display": "-0.1",
@@ -5299,14 +5299,14 @@
               "value": 5.5
             },
             "drp": {
-              "display": "3.6",
+              "display": "3.2",
               "pctile": 88,
-              "value": 3.6
+              "value": 3.2
             },
             "bp_cda": {
-              "display": "3.6",
+              "display": "3.2",
               "pctile": 88,
-              "value": 3.6
+              "value": 3.2
             },
             "drs_rsz": {
               "display": "4.0",
@@ -5314,9 +5314,9 @@
               "value": 4.0
             },
             "bp_frm": {
-              "display": "3.4",
+              "display": "3.1",
               "pctile": 87,
-              "value": 3.4
+              "value": 3.1
             },
             "arm_strength": {
               "display": "80.6",
@@ -5340,12 +5340,12 @@
             },
             "bp_tr": {
               "display": "0.1",
-              "pctile": 78,
+              "pctile": 79,
               "value": 0.1
             },
             "bp_sr": {
               "display": "-0.1",
-              "pctile": 36,
+              "pctile": 37,
               "value": -0.1
             },
             "blocks": {
@@ -5355,7 +5355,7 @@
             },
             "bp_blk": {
               "display": "0.0",
-              "pctile": 58,
+              "pctile": 55,
               "value": 0.0
             },
             "abs_raa": {
@@ -6295,18 +6295,18 @@
             },
             "drp": {
               "display": "-0.8",
-              "pctile": 31,
+              "pctile": 29,
               "value": -0.8
             },
             "bp_cda": {
               "display": "-0.8",
-              "pctile": 31,
+              "pctile": 29,
               "value": -0.8
             },
             "bp_frm": {
-              "display": "-0.5",
-              "pctile": 35,
-              "value": -0.5
+              "display": "-0.6",
+              "pctile": 32,
+              "value": -0.6
             },
             "arm_strength": {
               "display": "78.9",
@@ -6324,19 +6324,19 @@
               "value": -1.6
             },
             "bp_tr": {
-              "display": "0.1",
-              "pctile": 72,
-              "value": 0.1
+              "display": "0.0",
+              "pctile": 68,
+              "value": 0.0
             },
             "bp_sr": {
               "display": "-0.2",
-              "pctile": 22,
+              "pctile": 24,
               "value": -0.2
             },
             "bp_blk": {
-              "display": "-0.2",
-              "pctile": 26,
-              "value": -0.2
+              "display": "-0.1",
+              "pctile": 35,
+              "value": -0.1
             },
             "abs_raa": {
               "display": "-0.2",
@@ -7206,14 +7206,14 @@
               "value": -2.2
             },
             "drp": {
-              "display": "0.8",
-              "pctile": 67,
-              "value": 0.8
+              "display": "0.6",
+              "pctile": 62,
+              "value": 0.6
             },
             "bp_cda": {
-              "display": "0.8",
-              "pctile": 68,
-              "value": 0.8
+              "display": "0.6",
+              "pctile": 62,
+              "value": 0.6
             },
             "framing": {
               "display": "1.4",
@@ -7231,9 +7231,9 @@
               "value": -1.0
             },
             "bp_frm": {
-              "display": "0.0",
-              "pctile": 48,
-              "value": 0.0
+              "display": "-0.2",
+              "pctile": 44,
+              "value": -0.2
             },
             "arm_strength": {
               "display": "83.1",
@@ -7267,7 +7267,7 @@
             },
             "bp_sr": {
               "display": "-0.8",
-              "pctile": 7,
+              "pctile": 6,
               "value": -0.8
             },
             "blocks": {
@@ -7276,9 +7276,9 @@
               "value": -3.0
             },
             "bp_blk": {
-              "display": "0.2",
-              "pctile": 82,
-              "value": 0.2
+              "display": "0.1",
+              "pctile": 74,
+              "value": 0.1
             },
             "abs_raa": {
               "display": "-0.5",
@@ -8577,14 +8577,14 @@
               "value": 10.4
             },
             "drp": {
-              "display": "7.9",
-              "pctile": 98,
-              "value": 7.9
+              "display": "6.9",
+              "pctile": 97,
+              "value": 6.9
             },
             "bp_cda": {
-              "display": "7.5",
-              "pctile": 98,
-              "value": 7.5
+              "display": "6.4",
+              "pctile": 96,
+              "value": 6.4
             },
             "framing": {
               "display": "6.9",
@@ -8602,9 +8602,9 @@
               "value": 3.0
             },
             "bp_frm": {
-              "display": "6.2",
-              "pctile": 98,
-              "value": 6.2
+              "display": "5.3",
+              "pctile": 97,
+              "value": 5.3
             },
             "arm_strength": {
               "display": "79.5",
@@ -8633,7 +8633,7 @@
             },
             "bp_tr": {
               "display": "0.2",
-              "pctile": 92,
+              "pctile": 93,
               "value": 0.2
             },
             "bp_sr": {
@@ -8647,9 +8647,9 @@
               "value": 9.0
             },
             "bp_blk": {
-              "display": "1.5",
+              "display": "1.2",
               "pctile": 99,
-              "value": 1.5
+              "value": 1.2
             },
             "abs_raa": {
               "display": "3.1",
@@ -10479,18 +10479,18 @@
             },
             "drp": {
               "display": "-0.4",
-              "pctile": 38,
+              "pctile": 36,
               "value": -0.4
             },
             "bp_cda": {
               "display": "-0.4",
-              "pctile": 39,
+              "pctile": 37,
               "value": -0.4
             },
             "bp_frm": {
-              "display": "-0.7",
-              "pctile": 30,
-              "value": -0.7
+              "display": "-0.8",
+              "pctile": 29,
+              "value": -0.8
             },
             "arm_strength": {
               "display": "77.3",
@@ -10514,12 +10514,12 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "-0.1",
-              "pctile": 36,
+              "pctile": 37,
               "value": -0.1
             },
             "blocks": {
@@ -10529,7 +10529,7 @@
             },
             "bp_blk": {
               "display": "0.0",
-              "pctile": 58,
+              "pctile": 55,
               "value": 0.0
             },
             "abs_raa": {
@@ -11143,18 +11143,18 @@
             },
             "drp": {
               "display": "-0.1",
-              "pctile": 46,
+              "pctile": 43,
               "value": -0.1
             },
             "bp_cda": {
               "display": "-0.1",
-              "pctile": 45,
+              "pctile": 43,
               "value": -0.1
             },
             "bp_frm": {
-              "display": "0.0",
-              "pctile": 48,
-              "value": 0.0
+              "display": "-0.1",
+              "pctile": 46,
+              "value": -0.1
             },
             "arm_strength": {
               "display": "85.6",
@@ -11173,17 +11173,17 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "0.0",
-              "pctile": 55,
+              "pctile": 53,
               "value": 0.0
             },
             "bp_blk": {
               "display": "0.0",
-              "pctile": 58,
+              "pctile": 55,
               "value": 0.0
             },
             "abs_raa": {
@@ -11563,19 +11563,19 @@
               "value": -2.3
             },
             "drp": {
-              "display": "0.5",
-              "pctile": 60,
-              "value": 0.5
+              "display": "0.6",
+              "pctile": 62,
+              "value": 0.6
             },
             "bp_cda": {
-              "display": "0.5",
-              "pctile": 59,
-              "value": 0.5
+              "display": "0.6",
+              "pctile": 62,
+              "value": 0.6
             },
             "bp_frm": {
-              "display": "0.6",
-              "pctile": 64,
-              "value": 0.6
+              "display": "0.7",
+              "pctile": 66,
+              "value": 0.7
             },
             "arm_strength": {
               "display": "82.9",
@@ -11599,12 +11599,12 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 63,
               "value": 0.0
             },
             "bp_sr": {
               "display": "-0.2",
-              "pctile": 22,
+              "pctile": 24,
               "value": -0.2
             },
             "blocks": {
@@ -11614,7 +11614,7 @@
             },
             "bp_blk": {
               "display": "0.0",
-              "pctile": 58,
+              "pctile": 55,
               "value": 0.0
             },
             "abs_raa": {
@@ -12187,14 +12187,14 @@
               "value": 11.9
             },
             "drp": {
-              "display": "6.9",
-              "pctile": 97,
-              "value": 6.9
+              "display": "7.1",
+              "pctile": 98,
+              "value": 7.1
             },
             "bp_cda": {
-              "display": "6.6",
-              "pctile": 96,
-              "value": 6.6
+              "display": "6.8",
+              "pctile": 98,
+              "value": 6.8
             },
             "framing": {
               "display": "8.7",
@@ -12212,9 +12212,9 @@
               "value": 3.0
             },
             "bp_frm": {
-              "display": "5.7",
-              "pctile": 97,
-              "value": 5.7
+              "display": "5.9",
+              "pctile": 98,
+              "value": 5.9
             },
             "arm_strength": {
               "display": "85.7",
@@ -12242,9 +12242,9 @@
               "value": 5.1
             },
             "bp_tr": {
-              "display": "0.0",
-              "pctile": 63,
-              "value": 0.0
+              "display": "0.1",
+              "pctile": 72,
+              "value": 0.1
             },
             "bp_sr": {
               "display": "1.0",
@@ -12257,9 +12257,9 @@
               "value": -3.0
             },
             "bp_blk": {
-              "display": "-0.4",
-              "pctile": 9,
-              "value": -0.4
+              "display": "-0.5",
+              "pctile": 5,
+              "value": -0.5
             },
             "abs_raa": {
               "display": "-1.3",
@@ -13243,14 +13243,14 @@
               "value": -2.4
             },
             "drp": {
-              "display": "-0.9",
-              "pctile": 28,
-              "value": -0.9
+              "display": "-0.8",
+              "pctile": 29,
+              "value": -0.8
             },
             "bp_cda": {
-              "display": "-0.9",
-              "pctile": 28,
-              "value": -0.9
+              "display": "-0.8",
+              "pctile": 29,
+              "value": -0.8
             },
             "bp_frm": {
               "display": "-0.6",
@@ -13274,17 +13274,17 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 61,
+              "pctile": 63,
               "value": 0.0
             },
             "bp_sr": {
               "display": "0.0",
-              "pctile": 55,
+              "pctile": 53,
               "value": 0.0
             },
             "bp_blk": {
               "display": "0.0",
-              "pctile": 58,
+              "pctile": 55,
               "value": 0.0
             },
             "abs_raa": {
@@ -13977,14 +13977,14 @@
               "value": -3.8
             },
             "drp": {
-              "display": "-5.0",
-              "pctile": 4,
-              "value": -5.0
+              "display": "-4.6",
+              "pctile": 7,
+              "value": -4.6
             },
             "bp_cda": {
-              "display": "-5.0",
-              "pctile": 4,
-              "value": -5.0
+              "display": "-4.6",
+              "pctile": 7,
+              "value": -4.6
             },
             "framing": {
               "display": "-4.5",
@@ -13997,9 +13997,9 @@
               "value": 43.6
             },
             "bp_frm": {
-              "display": "-4.6",
-              "pctile": 6,
-              "value": -4.6
+              "display": "-4.2",
+              "pctile": 7,
+              "value": -4.2
             },
             "arm_strength": {
               "display": "83.4",
@@ -14023,7 +14023,7 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
@@ -14038,7 +14038,7 @@
             },
             "bp_blk": {
               "display": "0.1",
-              "pctile": 75,
+              "pctile": 74,
               "value": 0.1
             },
             "abs_raa": {
@@ -15140,14 +15140,14 @@
               "value": 2.1
             },
             "drp": {
-              "display": "0.3",
-              "pctile": 54,
-              "value": 0.3
+              "display": "0.4",
+              "pctile": 56,
+              "value": 0.4
             },
             "bp_cda": {
-              "display": "0.3",
-              "pctile": 53,
-              "value": 0.3
+              "display": "0.4",
+              "pctile": 56,
+              "value": 0.4
             },
             "drs_rsz": {
               "display": "0.0",
@@ -15155,9 +15155,9 @@
               "value": 0.0
             },
             "bp_frm": {
-              "display": "-0.5",
-              "pctile": 35,
-              "value": -0.5
+              "display": "-0.3",
+              "pctile": 41,
+              "value": -0.3
             },
             "arm_strength": {
               "display": "84.7",
@@ -15186,17 +15186,17 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "0.3",
-              "pctile": 79,
+              "pctile": 81,
               "value": 0.3
             },
             "bp_blk": {
               "display": "0.0",
-              "pctile": 58,
+              "pctile": 55,
               "value": 0.0
             },
             "abs_raa": {
@@ -15595,14 +15595,14 @@
               "value": 0.4
             },
             "drp": {
-              "display": "-1.3",
-              "pctile": 25,
-              "value": -1.3
+              "display": "-1.2",
+              "pctile": 24,
+              "value": -1.2
             },
             "bp_cda": {
-              "display": "-1.3",
-              "pctile": 25,
-              "value": -1.3
+              "display": "-1.2",
+              "pctile": 24,
+              "value": -1.2
             },
             "drs_rsz": {
               "display": "-1.0",
@@ -15610,9 +15610,9 @@
               "value": -1.0
             },
             "bp_frm": {
-              "display": "-1.3",
+              "display": "-1.2",
               "pctile": 27,
-              "value": -1.3
+              "value": -1.2
             },
             "arm_strength": {
               "display": "77.8",
@@ -15636,17 +15636,17 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
-              "display": "-0.1",
-              "pctile": 36,
-              "value": -0.1
+              "display": "-0.2",
+              "pctile": 24,
+              "value": -0.2
             },
             "bp_blk": {
               "display": "0.1",
-              "pctile": 75,
+              "pctile": 74,
               "value": 0.1
             },
             "abs_raa": {
@@ -16439,9 +16439,9 @@
         },
         "categories": {
           "frv": {
-            "display": "-12.4",
+            "display": "-12.3",
             "pctile": 5,
-            "value": -12.4
+            "value": -12.3
           },
           "drp": {
             "display": "-1.5",
@@ -16986,14 +16986,14 @@
               "value": -5.4
             },
             "drp": {
-              "display": "2.2",
-              "pctile": 79,
-              "value": 2.2
+              "display": "1.0",
+              "pctile": 73,
+              "value": 1.0
             },
             "bp_cda": {
-              "display": "2.1",
-              "pctile": 78,
-              "value": 2.1
+              "display": "0.8",
+              "pctile": 68,
+              "value": 0.8
             },
             "framing": {
               "display": "-4.6",
@@ -17011,9 +17011,9 @@
               "value": -1.0
             },
             "bp_frm": {
-              "display": "1.7",
-              "pctile": 79,
-              "value": 1.7
+              "display": "0.6",
+              "pctile": 62,
+              "value": 0.6
             },
             "arm_strength": {
               "display": "81.8",
@@ -17042,12 +17042,12 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "-0.7",
-              "pctile": 9,
+              "pctile": 8,
               "value": -0.7
             },
             "blocks": {
@@ -17056,9 +17056,9 @@
               "value": 11.0
             },
             "bp_blk": {
-              "display": "0.6",
-              "pctile": 93,
-              "value": 0.6
+              "display": "0.4",
+              "pctile": 89,
+              "value": 0.4
             },
             "abs_raa": {
               "display": "-0.1",
@@ -18642,14 +18642,14 @@
               "value": 4.7
             },
             "drp": {
-              "display": "-4.9",
-              "pctile": 6,
-              "value": -4.9
+              "display": "-4.5",
+              "pctile": 8,
+              "value": -4.5
             },
             "bp_cda": {
-              "display": "-4.9",
-              "pctile": 6,
-              "value": -4.9
+              "display": "-4.5",
+              "pctile": 8,
+              "value": -4.5
             },
             "framing": {
               "display": "2.1",
@@ -18667,9 +18667,9 @@
               "value": -1.0
             },
             "bp_frm": {
-              "display": "-4.7",
-              "pctile": 5,
-              "value": -4.7
+              "display": "-4.2",
+              "pctile": 7,
+              "value": -4.2
             },
             "arm_strength": {
               "display": "78.5",
@@ -18698,12 +18698,12 @@
             },
             "bp_tr": {
               "display": "0.1",
-              "pctile": 84,
+              "pctile": 83,
               "value": 0.1
             },
             "bp_sr": {
               "display": "-0.1",
-              "pctile": 36,
+              "pctile": 37,
               "value": -0.1
             },
             "blocks": {
@@ -18712,9 +18712,9 @@
               "value": 13.0
             },
             "bp_blk": {
-              "display": "0.4",
+              "display": "0.3",
               "pctile": 87,
-              "value": 0.4
+              "value": 0.3
             },
             "abs_raa": {
               "display": "-0.4",
@@ -20105,14 +20105,14 @@
               "value": -1.9
             },
             "drp": {
-              "display": "-2.3",
-              "pctile": 17,
-              "value": -2.3
+              "display": "-1.8",
+              "pctile": 21,
+              "value": -1.8
             },
             "bp_cda": {
-              "display": "-2.2",
-              "pctile": 17,
-              "value": -2.2
+              "display": "-1.7",
+              "pctile": 21,
+              "value": -1.7
             },
             "framing": {
               "display": "0.2",
@@ -20130,9 +20130,9 @@
               "value": -2.0
             },
             "bp_frm": {
-              "display": "-2.1",
-              "pctile": 19,
-              "value": -2.1
+              "display": "-1.6",
+              "pctile": 22,
+              "value": -1.6
             },
             "arm_strength": {
               "display": "83.2",
@@ -20161,12 +20161,12 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "-0.2",
-              "pctile": 22,
+              "pctile": 24,
               "value": -0.2
             },
             "blocks": {
@@ -20175,9 +20175,9 @@
               "value": 6.0
             },
             "bp_blk": {
-              "display": "0.4",
+              "display": "0.3",
               "pctile": 87,
-              "value": 0.4
+              "value": 0.3
             },
             "abs_raa": {
               "display": "-0.9",
@@ -21522,14 +21522,14 @@
               "value": -0.6
             },
             "drp": {
-              "display": "0.3",
-              "pctile": 54,
-              "value": 0.3
+              "display": "0.8",
+              "pctile": 69,
+              "value": 0.8
             },
             "bp_cda": {
-              "display": "0.4",
-              "pctile": 56,
-              "value": 0.4
+              "display": "1.0",
+              "pctile": 73,
+              "value": 1.0
             },
             "framing": {
               "display": "3.2",
@@ -21547,9 +21547,9 @@
               "value": 5.0
             },
             "bp_frm": {
-              "display": "0.1",
-              "pctile": 52,
-              "value": 0.1
+              "display": "0.8",
+              "pctile": 71,
+              "value": 0.8
             },
             "arm_strength": {
               "display": "84.1",
@@ -21582,9 +21582,9 @@
               "value": 0.2
             },
             "bp_sr": {
-              "display": "0.4",
-              "pctile": 86,
-              "value": 0.4
+              "display": "0.3",
+              "pctile": 81,
+              "value": 0.3
             },
             "blocks": {
               "display": "-9.0",
@@ -21592,9 +21592,9 @@
               "value": -9.0
             },
             "bp_blk": {
-              "display": "-0.3",
-              "pctile": 16,
-              "value": -0.3
+              "display": "-0.4",
+              "pctile": 7,
+              "value": -0.4
             },
             "abs_raa": {
               "display": "-3.2",
@@ -23688,14 +23688,14 @@
               "value": 5.3
             },
             "drp": {
-              "display": "-0.1",
-              "pctile": 46,
-              "value": -0.1
+              "display": "0.2",
+              "pctile": 52,
+              "value": 0.2
             },
             "bp_cda": {
-              "display": "0.1",
-              "pctile": 51,
-              "value": 0.1
+              "display": "0.3",
+              "pctile": 53,
+              "value": 0.3
             },
             "framing": {
               "display": "6.0",
@@ -23713,9 +23713,9 @@
               "value": 3.0
             },
             "bp_frm": {
-              "display": "0.0",
-              "pctile": 48,
-              "value": 0.0
+              "display": "0.1",
+              "pctile": 53,
+              "value": 0.1
             },
             "arm_strength": {
               "display": "78.3",
@@ -23744,13 +23744,13 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
-              "display": "0.2",
-              "pctile": 74,
-              "value": 0.2
+              "display": "0.1",
+              "pctile": 67,
+              "value": 0.1
             },
             "blocks": {
               "display": "-6.0",
@@ -23758,9 +23758,9 @@
               "value": -6.0
             },
             "bp_blk": {
-              "display": "-0.3",
-              "pctile": 16,
-              "value": -0.3
+              "display": "-0.1",
+              "pctile": 35,
+              "value": -0.1
             },
             "abs_raa": {
               "display": "1.8",
@@ -25025,9 +25025,9 @@
           "innings": 1299.2,
           "categories": {
             "frv": {
-              "display": "6.6",
+              "display": "6.7",
               "pctile": 79,
-              "value": 6.6
+              "value": 6.7
             },
             "drp": {
               "display": "1.3",
@@ -25225,17 +25225,17 @@
             },
             "drp": {
               "display": "0.0",
-              "pctile": 50,
+              "pctile": 45,
               "value": 0.0
             },
             "bp_cda": {
               "display": "0.0",
-              "pctile": 49,
+              "pctile": 46,
               "value": 0.0
             },
             "bp_frm": {
               "display": "0.0",
-              "pctile": 48,
+              "pctile": 50,
               "value": 0.0
             },
             "arm_strength": {
@@ -25255,17 +25255,17 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "0.0",
-              "pctile": 55,
+              "pctile": 53,
               "value": 0.0
             },
             "bp_blk": {
               "display": "0.0",
-              "pctile": 58,
+              "pctile": 55,
               "value": 0.0
             },
             "frv_abs": {
@@ -25840,14 +25840,14 @@
               "value": -9.0
             },
             "drp": {
-              "display": "-11.1",
+              "display": "-10.4",
               "pctile": 1,
-              "value": -11.1
+              "value": -10.4
             },
             "bp_cda": {
-              "display": "-11.1",
+              "display": "-10.5",
               "pctile": 1,
-              "value": -11.1
+              "value": -10.5
             },
             "framing": {
               "display": "-7.6",
@@ -25860,9 +25860,9 @@
               "value": 41.7
             },
             "bp_frm": {
-              "display": "-10.3",
+              "display": "-9.6",
               "pctile": 1,
-              "value": -10.3
+              "value": -9.6
             },
             "arm_strength": {
               "display": "83.2",
@@ -25886,13 +25886,13 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
-              "display": "-0.5",
-              "pctile": 13,
-              "value": -0.5
+              "display": "-0.6",
+              "pctile": 11,
+              "value": -0.6
             },
             "blocks": {
               "display": "0.0",
@@ -25901,7 +25901,7 @@
             },
             "bp_blk": {
               "display": "-0.3",
-              "pctile": 16,
+              "pctile": 13,
               "value": -0.3
             },
             "abs_raa": {
@@ -26882,14 +26882,14 @@
               "value": -4.9
             },
             "drp": {
-              "display": "-3.7",
-              "pctile": 11,
-              "value": -3.7
+              "display": "-3.3",
+              "pctile": 10,
+              "value": -3.3
             },
             "bp_cda": {
-              "display": "-3.7",
-              "pctile": 11,
-              "value": -3.7
+              "display": "-3.3",
+              "pctile": 10,
+              "value": -3.3
             },
             "framing": {
               "display": "-3.1",
@@ -26902,9 +26902,9 @@
               "value": 44.7
             },
             "bp_frm": {
-              "display": "-3.6",
-              "pctile": 11,
-              "value": -3.6
+              "display": "-3.3",
+              "pctile": 9,
+              "value": -3.3
             },
             "arm_strength": {
               "display": "82.7",
@@ -26933,7 +26933,7 @@
             },
             "bp_sr": {
               "display": "-0.1",
-              "pctile": 36,
+              "pctile": 37,
               "value": -0.1
             },
             "blocks": {
@@ -26942,9 +26942,9 @@
               "value": -3.0
             },
             "bp_blk": {
-              "display": "-0.1",
-              "pctile": 38,
-              "value": -0.1
+              "display": "0.0",
+              "pctile": 55,
+              "value": 0.0
             },
             "abs_raa": {
               "display": "-1.0",
@@ -27867,14 +27867,14 @@
               "value": 7.2
             },
             "drp": {
-              "display": "-0.2",
-              "pctile": 42,
-              "value": -0.2
+              "display": "0.5",
+              "pctile": 58,
+              "value": 0.5
             },
             "bp_cda": {
-              "display": "-0.3",
-              "pctile": 41,
-              "value": -0.3
+              "display": "0.4",
+              "pctile": 56,
+              "value": 0.4
             },
             "framing": {
               "display": "5.2",
@@ -27892,9 +27892,9 @@
               "value": 4.0
             },
             "bp_frm": {
-              "display": "-0.2",
-              "pctile": 43,
-              "value": -0.2
+              "display": "0.5",
+              "pctile": 58,
+              "value": 0.5
             },
             "arm_strength": {
               "display": "85.6",
@@ -27923,12 +27923,12 @@
             },
             "bp_tr": {
               "display": "0.1",
-              "pctile": 81,
+              "pctile": 75,
               "value": 0.1
             },
             "bp_sr": {
               "display": "0.3",
-              "pctile": 79,
+              "pctile": 81,
               "value": 0.3
             },
             "blocks": {
@@ -27937,9 +27937,9 @@
               "value": -3.0
             },
             "bp_blk": {
-              "display": "-0.3",
-              "pctile": 16,
-              "value": -0.3
+              "display": "-0.2",
+              "pctile": 22,
+              "value": -0.2
             },
             "abs_raa": {
               "display": "0.2",
@@ -28650,14 +28650,14 @@
               "value": -6.2
             },
             "drp": {
-              "display": "-4.4",
-              "pctile": 8,
-              "value": -4.4
+              "display": "-5.0",
+              "pctile": 5,
+              "value": -5.0
             },
             "bp_cda": {
-              "display": "-4.3",
-              "pctile": 8,
-              "value": -4.3
+              "display": "-4.9",
+              "pctile": 6,
+              "value": -4.9
             },
             "framing": {
               "display": "-5.4",
@@ -28670,9 +28670,9 @@
               "value": 44.5
             },
             "bp_frm": {
-              "display": "-4.5",
-              "pctile": 7,
-              "value": -4.5
+              "display": "-5.1",
+              "pctile": 6,
+              "value": -5.1
             },
             "arm_strength": {
               "display": "77.8",
@@ -28696,7 +28696,7 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
@@ -28711,7 +28711,7 @@
             },
             "bp_blk": {
               "display": "0.6",
-              "pctile": 93,
+              "pctile": 94,
               "value": 0.6
             },
             "abs_raa": {
@@ -29575,14 +29575,14 @@
               "value": 16.2
             },
             "drp": {
-              "display": "12.4",
+              "display": "11.6",
               "pctile": 99,
-              "value": 12.4
+              "value": 11.6
             },
             "bp_cda": {
-              "display": "12.4",
+              "display": "11.6",
               "pctile": 99,
-              "value": 12.4
+              "value": 11.6
             },
             "framing": {
               "display": "8.6",
@@ -29600,9 +29600,9 @@
               "value": 9.0
             },
             "bp_frm": {
-              "display": "9.7",
+              "display": "9.1",
               "pctile": 99,
-              "value": 9.7
+              "value": 9.1
             },
             "arm_strength": {
               "display": "87.9",
@@ -29631,12 +29631,12 @@
             },
             "bp_tr": {
               "display": "0.4",
-              "pctile": 97,
+              "pctile": 98,
               "value": 0.4
             },
             "bp_sr": {
               "display": "0.3",
-              "pctile": 79,
+              "pctile": 81,
               "value": 0.3
             },
             "blocks": {
@@ -29645,9 +29645,9 @@
               "value": 11.0
             },
             "bp_blk": {
-              "display": "0.9",
+              "display": "0.8",
               "pctile": 98,
-              "value": 0.9
+              "value": 0.8
             },
             "abs_raa": {
               "display": "1.8",
@@ -31187,14 +31187,14 @@
               "value": -0.9
             },
             "drp": {
-              "display": "-3.9",
-              "pctile": 9,
-              "value": -3.9
+              "display": "-3.0",
+              "pctile": 12,
+              "value": -3.0
             },
             "bp_cda": {
-              "display": "-3.9",
-              "pctile": 9,
-              "value": -3.9
+              "display": "-3.0",
+              "pctile": 12,
+              "value": -3.0
             },
             "framing": {
               "display": "2.4",
@@ -31212,9 +31212,9 @@
               "value": -1.0
             },
             "bp_frm": {
-              "display": "-3.6",
-              "pctile": 11,
-              "value": -3.6
+              "display": "-2.7",
+              "pctile": 13,
+              "value": -2.7
             },
             "arm_strength": {
               "display": "79.7",
@@ -31247,9 +31247,9 @@
               "value": 0.3
             },
             "bp_sr": {
-              "display": "-0.8",
-              "pctile": 7,
-              "value": -0.8
+              "display": "-0.7",
+              "pctile": 8,
+              "value": -0.7
             },
             "blocks": {
               "display": "2.0",
@@ -31258,7 +31258,7 @@
             },
             "bp_blk": {
               "display": "0.1",
-              "pctile": 75,
+              "pctile": 74,
               "value": 0.1
             },
             "abs_raa": {
@@ -32140,7 +32140,7 @@
             },
             "drp": {
               "display": "-5.0",
-              "pctile": 4,
+              "pctile": 5,
               "value": -5.0
             },
             "bp_cda": {
@@ -32159,9 +32159,9 @@
               "value": 43.1
             },
             "bp_frm": {
-              "display": "-5.3",
+              "display": "-5.4",
               "pctile": 4,
-              "value": -5.3
+              "value": -5.4
             },
             "arm_strength": {
               "display": "84.2",
@@ -32185,12 +32185,12 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "0.2",
-              "pctile": 74,
+              "pctile": 75,
               "value": 0.2
             },
             "blocks": {
@@ -32200,7 +32200,7 @@
             },
             "bp_blk": {
               "display": "0.2",
-              "pctile": 82,
+              "pctile": 83,
               "value": 0.2
             },
             "abs_raa": {
@@ -33006,14 +33006,14 @@
               "value": 2.3
             },
             "drp": {
-              "display": "0.4",
-              "pctile": 57,
-              "value": 0.4
+              "display": "0.7",
+              "pctile": 65,
+              "value": 0.7
             },
             "bp_cda": {
-              "display": "0.5",
-              "pctile": 59,
-              "value": 0.5
+              "display": "0.8",
+              "pctile": 68,
+              "value": 0.8
             },
             "framing": {
               "display": "4.6",
@@ -33031,9 +33031,9 @@
               "value": 2.0
             },
             "bp_frm": {
-              "display": "0.8",
-              "pctile": 67,
-              "value": 0.8
+              "display": "1.1",
+              "pctile": 75,
+              "value": 1.1
             },
             "arm_strength": {
               "display": "84.8",
@@ -33062,12 +33062,12 @@
             },
             "bp_tr": {
               "display": "0.1",
-              "pctile": 78,
+              "pctile": 79,
               "value": 0.1
             },
             "bp_sr": {
               "display": "-0.1",
-              "pctile": 36,
+              "pctile": 37,
               "value": -0.1
             },
             "blocks": {
@@ -33076,9 +33076,9 @@
               "value": -4.0
             },
             "bp_blk": {
-              "display": "-0.4",
-              "pctile": 9,
-              "value": -0.4
+              "display": "-0.3",
+              "pctile": 13,
+              "value": -0.3
             },
             "abs_raa": {
               "display": "-0.4",
@@ -33877,14 +33877,14 @@
               "value": 2.4
             },
             "drp": {
-              "display": "1.1",
-              "pctile": 73,
-              "value": 1.1
+              "display": "1.7",
+              "pctile": 78,
+              "value": 1.7
             },
             "bp_cda": {
-              "display": "1.1",
-              "pctile": 73,
-              "value": 1.1
+              "display": "1.7",
+              "pctile": 78,
+              "value": 1.7
             },
             "framing": {
               "display": "0.9",
@@ -33902,9 +33902,9 @@
               "value": 2.0
             },
             "bp_frm": {
-              "display": "1.1",
-              "pctile": 73,
-              "value": 1.1
+              "display": "1.5",
+              "pctile": 78,
+              "value": 1.5
             },
             "arm_strength": {
               "display": "84.9",
@@ -33933,12 +33933,12 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "0.3",
-              "pctile": 79,
+              "pctile": 81,
               "value": 0.3
             },
             "blocks": {
@@ -33947,9 +33947,9 @@
               "value": -4.0
             },
             "bp_blk": {
-              "display": "-0.2",
-              "pctile": 26,
-              "value": -0.2
+              "display": "0.0",
+              "pctile": 55,
+              "value": 0.0
             },
             "abs_raa": {
               "display": "1.7",
@@ -35347,14 +35347,14 @@
               "value": -5.5
             },
             "drp": {
-              "display": "-3.5",
-              "pctile": 12,
-              "value": -3.5
+              "display": "-3.1",
+              "pctile": 11,
+              "value": -3.1
             },
             "bp_cda": {
-              "display": "-3.5",
-              "pctile": 12,
-              "value": -3.5
+              "display": "-3.1",
+              "pctile": 11,
+              "value": -3.1
             },
             "framing": {
               "display": "-4.1",
@@ -35367,9 +35367,9 @@
               "value": 45.3
             },
             "bp_frm": {
-              "display": "-3.2",
-              "pctile": 13,
-              "value": -3.2
+              "display": "-2.9",
+              "pctile": 12,
+              "value": -2.9
             },
             "arm_strength": {
               "display": "80.9",
@@ -35393,7 +35393,7 @@
             },
             "bp_tr": {
               "display": "0.1",
-              "pctile": 75,
+              "pctile": 72,
               "value": 0.1
             },
             "bp_sr": {
@@ -35407,9 +35407,9 @@
               "value": -8.0
             },
             "bp_blk": {
-              "display": "-0.5",
-              "pctile": 5,
-              "value": -0.5
+              "display": "-0.4",
+              "pctile": 7,
+              "value": -0.4
             },
             "abs_raa": {
               "display": "0.8",
@@ -36856,14 +36856,14 @@
               "value": 1.1
             },
             "drp": {
-              "display": "1.1",
+              "display": "1.0",
               "pctile": 73,
-              "value": 1.1
+              "value": 1.0
             },
             "bp_cda": {
-              "display": "1.1",
+              "display": "1.0",
               "pctile": 73,
-              "value": 1.1
+              "value": 1.0
             },
             "drs_rsz": {
               "display": "1.0",
@@ -36871,9 +36871,9 @@
               "value": 1.0
             },
             "bp_frm": {
-              "display": "0.9",
-              "pctile": 69,
-              "value": 0.9
+              "display": "0.8",
+              "pctile": 71,
+              "value": 0.8
             },
             "arm_strength": {
               "display": "81.6",
@@ -36902,18 +36902,18 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "-0.2",
-              "pctile": 22,
+              "pctile": 24,
               "value": -0.2
             },
             "bp_blk": {
-              "display": "0.0",
-              "pctile": 58,
-              "value": 0.0
+              "display": "0.1",
+              "pctile": 74,
+              "value": 0.1
             },
             "abs_raa": {
               "display": "-0.5",
@@ -37434,14 +37434,14 @@
               "value": 1.7
             },
             "drp": {
-              "display": "-1.9",
-              "pctile": 20,
-              "value": -1.9
+              "display": "-2.0",
+              "pctile": 17,
+              "value": -2.0
             },
             "bp_cda": {
-              "display": "-1.9",
-              "pctile": 21,
-              "value": -1.9
+              "display": "-2.1",
+              "pctile": 16,
+              "value": -2.1
             },
             "framing": {
               "display": "0.0",
@@ -37459,9 +37459,9 @@
               "value": -1.0
             },
             "bp_frm": {
-              "display": "-2.4",
-              "pctile": 15,
-              "value": -2.4
+              "display": "-2.6",
+              "pctile": 14,
+              "value": -2.6
             },
             "arm_strength": {
               "display": "84.2",
@@ -37490,13 +37490,13 @@
             },
             "bp_tr": {
               "display": "0.1",
-              "pctile": 82,
+              "pctile": 84,
               "value": 0.1
             },
             "bp_sr": {
-              "display": "0.4",
-              "pctile": 86,
-              "value": 0.4
+              "display": "0.3",
+              "pctile": 81,
+              "value": 0.3
             },
             "blocks": {
               "display": "2.0",
@@ -37504,9 +37504,9 @@
               "value": 2.0
             },
             "bp_blk": {
-              "display": "-0.2",
-              "pctile": 26,
-              "value": -0.2
+              "display": "-0.1",
+              "pctile": 35,
+              "value": -0.1
             },
             "abs_raa": {
               "display": "0.3",
@@ -38464,19 +38464,19 @@
               "value": -0.8
             },
             "drp": {
-              "display": "0.0",
-              "pctile": 50,
-              "value": 0.0
+              "display": "0.1",
+              "pctile": 48,
+              "value": 0.1
             },
             "bp_cda": {
-              "display": "0.0",
+              "display": "0.1",
               "pctile": 49,
-              "value": 0.0
+              "value": 0.1
             },
             "bp_frm": {
-              "display": "0.1",
-              "pctile": 52,
-              "value": 0.1
+              "display": "0.2",
+              "pctile": 55,
+              "value": 0.2
             },
             "arm_strength": {
               "display": "81.1",
@@ -38495,18 +38495,18 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "0.0",
-              "pctile": 55,
+              "pctile": 53,
               "value": 0.0
             },
             "bp_blk": {
-              "display": "0.0",
-              "pctile": 58,
-              "value": 0.0
+              "display": "-0.1",
+              "pctile": 35,
+              "value": -0.1
             },
             "abs_raa": {
               "display": "-0.6",
@@ -38736,19 +38736,19 @@
               "value": -2.6
             },
             "drp": {
-              "display": "-0.5",
-              "pctile": 35,
-              "value": -0.5
+              "display": "-0.6",
+              "pctile": 34,
+              "value": -0.6
             },
             "bp_cda": {
-              "display": "-0.5",
-              "pctile": 36,
-              "value": -0.5
+              "display": "-0.6",
+              "pctile": 34,
+              "value": -0.6
             },
             "bp_frm": {
-              "display": "-0.2",
-              "pctile": 43,
-              "value": -0.2
+              "display": "-0.3",
+              "pctile": 41,
+              "value": -0.3
             },
             "arm_strength": {
               "display": "85.7",
@@ -38772,13 +38772,13 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 67,
+              "pctile": 66,
               "value": 0.0
             },
             "bp_sr": {
-              "display": "-0.1",
-              "pctile": 36,
-              "value": -0.1
+              "display": "-0.2",
+              "pctile": 24,
+              "value": -0.2
             },
             "blocks": {
               "display": "-3.0",
@@ -38787,7 +38787,7 @@
             },
             "bp_blk": {
               "display": "-0.2",
-              "pctile": 26,
+              "pctile": 22,
               "value": -0.2
             },
             "abs_raa": {
@@ -39332,19 +39332,19 @@
               "value": -1.5
             },
             "drp": {
-              "display": "-0.4",
-              "pctile": 38,
-              "value": -0.4
+              "display": "-0.3",
+              "pctile": 40,
+              "value": -0.3
             },
             "bp_cda": {
-              "display": "-0.5",
-              "pctile": 36,
-              "value": -0.5
+              "display": "-0.4",
+              "pctile": 37,
+              "value": -0.4
             },
             "bp_frm": {
-              "display": "-0.4",
-              "pctile": 38,
-              "value": -0.4
+              "display": "-0.3",
+              "pctile": 41,
+              "value": -0.3
             },
             "arm_strength": {
               "display": "83.6",
@@ -39368,12 +39368,12 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "-0.1",
-              "pctile": 36,
+              "pctile": 37,
               "value": -0.1
             },
             "blocks": {
@@ -39383,7 +39383,7 @@
             },
             "bp_blk": {
               "display": "-0.1",
-              "pctile": 38,
+              "pctile": 35,
               "value": -0.1
             },
             "abs_raa": {
@@ -40521,14 +40521,14 @@
               "value": -1.7
             },
             "drp": {
-              "display": "2.9",
+              "display": "2.6",
               "pctile": 82,
-              "value": 2.9
+              "value": 2.6
             },
             "bp_cda": {
-              "display": "2.7",
+              "display": "2.5",
               "pctile": 82,
-              "value": 2.7
+              "value": 2.5
             },
             "framing": {
               "display": "2.6",
@@ -40546,9 +40546,9 @@
               "value": 2.0
             },
             "bp_frm": {
-              "display": "3.8",
-              "pctile": 90,
-              "value": 3.8
+              "display": "3.6",
+              "pctile": 89,
+              "value": 3.6
             },
             "arm_strength": {
               "display": "85.7",
@@ -40582,7 +40582,7 @@
             },
             "bp_sr": {
               "display": "0.0",
-              "pctile": 55,
+              "pctile": 53,
               "value": 0.0
             },
             "blocks": {
@@ -40591,9 +40591,9 @@
               "value": -13.0
             },
             "bp_blk": {
-              "display": "-0.7",
-              "pctile": 2,
-              "value": -0.7
+              "display": "-0.8",
+              "pctile": 1,
+              "value": -0.8
             },
             "abs_raa": {
               "display": "-2.0",
@@ -41991,9 +41991,9 @@
           "innings": 1289.2,
           "categories": {
             "frv": {
-              "display": "1.6",
+              "display": "1.7",
               "pctile": 62,
-              "value": 1.6
+              "value": 1.7
             },
             "drp": {
               "display": "-0.4",
@@ -42098,14 +42098,14 @@
               "value": 8.7
             },
             "drp": {
-              "display": "3.5",
-              "pctile": 87,
-              "value": 3.5
+              "display": "2.9",
+              "pctile": 86,
+              "value": 2.9
             },
             "bp_cda": {
-              "display": "3.5",
-              "pctile": 87,
-              "value": 3.5
+              "display": "2.9",
+              "pctile": 85,
+              "value": 2.9
             },
             "framing": {
               "display": "2.7",
@@ -42123,9 +42123,9 @@
               "value": 0.0
             },
             "bp_frm": {
-              "display": "1.1",
-              "pctile": 73,
-              "value": 1.1
+              "display": "0.6",
+              "pctile": 62,
+              "value": 0.6
             },
             "arm_strength": {
               "display": "85.1",
@@ -42154,13 +42154,13 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
-              "display": "1.5",
+              "display": "1.4",
               "pctile": 99,
-              "value": 1.5
+              "value": 1.4
             },
             "blocks": {
               "display": "10.0",
@@ -42169,7 +42169,7 @@
             },
             "bp_blk": {
               "display": "0.6",
-              "pctile": 93,
+              "pctile": 94,
               "value": 0.6
             },
             "abs_raa": {
@@ -43531,14 +43531,14 @@
               "value": 7.0
             },
             "drp": {
-              "display": "3.3",
-              "pctile": 86,
-              "value": 3.3
+              "display": "2.2",
+              "pctile": 79,
+              "value": 2.2
             },
             "bp_cda": {
-              "display": "3.3",
-              "pctile": 86,
-              "value": 3.3
+              "display": "2.1",
+              "pctile": 79,
+              "value": 2.1
             },
             "framing": {
               "display": "5.3",
@@ -43556,9 +43556,9 @@
               "value": 0.0
             },
             "bp_frm": {
-              "display": "1.2",
-              "pctile": 75,
-              "value": 1.2
+              "display": "0.0",
+              "pctile": 50,
+              "value": 0.0
             },
             "arm_strength": {
               "display": "82.6",
@@ -43592,7 +43592,7 @@
             },
             "bp_sr": {
               "display": "0.4",
-              "pctile": 86,
+              "pctile": 87,
               "value": 0.4
             },
             "blocks": {
@@ -43601,9 +43601,9 @@
               "value": 5.0
             },
             "bp_blk": {
-              "display": "0.4",
-              "pctile": 87,
-              "value": 0.4
+              "display": "0.5",
+              "pctile": 92,
+              "value": 0.5
             },
             "abs_raa": {
               "display": "-1.7",
@@ -44899,14 +44899,14 @@
               "value": 2.4
             },
             "drp": {
-              "display": "0.4",
-              "pctile": 57,
-              "value": 0.4
+              "display": "0.2",
+              "pctile": 52,
+              "value": 0.2
             },
             "bp_cda": {
-              "display": "0.4",
-              "pctile": 56,
-              "value": 0.4
+              "display": "0.2",
+              "pctile": 51,
+              "value": 0.2
             },
             "drs_rsz": {
               "display": "-1.0",
@@ -44914,9 +44914,9 @@
               "value": -1.0
             },
             "bp_frm": {
-              "display": "0.2",
-              "pctile": 53,
-              "value": 0.2
+              "display": "0.0",
+              "pctile": 50,
+              "value": 0.0
             },
             "arm_strength": {
               "display": "85.0",
@@ -44945,17 +44945,17 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
-              "display": "0.3",
-              "pctile": 79,
-              "value": 0.3
+              "display": "0.2",
+              "pctile": 75,
+              "value": 0.2
             },
             "bp_blk": {
               "display": "0.0",
-              "pctile": 58,
+              "pctile": 55,
               "value": 0.0
             },
             "abs_raa": {
@@ -45305,14 +45305,14 @@
               "value": -3.2
             },
             "drp": {
-              "display": "0.7",
-              "pctile": 65,
-              "value": 0.7
+              "display": "0.2",
+              "pctile": 52,
+              "value": 0.2
             },
             "bp_cda": {
-              "display": "0.7",
-              "pctile": 65,
-              "value": 0.7
+              "display": "0.3",
+              "pctile": 53,
+              "value": 0.3
             },
             "framing": {
               "display": "-2.1",
@@ -45325,9 +45325,9 @@
               "value": 45.8
             },
             "bp_frm": {
-              "display": "1.1",
-              "pctile": 73,
-              "value": 1.1
+              "display": "0.6",
+              "pctile": 62,
+              "value": 0.6
             },
             "arm_strength": {
               "display": "85.2",
@@ -45351,12 +45351,12 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 67,
+              "pctile": 68,
               "value": 0.0
             },
             "bp_sr": {
               "display": "0.0",
-              "pctile": 55,
+              "pctile": 53,
               "value": 0.0
             },
             "blocks": {
@@ -45366,7 +45366,7 @@
             },
             "bp_blk": {
               "display": "-0.4",
-              "pctile": 9,
+              "pctile": 7,
               "value": -0.4
             },
             "abs_raa": {
@@ -46547,19 +46547,19 @@
               "value": -2.8
             },
             "drp": {
-              "display": "-0.1",
-              "pctile": 46,
-              "value": -0.1
+              "display": "0.2",
+              "pctile": 52,
+              "value": 0.2
             },
             "bp_cda": {
-              "display": "-0.1",
-              "pctile": 45,
-              "value": -0.1
+              "display": "0.2",
+              "pctile": 51,
+              "value": 0.2
             },
             "bp_frm": {
-              "display": "0.4",
-              "pctile": 59,
-              "value": 0.4
+              "display": "0.7",
+              "pctile": 66,
+              "value": 0.7
             },
             "arm_strength": {
               "display": "83.0",
@@ -46583,12 +46583,12 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "-0.1",
-              "pctile": 36,
+              "pctile": 37,
               "value": -0.1
             },
             "blocks": {
@@ -46597,9 +46597,9 @@
               "value": -6.0
             },
             "bp_blk": {
-              "display": "-0.4",
-              "pctile": 9,
-              "value": -0.4
+              "display": "-0.3",
+              "pctile": 13,
+              "value": -0.3
             },
             "abs_raa": {
               "display": "-0.9",
@@ -47257,9 +47257,9 @@
               "value": 3.0
             },
             "bp_frm": {
-              "display": "1.8",
-              "pctile": 81,
-              "value": 1.8
+              "display": "2.0",
+              "pctile": 82,
+              "value": 2.0
             },
             "arm_strength": {
               "display": "88.1",
@@ -47288,13 +47288,13 @@
             },
             "bp_tr": {
               "display": "0.3",
-              "pctile": 94,
+              "pctile": 95,
               "value": 0.3
             },
             "bp_sr": {
-              "display": "0.7",
-              "pctile": 92,
-              "value": 0.7
+              "display": "0.6",
+              "pctile": 91,
+              "value": 0.6
             },
             "blocks": {
               "display": "4.0",
@@ -47302,9 +47302,9 @@
               "value": 4.0
             },
             "bp_blk": {
-              "display": "0.8",
+              "display": "0.7",
               "pctile": 96,
-              "value": 0.8
+              "value": 0.7
             },
             "abs_raa": {
               "display": "-0.4",
@@ -48779,14 +48779,14 @@
               "value": 1.9
             },
             "drp": {
-              "display": "3.0",
-              "pctile": 83,
-              "value": 3.0
+              "display": "2.8",
+              "pctile": 84,
+              "value": 2.8
             },
             "bp_cda": {
-              "display": "3.1",
-              "pctile": 84,
-              "value": 3.1
+              "display": "2.9",
+              "pctile": 85,
+              "value": 2.9
             },
             "framing": {
               "display": "5.0",
@@ -48804,9 +48804,9 @@
               "value": 3.0
             },
             "bp_frm": {
-              "display": "3.8",
-              "pctile": 90,
-              "value": 3.8
+              "display": "3.6",
+              "pctile": 89,
+              "value": 3.6
             },
             "arm_strength": {
               "display": "82.9",
@@ -48835,13 +48835,13 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
-              "display": "-0.6",
-              "pctile": 11,
-              "value": -0.6
+              "display": "-0.5",
+              "pctile": 13,
+              "value": -0.5
             },
             "blocks": {
               "display": "-6.0",
@@ -48849,9 +48849,9 @@
               "value": -6.0
             },
             "bp_blk": {
-              "display": "-0.2",
-              "pctile": 26,
-              "value": -0.2
+              "display": "-0.1",
+              "pctile": 35,
+              "value": -0.1
             },
             "abs_raa": {
               "display": "1.2",
@@ -49897,14 +49897,14 @@
               "value": 0.2
             },
             "drp": {
-              "display": "-0.5",
-              "pctile": 35,
-              "value": -0.5
+              "display": "-0.3",
+              "pctile": 40,
+              "value": -0.3
             },
             "bp_cda": {
-              "display": "-0.4",
-              "pctile": 39,
-              "value": -0.4
+              "display": "-0.3",
+              "pctile": 40,
+              "value": -0.3
             },
             "framing": {
               "display": "-1.3",
@@ -49922,9 +49922,9 @@
               "value": -1.0
             },
             "bp_frm": {
-              "display": "0.4",
-              "pctile": 59,
-              "value": 0.4
+              "display": "0.8",
+              "pctile": 71,
+              "value": 0.8
             },
             "arm_strength": {
               "display": "83.9",
@@ -49953,13 +49953,13 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
-              "display": "-0.9",
-              "pctile": 4,
-              "value": -0.9
+              "display": "-0.8",
+              "pctile": 6,
+              "value": -0.8
             },
             "blocks": {
               "display": "-3.0",
@@ -49967,9 +49967,9 @@
               "value": -3.0
             },
             "bp_blk": {
-              "display": "0.0",
-              "pctile": 58,
-              "value": 0.0
+              "display": "-0.2",
+              "pctile": 22,
+              "value": -0.2
             },
             "abs_raa": {
               "display": "3.9",
@@ -52160,14 +52160,14 @@
               "value": -5.6
             },
             "drp": {
-              "display": "-3.3",
+              "display": "-2.8",
               "pctile": 13,
-              "value": -3.3
+              "value": -2.8
             },
             "bp_cda": {
-              "display": "-3.3",
+              "display": "-2.8",
               "pctile": 13,
-              "value": -3.3
+              "value": -2.8
             },
             "framing": {
               "display": "-0.9",
@@ -52180,9 +52180,9 @@
               "value": 46.9
             },
             "bp_frm": {
-              "display": "-2.4",
-              "pctile": 15,
-              "value": -2.4
+              "display": "-2.0",
+              "pctile": 17,
+              "value": -2.0
             },
             "arm_strength": {
               "display": "79.8",
@@ -52206,7 +52206,7 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
@@ -52220,9 +52220,9 @@
               "value": 1.0
             },
             "bp_blk": {
-              "display": "-0.2",
-              "pctile": 26,
-              "value": -0.2
+              "display": "-0.1",
+              "pctile": 35,
+              "value": -0.1
             },
             "abs_raa": {
               "display": "-0.3",
@@ -53037,14 +53037,14 @@
               "value": 2.3
             },
             "drp": {
-              "display": "1.2",
-              "pctile": 74,
-              "value": 1.2
+              "display": "1.1",
+              "pctile": 75,
+              "value": 1.1
             },
             "bp_cda": {
-              "display": "1.2",
+              "display": "1.1",
               "pctile": 74,
-              "value": 1.2
+              "value": 1.1
             },
             "drs_rsz": {
               "display": "0.0",
@@ -53052,9 +53052,9 @@
               "value": 0.0
             },
             "bp_frm": {
-              "display": "1.0",
-              "pctile": 71,
-              "value": 1.0
+              "display": "0.9",
+              "pctile": 74,
+              "value": 0.9
             },
             "arm_strength": {
               "display": "81.9",
@@ -53083,7 +53083,7 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
@@ -53098,7 +53098,7 @@
             },
             "bp_blk": {
               "display": "0.1",
-              "pctile": 75,
+              "pctile": 74,
               "value": 0.1
             },
             "abs_raa": {
@@ -53536,14 +53536,14 @@
               "value": -2.8
             },
             "drp": {
-              "display": "-0.2",
-              "pctile": 42,
-              "value": -0.2
+              "display": "0.1",
+              "pctile": 48,
+              "value": 0.1
             },
             "bp_cda": {
-              "display": "-0.5",
-              "pctile": 36,
-              "value": -0.5
+              "display": "-0.1",
+              "pctile": 43,
+              "value": -0.1
             },
             "framing": {
               "display": "0.1",
@@ -53561,9 +53561,9 @@
               "value": -3.0
             },
             "bp_frm": {
-              "display": "-1.4",
-              "pctile": 26,
-              "value": -1.4
+              "display": "-1.0",
+              "pctile": 28,
+              "value": -1.0
             },
             "arm_strength": {
               "display": "86.0",
@@ -53592,13 +53592,13 @@
             },
             "bp_tr": {
               "display": "0.4",
-              "pctile": 98,
+              "pctile": 97,
               "value": 0.4
             },
             "bp_sr": {
-              "display": "0.0",
-              "pctile": 55,
-              "value": 0.0
+              "display": "0.1",
+              "pctile": 67,
+              "value": 0.1
             },
             "blocks": {
               "display": "-4.0",
@@ -53606,9 +53606,9 @@
               "value": -4.0
             },
             "bp_blk": {
-              "display": "0.5",
-              "pctile": 91,
-              "value": 0.5
+              "display": "0.4",
+              "pctile": 89,
+              "value": 0.4
             },
             "abs_raa": {
               "display": "-3.9",
@@ -55392,14 +55392,14 @@
               "value": -2.0
             },
             "drp": {
-              "display": "1.0",
-              "pctile": 71,
-              "value": 1.0
+              "display": "0.8",
+              "pctile": 69,
+              "value": 0.8
             },
             "bp_cda": {
-              "display": "1.0",
-              "pctile": 71,
-              "value": 1.0
+              "display": "0.8",
+              "pctile": 68,
+              "value": 0.8
             },
             "framing": {
               "display": "-0.1",
@@ -55417,9 +55417,9 @@
               "value": -1.0
             },
             "bp_frm": {
-              "display": "0.4",
-              "pctile": 59,
-              "value": 0.4
+              "display": "0.2",
+              "pctile": 55,
+              "value": 0.2
             },
             "arm_strength": {
               "display": "79.6",
@@ -55448,7 +55448,7 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
@@ -55462,9 +55462,9 @@
               "value": -5.0
             },
             "bp_blk": {
-              "display": "-0.3",
-              "pctile": 16,
-              "value": -0.3
+              "display": "-0.2",
+              "pctile": 22,
+              "value": -0.2
             },
             "abs_raa": {
               "display": "-1.3",
@@ -56204,14 +56204,14 @@
               "value": -5.8
             },
             "drp": {
-              "display": "-1.7",
-              "pctile": 22,
-              "value": -1.7
+              "display": "-1.8",
+              "pctile": 21,
+              "value": -1.8
             },
             "bp_cda": {
-              "display": "-2.0",
-              "pctile": 19,
-              "value": -2.0
+              "display": "-2.1",
+              "pctile": 16,
+              "value": -2.1
             },
             "framing": {
               "display": "-5.1",
@@ -56224,9 +56224,9 @@
               "value": 42.8
             },
             "bp_frm": {
-              "display": "-1.9",
-              "pctile": 22,
-              "value": -1.9
+              "display": "-2.0",
+              "pctile": 17,
+              "value": -2.0
             },
             "arm_strength": {
               "display": "80.6",
@@ -56250,7 +56250,7 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
@@ -56265,7 +56265,7 @@
             },
             "bp_blk": {
               "display": "0.0",
-              "pctile": 58,
+              "pctile": 55,
               "value": 0.0
             },
             "abs_raa": {
@@ -58069,13 +58069,13 @@
             },
             "bp_cda": {
               "display": "-0.7",
-              "pctile": 32,
+              "pctile": 33,
               "value": -0.7
             },
             "bp_frm": {
-              "display": "-0.6",
-              "pctile": 32,
-              "value": -0.6
+              "display": "-0.5",
+              "pctile": 36,
+              "value": -0.5
             },
             "arm_strength": {
               "display": "84.0",
@@ -58094,17 +58094,17 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "-0.1",
-              "pctile": 36,
+              "pctile": 37,
               "value": -0.1
             },
             "bp_blk": {
               "display": "0.0",
-              "pctile": 58,
+              "pctile": 55,
               "value": 0.0
             },
             "abs_raa": {
@@ -58285,14 +58285,14 @@
               "value": 0.4
             },
             "drp": {
-              "display": "-1.3",
-              "pctile": 25,
-              "value": -1.3
+              "display": "-1.2",
+              "pctile": 24,
+              "value": -1.2
             },
             "bp_cda": {
-              "display": "-1.3",
-              "pctile": 25,
-              "value": -1.3
+              "display": "-1.2",
+              "pctile": 24,
+              "value": -1.2
             },
             "drs_rsz": {
               "display": "0.0",
@@ -58300,9 +58300,9 @@
               "value": 0.0
             },
             "bp_frm": {
-              "display": "-1.7",
-              "pctile": 23,
-              "value": -1.7
+              "display": "-1.6",
+              "pctile": 22,
+              "value": -1.6
             },
             "arm_strength": {
               "display": "84.4",
@@ -58326,7 +58326,7 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 70,
+              "pctile": 68,
               "value": 0.0
             },
             "bp_sr": {
@@ -58341,7 +58341,7 @@
             },
             "bp_blk": {
               "display": "-0.1",
-              "pctile": 38,
+              "pctile": 35,
               "value": -0.1
             },
             "abs_raa": {
@@ -58974,14 +58974,14 @@
               "value": 0.9
             },
             "drp": {
-              "display": "0.6",
-              "pctile": 63,
-              "value": 0.6
+              "display": "0.8",
+              "pctile": 69,
+              "value": 0.8
             },
             "bp_cda": {
-              "display": "0.6",
-              "pctile": 62,
-              "value": 0.6
+              "display": "0.8",
+              "pctile": 68,
+              "value": 0.8
             },
             "drs_rsz": {
               "display": "2.0",
@@ -58989,9 +58989,9 @@
               "value": 2.0
             },
             "bp_frm": {
-              "display": "0.6",
-              "pctile": 64,
-              "value": 0.6
+              "display": "0.9",
+              "pctile": 74,
+              "value": 0.9
             },
             "arm_strength": {
               "display": "84.8",
@@ -59015,13 +59015,13 @@
             },
             "bp_tr": {
               "display": "0.1",
-              "pctile": 85,
+              "pctile": 84,
               "value": 0.1
             },
             "bp_sr": {
-              "display": "-0.1",
-              "pctile": 36,
-              "value": -0.1
+              "display": "0.0",
+              "pctile": 53,
+              "value": 0.0
             },
             "blocks": {
               "display": "-6.0",
@@ -59029,9 +59029,9 @@
               "value": -6.0
             },
             "bp_blk": {
-              "display": "-0.1",
-              "pctile": 38,
-              "value": -0.1
+              "display": "-0.2",
+              "pctile": 22,
+              "value": -0.2
             },
             "abs_raa": {
               "display": "-1.4",
@@ -59421,13 +59421,13 @@
             },
             "drp": {
               "display": "6.8",
-              "pctile": 95,
+              "pctile": 96,
               "value": 6.8
             },
             "bp_cda": {
-              "display": "6.6",
-              "pctile": 96,
-              "value": 6.6
+              "display": "6.7",
+              "pctile": 97,
+              "value": 6.7
             },
             "framing": {
               "display": "5.0",
@@ -59445,9 +59445,9 @@
               "value": 6.0
             },
             "bp_frm": {
-              "display": "4.7",
-              "pctile": 94,
-              "value": 4.7
+              "display": "4.8",
+              "pctile": 96,
+              "value": 4.8
             },
             "arm_strength": {
               "display": "83.3",
@@ -59480,9 +59480,9 @@
               "value": 0.2
             },
             "bp_sr": {
-              "display": "1.2",
+              "display": "1.3",
               "pctile": 98,
-              "value": 1.2
+              "value": 1.3
             },
             "blocks": {
               "display": "1.0",
@@ -59490,9 +59490,9 @@
               "value": 1.0
             },
             "bp_blk": {
-              "display": "-0.2",
-              "pctile": 26,
-              "value": -0.2
+              "display": "-0.3",
+              "pctile": 13,
+              "value": -0.3
             },
             "abs_raa": {
               "display": "2.8",
@@ -61162,14 +61162,14 @@
               "value": -2.0
             },
             "drp": {
-              "display": "0.4",
-              "pctile": 57,
-              "value": 0.4
+              "display": "0.0",
+              "pctile": 45,
+              "value": 0.0
             },
             "bp_cda": {
-              "display": "0.4",
-              "pctile": 56,
-              "value": 0.4
+              "display": "0.0",
+              "pctile": 46,
+              "value": 0.0
             },
             "drs_rsz": {
               "display": "-3.0",
@@ -61177,9 +61177,9 @@
               "value": -3.0
             },
             "bp_frm": {
-              "display": "0.4",
-              "pctile": 59,
-              "value": 0.4
+              "display": "0.0",
+              "pctile": 50,
+              "value": 0.0
             },
             "arm_strength": {
               "display": "83.9",
@@ -61208,12 +61208,12 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "0.0",
-              "pctile": 55,
+              "pctile": 53,
               "value": 0.0
             },
             "blocks": {
@@ -61223,7 +61223,7 @@
             },
             "bp_blk": {
               "display": "0.0",
-              "pctile": 58,
+              "pctile": 55,
               "value": 0.0
             },
             "abs_raa": {
@@ -61933,14 +61933,14 @@
               "value": -1.4
             },
             "drp": {
-              "display": "2.0",
-              "pctile": 77,
-              "value": 2.0
+              "display": "2.6",
+              "pctile": 82,
+              "value": 2.6
             },
             "bp_cda": {
-              "display": "2.1",
-              "pctile": 78,
-              "value": 2.1
+              "display": "2.7",
+              "pctile": 83,
+              "value": 2.7
             },
             "framing": {
               "display": "-1.6",
@@ -61953,9 +61953,9 @@
               "value": 44.2
             },
             "bp_frm": {
-              "display": "2.5",
-              "pctile": 83,
-              "value": 2.5
+              "display": "2.7",
+              "pctile": 85,
+              "value": 2.7
             },
             "arm_strength": {
               "display": "83.4",
@@ -61979,12 +61979,12 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "0.2",
-              "pctile": 74,
+              "pctile": 75,
               "value": 0.2
             },
             "blocks": {
@@ -61993,9 +61993,9 @@
               "value": -9.0
             },
             "bp_blk": {
-              "display": "-0.9",
-              "pctile": 1,
-              "value": -0.9
+              "display": "-0.6",
+              "pctile": 3,
+              "value": -0.6
             },
             "abs_raa": {
               "display": "4.3",
@@ -64260,14 +64260,14 @@
               "value": 4.3
             },
             "drp": {
-              "display": "0.5",
-              "pctile": 60,
-              "value": 0.5
+              "display": "-0.3",
+              "pctile": 40,
+              "value": -0.3
             },
             "bp_cda": {
-              "display": "0.5",
-              "pctile": 59,
-              "value": 0.5
+              "display": "-0.3",
+              "pctile": 40,
+              "value": -0.3
             },
             "framing": {
               "display": "1.7",
@@ -64285,9 +64285,9 @@
               "value": -1.0
             },
             "bp_frm": {
-              "display": "0.3",
-              "pctile": 55,
-              "value": 0.3
+              "display": "-0.5",
+              "pctile": 36,
+              "value": -0.5
             },
             "arm_strength": {
               "display": "78.2",
@@ -64316,7 +64316,7 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
@@ -64331,7 +64331,7 @@
             },
             "bp_blk": {
               "display": "0.1",
-              "pctile": 75,
+              "pctile": 74,
               "value": 0.1
             },
             "abs_raa": {
@@ -65820,9 +65820,9 @@
               "value": 3.0
             },
             "bp_frm": {
-              "display": "1.7",
-              "pctile": 79,
-              "value": 1.7
+              "display": "1.9",
+              "pctile": 81,
+              "value": 1.9
             },
             "arm_strength": {
               "display": "78.5",
@@ -65851,7 +65851,7 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 61,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
@@ -65865,9 +65865,9 @@
               "value": 0.0
             },
             "bp_blk": {
-              "display": "0.4",
-              "pctile": 87,
-              "value": 0.4
+              "display": "0.2",
+              "pctile": 83,
+              "value": 0.2
             },
             "abs_raa": {
               "display": "0.8",
@@ -67733,14 +67733,14 @@
               "value": -3.3
             },
             "drp": {
-              "display": "-2.7",
-              "pctile": 15,
-              "value": -2.7
+              "display": "-2.4",
+              "pctile": 14,
+              "value": -2.4
             },
             "bp_cda": {
-              "display": "-2.6",
-              "pctile": 15,
-              "value": -2.6
+              "display": "-2.3",
+              "pctile": 14,
+              "value": -2.3
             },
             "framing": {
               "display": "-1.5",
@@ -67753,9 +67753,9 @@
               "value": 45.1
             },
             "bp_frm": {
-              "display": "-2.0",
+              "display": "-1.8",
               "pctile": 21,
-              "value": -2.0
+              "value": -1.8
             },
             "arm_strength": {
               "display": "76.9",
@@ -67779,7 +67779,7 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
@@ -67794,7 +67794,7 @@
             },
             "bp_blk": {
               "display": "-0.2",
-              "pctile": 26,
+              "pctile": 22,
               "value": -0.2
             },
             "abs_raa": {
@@ -68694,14 +68694,14 @@
               "value": -1.5
             },
             "drp": {
-              "display": "0.3",
-              "pctile": 54,
-              "value": 0.3
+              "display": "0.5",
+              "pctile": 58,
+              "value": 0.5
             },
             "bp_cda": {
-              "display": "0.3",
-              "pctile": 53,
-              "value": 0.3
+              "display": "0.6",
+              "pctile": 62,
+              "value": 0.6
             },
             "drs_rsz": {
               "display": "1.0",
@@ -68709,9 +68709,9 @@
               "value": 1.0
             },
             "bp_frm": {
-              "display": "0.4",
-              "pctile": 59,
-              "value": 0.4
+              "display": "0.6",
+              "pctile": 62,
+              "value": 0.6
             },
             "arm_strength": {
               "display": "84.8",
@@ -68740,13 +68740,13 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
-              "display": "0.3",
-              "pctile": 79,
-              "value": 0.3
+              "display": "0.2",
+              "pctile": 75,
+              "value": 0.2
             },
             "blocks": {
               "display": "-7.0",
@@ -68754,9 +68754,9 @@
               "value": -7.0
             },
             "bp_blk": {
-              "display": "-0.3",
-              "pctile": 16,
-              "value": -0.3
+              "display": "-0.2",
+              "pctile": 22,
+              "value": -0.2
             },
             "abs_raa": {
               "display": "0.2",
@@ -69693,7 +69693,7 @@
             },
             "bp_cda": {
               "display": "0.7",
-              "pctile": 65,
+              "pctile": 64,
               "value": 0.7
             },
             "drs_rsz": {
@@ -69702,9 +69702,9 @@
               "value": 1.0
             },
             "bp_frm": {
-              "display": "0.4",
-              "pctile": 59,
-              "value": 0.4
+              "display": "0.5",
+              "pctile": 58,
+              "value": 0.5
             },
             "arm_strength": {
               "display": "90.1",
@@ -69728,7 +69728,7 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
@@ -69738,7 +69738,7 @@
             },
             "bp_blk": {
               "display": "0.1",
-              "pctile": 75,
+              "pctile": 74,
               "value": 0.1
             },
             "abs_raa": {
@@ -70150,14 +70150,14 @@
               "value": 3.0
             },
             "drp": {
-              "display": "1.9",
-              "pctile": 76,
-              "value": 1.9
+              "display": "1.1",
+              "pctile": 75,
+              "value": 1.1
             },
             "bp_cda": {
-              "display": "2.1",
-              "pctile": 78,
-              "value": 2.1
+              "display": "1.3",
+              "pctile": 75,
+              "value": 1.3
             },
             "framing": {
               "display": "1.1",
@@ -70175,9 +70175,9 @@
               "value": 2.0
             },
             "bp_frm": {
-              "display": "2.4",
-              "pctile": 82,
-              "value": 2.4
+              "display": "1.6",
+              "pctile": 79,
+              "value": 1.6
             },
             "arm_strength": {
               "display": "82.0",
@@ -70206,13 +70206,13 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
-              "display": "-0.1",
-              "pctile": 36,
-              "value": -0.1
+              "display": "-0.2",
+              "pctile": 24,
+              "value": -0.2
             },
             "blocks": {
               "display": "-6.0",
@@ -70221,7 +70221,7 @@
             },
             "bp_blk": {
               "display": "-0.2",
-              "pctile": 26,
+              "pctile": 22,
               "value": -0.2
             },
             "abs_raa": {
@@ -71479,14 +71479,14 @@
               "value": -15.6
             },
             "drp": {
-              "display": "-0.9",
-              "pctile": 28,
-              "value": -0.9
+              "display": "-0.7",
+              "pctile": 33,
+              "value": -0.7
             },
             "bp_cda": {
-              "display": "-0.9",
-              "pctile": 28,
-              "value": -0.9
+              "display": "-0.7",
+              "pctile": 33,
+              "value": -0.7
             },
             "framing": {
               "display": "-10.9",
@@ -71499,9 +71499,9 @@
               "value": 42.9
             },
             "bp_frm": {
-              "display": "-0.4",
-              "pctile": 38,
-              "value": -0.4
+              "display": "-0.3",
+              "pctile": 41,
+              "value": -0.3
             },
             "arm_strength": {
               "display": "85.1",
@@ -71525,13 +71525,13 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
-              "display": "-0.1",
-              "pctile": 36,
-              "value": -0.1
+              "display": "-0.2",
+              "pctile": 24,
+              "value": -0.2
             },
             "blocks": {
               "display": "-10.0",
@@ -71539,9 +71539,9 @@
               "value": -10.0
             },
             "bp_blk": {
-              "display": "-0.7",
-              "pctile": 2,
-              "value": -0.7
+              "display": "-0.6",
+              "pctile": 3,
+              "value": -0.6
             },
             "abs_raa": {
               "display": "-1.3",
@@ -72892,14 +72892,14 @@
               "value": -3.3
             },
             "drp": {
-              "display": "-1.4",
-              "pctile": 24,
-              "value": -1.4
+              "display": "-1.0",
+              "pctile": 27,
+              "value": -1.0
             },
             "bp_cda": {
-              "display": "-1.4",
-              "pctile": 24,
-              "value": -1.4
+              "display": "-1.0",
+              "pctile": 27,
+              "value": -1.0
             },
             "framing": {
               "display": "-4.3",
@@ -72917,9 +72917,9 @@
               "value": -1.0
             },
             "bp_frm": {
-              "display": "-2.2",
-              "pctile": 17,
-              "value": -2.2
+              "display": "-1.9",
+              "pctile": 19,
+              "value": -1.9
             },
             "arm_strength": {
               "display": "82.9",
@@ -72948,13 +72948,13 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
-              "display": "0.8",
+              "display": "0.9",
               "pctile": 94,
-              "value": 0.8
+              "value": 0.9
             },
             "blocks": {
               "display": "-1.0",
@@ -72962,9 +72962,9 @@
               "value": -1.0
             },
             "bp_blk": {
-              "display": "-0.1",
-              "pctile": 38,
-              "value": -0.1
+              "display": "0.0",
+              "pctile": 55,
+              "value": 0.0
             },
             "abs_raa": {
               "display": "-1.6",
@@ -74231,14 +74231,14 @@
               "value": 9.9
             },
             "drp": {
-              "display": "6.9",
-              "pctile": 97,
-              "value": 6.9
+              "display": "6.0",
+              "pctile": 95,
+              "value": 6.0
             },
             "bp_cda": {
-              "display": "7.0",
-              "pctile": 97,
-              "value": 7.0
+              "display": "6.1",
+              "pctile": 95,
+              "value": 6.1
             },
             "framing": {
               "display": "5.6",
@@ -74256,9 +74256,9 @@
               "value": 4.0
             },
             "bp_frm": {
-              "display": "5.3",
-              "pctile": 96,
-              "value": 5.3
+              "display": "4.4",
+              "pctile": 93,
+              "value": 4.4
             },
             "arm_strength": {
               "display": "83.4",
@@ -74292,7 +74292,7 @@
             },
             "bp_sr": {
               "display": "0.4",
-              "pctile": 86,
+              "pctile": 87,
               "value": 0.4
             },
             "blocks": {
@@ -74302,7 +74302,7 @@
             },
             "bp_blk": {
               "display": "0.5",
-              "pctile": 91,
+              "pctile": 92,
               "value": 0.5
             },
             "abs_raa": {
@@ -75734,14 +75734,14 @@
               "value": 2.9
             },
             "drp": {
-              "display": "1.0",
-              "pctile": 71,
-              "value": 1.0
+              "display": "0.8",
+              "pctile": 69,
+              "value": 0.8
             },
             "bp_cda": {
-              "display": "1.0",
-              "pctile": 71,
-              "value": 1.0
+              "display": "0.8",
+              "pctile": 68,
+              "value": 0.8
             },
             "drs_rsz": {
               "display": "1.0",
@@ -75749,9 +75749,9 @@
               "value": 1.0
             },
             "bp_frm": {
-              "display": "1.0",
+              "display": "0.8",
               "pctile": 71,
-              "value": 1.0
+              "value": 0.8
             },
             "arm_strength": {
               "display": "82.1",
@@ -75775,17 +75775,17 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "0.0",
-              "pctile": 55,
+              "pctile": 53,
               "value": 0.0
             },
             "bp_blk": {
               "display": "0.0",
-              "pctile": 58,
+              "pctile": 55,
               "value": 0.0
             },
             "abs_raa": {
@@ -77388,18 +77388,18 @@
               "value": -1.6
             },
             "drp": {
-              "display": "-0.3",
-              "pctile": 39,
-              "value": -0.3
+              "display": "-0.4",
+              "pctile": 36,
+              "value": -0.4
             },
             "bp_cda": {
-              "display": "-0.3",
-              "pctile": 41,
-              "value": -0.3
+              "display": "-0.4",
+              "pctile": 37,
+              "value": -0.4
             },
             "bp_frm": {
               "display": "-0.2",
-              "pctile": 43,
+              "pctile": 44,
               "value": -0.2
             },
             "arm_strength": {
@@ -77419,17 +77419,17 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "-0.1",
-              "pctile": 36,
+              "pctile": 37,
               "value": -0.1
             },
             "bp_blk": {
               "display": "0.0",
-              "pctile": 58,
+              "pctile": 55,
               "value": 0.0
             },
             "abs_raa": {
@@ -77650,13 +77650,13 @@
             },
             "drp": {
               "display": "3.0",
-              "pctile": 83,
+              "pctile": 87,
               "value": 3.0
             },
             "bp_cda": {
-              "display": "2.9",
-              "pctile": 83,
-              "value": 2.9
+              "display": "3.0",
+              "pctile": 87,
+              "value": 3.0
             },
             "framing": {
               "display": "1.7",
@@ -77674,9 +77674,9 @@
               "value": 3.0
             },
             "bp_frm": {
-              "display": "2.8",
+              "display": "2.9",
               "pctile": 86,
-              "value": 2.8
+              "value": 2.9
             },
             "arm_strength": {
               "display": "82.9",
@@ -77705,7 +77705,7 @@
             },
             "bp_tr": {
               "display": "0.1",
-              "pctile": 86,
+              "pctile": 87,
               "value": 0.1
             },
             "bp_sr": {
@@ -77720,7 +77720,7 @@
             },
             "bp_blk": {
               "display": "-0.2",
-              "pctile": 26,
+              "pctile": 22,
               "value": -0.2
             },
             "abs_raa": {
@@ -79174,19 +79174,19 @@
               "value": -6.2
             },
             "drp": {
-              "display": "-3.8",
-              "pctile": 10,
-              "value": -3.8
+              "display": "-3.5",
+              "pctile": 9,
+              "value": -3.5
             },
             "bp_cda": {
-              "display": "-3.8",
-              "pctile": 10,
-              "value": -3.8
+              "display": "-3.5",
+              "pctile": 9,
+              "value": -3.5
             },
             "bp_frm": {
-              "display": "-3.5",
-              "pctile": 12,
-              "value": -3.5
+              "display": "-3.2",
+              "pctile": 10,
+              "value": -3.2
             },
             "arm_strength": {
               "display": "78.1",
@@ -79210,12 +79210,12 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "-0.1",
-              "pctile": 36,
+              "pctile": 37,
               "value": -0.1
             },
             "blocks": {
@@ -79225,7 +79225,7 @@
             },
             "bp_blk": {
               "display": "-0.1",
-              "pctile": 38,
+              "pctile": 35,
               "value": -0.1
             },
             "abs_raa": {
@@ -79734,19 +79734,19 @@
               "value": -2.0
             },
             "drp": {
-              "display": "-0.5",
-              "pctile": 35,
-              "value": -0.5
+              "display": "-0.4",
+              "pctile": 36,
+              "value": -0.4
             },
             "bp_cda": {
-              "display": "-0.5",
-              "pctile": 36,
-              "value": -0.5
+              "display": "-0.4",
+              "pctile": 37,
+              "value": -0.4
             },
             "bp_frm": {
-              "display": "-0.4",
-              "pctile": 38,
-              "value": -0.4
+              "display": "-0.3",
+              "pctile": 41,
+              "value": -0.3
             },
             "arm_strength": {
               "display": "84.2",
@@ -79765,12 +79765,12 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "0.0",
-              "pctile": 55,
+              "pctile": 53,
               "value": 0.0
             },
             "blocks": {
@@ -79780,7 +79780,7 @@
             },
             "bp_blk": {
               "display": "-0.1",
-              "pctile": 38,
+              "pctile": 35,
               "value": -0.1
             },
             "abs_raa": {
@@ -80950,14 +80950,14 @@
               "value": -0.8
             },
             "drp": {
-              "display": "-2.6",
-              "pctile": 16,
-              "value": -2.6
+              "display": "-1.8",
+              "pctile": 21,
+              "value": -1.8
             },
             "bp_cda": {
-              "display": "-2.4",
-              "pctile": 16,
-              "value": -2.4
+              "display": "-1.7",
+              "pctile": 21,
+              "value": -1.7
             },
             "framing": {
               "display": "-1.7",
@@ -80975,9 +80975,9 @@
               "value": 0.0
             },
             "bp_frm": {
-              "display": "-2.2",
-              "pctile": 17,
-              "value": -2.2
+              "display": "-1.3",
+              "pctile": 26,
+              "value": -1.3
             },
             "arm_strength": {
               "display": "81.2",
@@ -81006,7 +81006,7 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
@@ -81020,9 +81020,9 @@
               "value": 1.0
             },
             "bp_blk": {
-              "display": "0.1",
-              "pctile": 75,
-              "value": 0.1
+              "display": "0.0",
+              "pctile": 55,
+              "value": 0.0
             },
             "abs_raa": {
               "display": "0.4",
@@ -83260,7 +83260,7 @@
             },
             "drp": {
               "display": "0.3",
-              "pctile": 54,
+              "pctile": 55,
               "value": 0.3
             },
             "bp_cda": {
@@ -83270,7 +83270,7 @@
             },
             "bp_frm": {
               "display": "0.3",
-              "pctile": 55,
+              "pctile": 56,
               "value": 0.3
             },
             "arm_strength": {
@@ -83290,17 +83290,17 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
-              "display": "-0.1",
-              "pctile": 36,
-              "value": -0.1
+              "display": "0.0",
+              "pctile": 53,
+              "value": 0.0
             },
             "bp_blk": {
               "display": "0.0",
-              "pctile": 58,
+              "pctile": 55,
               "value": 0.0
             },
             "abs_raa": {
@@ -83520,14 +83520,14 @@
               "value": 7.1
             },
             "drp": {
-              "display": "4.3",
-              "pctile": 92,
-              "value": 4.3
+              "display": "4.9",
+              "pctile": 93,
+              "value": 4.9
             },
             "bp_cda": {
-              "display": "4.4",
-              "pctile": 92,
-              "value": 4.4
+              "display": "5.0",
+              "pctile": 93,
+              "value": 5.0
             },
             "framing": {
               "display": "4.1",
@@ -83545,9 +83545,9 @@
               "value": 3.0
             },
             "bp_frm": {
-              "display": "3.8",
-              "pctile": 90,
-              "value": 3.8
+              "display": "4.2",
+              "pctile": 92,
+              "value": 4.2
             },
             "arm_strength": {
               "display": "84.5",
@@ -83576,12 +83576,12 @@
             },
             "bp_tr": {
               "display": "0.1",
-              "pctile": 78,
+              "pctile": 82,
               "value": 0.1
             },
             "bp_sr": {
               "display": "0.8",
-              "pctile": 94,
+              "pctile": 93,
               "value": 0.8
             },
             "blocks": {
@@ -83590,9 +83590,9 @@
               "value": -8.0
             },
             "bp_blk": {
-              "display": "-0.4",
-              "pctile": 9,
-              "value": -0.4
+              "display": "-0.3",
+              "pctile": 13,
+              "value": -0.3
             },
             "abs_raa": {
               "display": "1.5",
@@ -85637,14 +85637,14 @@
               "value": 3.2
             },
             "drp": {
-              "display": "-0.2",
-              "pctile": 42,
-              "value": -0.2
+              "display": "0.3",
+              "pctile": 55,
+              "value": 0.3
             },
             "bp_cda": {
-              "display": "-0.1",
-              "pctile": 45,
-              "value": -0.1
+              "display": "0.4",
+              "pctile": 56,
+              "value": 0.4
             },
             "framing": {
               "display": "3.3",
@@ -85662,9 +85662,9 @@
               "value": 0.0
             },
             "bp_frm": {
-              "display": "-1.1",
-              "pctile": 29,
-              "value": -1.1
+              "display": "-0.6",
+              "pctile": 32,
+              "value": -0.6
             },
             "arm_strength": {
               "display": "84.4",
@@ -85693,13 +85693,13 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 67,
+              "pctile": 70,
               "value": 0.0
             },
             "bp_sr": {
-              "display": "1.0",
-              "pctile": 96,
-              "value": 1.0
+              "display": "1.1",
+              "pctile": 97,
+              "value": 1.1
             },
             "blocks": {
               "display": "0.0",
@@ -85707,9 +85707,9 @@
               "value": 0.0
             },
             "bp_blk": {
-              "display": "0.0",
-              "pctile": 58,
-              "value": 0.0
+              "display": "-0.1",
+              "pctile": 35,
+              "value": -0.1
             },
             "abs_raa": {
               "display": "-1.9",
@@ -86615,14 +86615,14 @@
               "value": -2.5
             },
             "drp": {
-              "display": "2.1",
-              "pctile": 78,
-              "value": 2.1
+              "display": "1.5",
+              "pctile": 77,
+              "value": 1.5
             },
             "bp_cda": {
-              "display": "2.0",
+              "display": "1.4",
               "pctile": 76,
-              "value": 2.0
+              "value": 1.4
             },
             "drs_rsz": {
               "display": "2.0",
@@ -86630,9 +86630,9 @@
               "value": 2.0
             },
             "bp_frm": {
-              "display": "2.7",
-              "pctile": 85,
-              "value": 2.7
+              "display": "2.0",
+              "pctile": 82,
+              "value": 2.0
             },
             "arm_strength": {
               "display": "84.3",
@@ -86661,12 +86661,12 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "0.0",
-              "pctile": 55,
+              "pctile": 53,
               "value": 0.0
             },
             "blocks": {
@@ -86675,9 +86675,9 @@
               "value": -5.0
             },
             "bp_blk": {
-              "display": "-0.5",
-              "pctile": 5,
-              "value": -0.5
+              "display": "-0.4",
+              "pctile": 7,
+              "value": -0.4
             },
             "abs_raa": {
               "display": "-1.2",
@@ -87257,14 +87257,14 @@
               "value": 7.2
             },
             "drp": {
-              "display": "3.1",
-              "pctile": 85,
-              "value": 3.1
+              "display": "2.8",
+              "pctile": 84,
+              "value": 2.8
             },
             "bp_cda": {
-              "display": "3.2",
-              "pctile": 85,
-              "value": 3.2
+              "display": "2.8",
+              "pctile": 84,
+              "value": 2.8
             },
             "drs_rsz": {
               "display": "2.0",
@@ -87272,9 +87272,9 @@
               "value": 2.0
             },
             "bp_frm": {
-              "display": "2.6",
+              "display": "2.2",
               "pctile": 84,
-              "value": 2.6
+              "value": 2.2
             },
             "arm_strength": {
               "display": "83.8",
@@ -87312,9 +87312,9 @@
               "value": 4.0
             },
             "bp_blk": {
-              "display": "0.2",
-              "pctile": 82,
-              "value": 0.2
+              "display": "0.1",
+              "pctile": 74,
+              "value": 0.1
             },
             "abs_raa": {
               "display": "0.7",
@@ -87979,12 +87979,12 @@
             },
             "drp": {
               "display": "-0.8",
-              "pctile": 31,
+              "pctile": 29,
               "value": -0.8
             },
             "bp_cda": {
               "display": "-0.8",
-              "pctile": 31,
+              "pctile": 29,
               "value": -0.8
             },
             "bp_frm": {
@@ -88009,17 +88009,17 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "-0.2",
-              "pctile": 22,
+              "pctile": 24,
               "value": -0.2
             },
             "bp_blk": {
               "display": "0.0",
-              "pctile": 58,
+              "pctile": 55,
               "value": 0.0
             },
             "abs_raa": {
@@ -88267,14 +88267,14 @@
               "value": -1.6
             },
             "drp": {
-              "display": "-1.0",
-              "pctile": 27,
-              "value": -1.0
+              "display": "-1.1",
+              "pctile": 26,
+              "value": -1.1
             },
             "bp_cda": {
-              "display": "-1.0",
-              "pctile": 27,
-              "value": -1.0
+              "display": "-1.1",
+              "pctile": 26,
+              "value": -1.1
             },
             "drs_rsz": {
               "display": "-1.0",
@@ -88282,9 +88282,9 @@
               "value": -1.0
             },
             "bp_frm": {
-              "display": "-1.3",
-              "pctile": 27,
-              "value": -1.3
+              "display": "-1.4",
+              "pctile": 25,
+              "value": -1.4
             },
             "arm_strength": {
               "display": "89.0",
@@ -88313,12 +88313,12 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "0.4",
-              "pctile": 86,
+              "pctile": 87,
               "value": 0.4
             },
             "blocks": {
@@ -88328,7 +88328,7 @@
             },
             "bp_blk": {
               "display": "-0.1",
-              "pctile": 38,
+              "pctile": 35,
               "value": -0.1
             },
             "abs_raa": {
@@ -88663,12 +88663,12 @@
             },
             "drp": {
               "display": "0.6",
-              "pctile": 63,
+              "pctile": 62,
               "value": 0.6
             },
             "bp_cda": {
               "display": "0.7",
-              "pctile": 65,
+              "pctile": 64,
               "value": 0.7
             },
             "framing": {
@@ -88687,9 +88687,9 @@
               "value": -1.0
             },
             "bp_frm": {
-              "display": "1.6",
-              "pctile": 77,
-              "value": 1.6
+              "display": "1.4",
+              "pctile": 76,
+              "value": 1.4
             },
             "arm_strength": {
               "display": "82.3",
@@ -88718,12 +88718,12 @@
             },
             "bp_tr": {
               "display": "0.1",
-              "pctile": 86,
+              "pctile": 87,
               "value": 0.1
             },
             "bp_sr": {
               "display": "-0.9",
-              "pctile": 4,
+              "pctile": 3,
               "value": -0.9
             },
             "blocks": {
@@ -88732,9 +88732,9 @@
               "value": 0.0
             },
             "bp_blk": {
-              "display": "-0.1",
-              "pctile": 38,
-              "value": -0.1
+              "display": "0.1",
+              "pctile": 74,
+              "value": 0.1
             },
             "abs_raa": {
               "display": "2.8",
@@ -90585,14 +90585,14 @@
               "value": -5.8
             },
             "drp": {
-              "display": "-1.9",
-              "pctile": 20,
-              "value": -1.9
+              "display": "-2.0",
+              "pctile": 17,
+              "value": -2.0
             },
             "bp_cda": {
-              "display": "-1.9",
-              "pctile": 21,
-              "value": -1.9
+              "display": "-2.0",
+              "pctile": 18,
+              "value": -2.0
             },
             "framing": {
               "display": "-6.5",
@@ -90605,9 +90605,9 @@
               "value": 42.3
             },
             "bp_frm": {
-              "display": "-1.7",
-              "pctile": 23,
-              "value": -1.7
+              "display": "-1.9",
+              "pctile": 19,
+              "value": -1.9
             },
             "arm_strength": {
               "display": "80.8",
@@ -90631,13 +90631,13 @@
             },
             "bp_tr": {
               "display": "0.1",
-              "pctile": 75,
+              "pctile": 79,
               "value": 0.1
             },
             "bp_sr": {
-              "display": "0.1",
-              "pctile": 67,
-              "value": 0.1
+              "display": "0.2",
+              "pctile": 75,
+              "value": 0.2
             },
             "blocks": {
               "display": "-4.0",
@@ -90645,9 +90645,9 @@
               "value": -4.0
             },
             "bp_blk": {
-              "display": "-0.3",
-              "pctile": 16,
-              "value": -0.3
+              "display": "-0.2",
+              "pctile": 22,
+              "value": -0.2
             },
             "abs_raa": {
               "display": "0.8",
@@ -91682,9 +91682,9 @@
             "value": -8.8
           },
           "drp": {
-            "display": "-1.9",
-            "pctile": 20,
-            "value": -1.9
+            "display": "-2.0",
+            "pctile": 17,
+            "value": -2.0
           },
           "frv_abs": {
             "display": "0.8",
@@ -91719,12 +91719,12 @@
             },
             "drp": {
               "display": "0.0",
-              "pctile": 50,
+              "pctile": 45,
               "value": 0.0
             },
             "bp_cda": {
               "display": "0.0",
-              "pctile": 49,
+              "pctile": 46,
               "value": 0.0
             },
             "drs_rsz": {
@@ -91733,9 +91733,9 @@
               "value": 0.0
             },
             "bp_frm": {
-              "display": "-0.1",
-              "pctile": 45,
-              "value": -0.1
+              "display": "0.0",
+              "pctile": 50,
+              "value": 0.0
             },
             "drs_rsb": {
               "display": "0.0",
@@ -91749,17 +91749,17 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 61,
+              "pctile": 63,
               "value": 0.0
             },
             "bp_sr": {
               "display": "0.0",
-              "pctile": 55,
+              "pctile": 53,
               "value": 0.0
             },
             "bp_blk": {
               "display": "0.0",
-              "pctile": 58,
+              "pctile": 55,
               "value": 0.0
             },
             "abs_raa": {
@@ -91875,14 +91875,14 @@
               "value": -5.3
             },
             "drp": {
-              "display": "-3.1",
-              "pctile": 14,
-              "value": -3.1
+              "display": "-2.0",
+              "pctile": 17,
+              "value": -2.0
             },
             "bp_cda": {
-              "display": "-3.1",
-              "pctile": 14,
-              "value": -3.1
+              "display": "-1.9",
+              "pctile": 19,
+              "value": -1.9
             },
             "framing": {
               "display": "-5.8",
@@ -91895,9 +91895,9 @@
               "value": 44.1
             },
             "bp_frm": {
-              "display": "-4.1",
-              "pctile": 8,
-              "value": -4.1
+              "display": "-3.0",
+              "pctile": 11,
+              "value": -3.0
             },
             "arm_strength": {
               "display": "87.8",
@@ -91921,13 +91921,13 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 67,
+              "pctile": 63,
               "value": 0.0
             },
             "bp_sr": {
-              "display": "0.3",
-              "pctile": 79,
-              "value": 0.3
+              "display": "0.4",
+              "pctile": 87,
+              "value": 0.4
             },
             "blocks": {
               "display": "4.0",
@@ -91935,9 +91935,9 @@
               "value": 4.0
             },
             "bp_blk": {
-              "display": "-0.1",
-              "pctile": 38,
-              "value": -0.1
+              "display": "0.0",
+              "pctile": 55,
+              "value": 0.0
             },
             "abs_raa": {
               "display": "-1.9",
@@ -92843,14 +92843,14 @@
               "value": 1.9
             },
             "drp": {
-              "display": "0.9",
+              "display": "0.8",
               "pctile": 69,
-              "value": 0.9
+              "value": 0.8
             },
             "bp_cda": {
-              "display": "0.9",
-              "pctile": 69,
-              "value": 0.9
+              "display": "0.8",
+              "pctile": 68,
+              "value": 0.8
             },
             "drs_rsz": {
               "display": "1.0",
@@ -92858,9 +92858,9 @@
               "value": 1.0
             },
             "bp_frm": {
-              "display": "0.8",
-              "pctile": 67,
-              "value": 0.8
+              "display": "0.7",
+              "pctile": 66,
+              "value": 0.7
             },
             "arm_strength": {
               "display": "76.6",
@@ -92884,7 +92884,7 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
@@ -92894,7 +92894,7 @@
             },
             "bp_blk": {
               "display": "0.0",
-              "pctile": 58,
+              "pctile": 55,
               "value": 0.0
             },
             "abs_raa": {
@@ -93254,14 +93254,14 @@
               "value": -1.7
             },
             "drp": {
-              "display": "1.6",
-              "pctile": 75,
-              "value": 1.6
+              "display": "1.5",
+              "pctile": 77,
+              "value": 1.5
             },
             "bp_cda": {
-              "display": "1.6",
-              "pctile": 75,
-              "value": 1.6
+              "display": "1.5",
+              "pctile": 77,
+              "value": 1.5
             },
             "drs_rsz": {
               "display": "-1.0",
@@ -93270,7 +93270,7 @@
             },
             "bp_frm": {
               "display": "1.5",
-              "pctile": 76,
+              "pctile": 78,
               "value": 1.5
             },
             "arm_strength": {
@@ -93300,7 +93300,7 @@
             },
             "bp_sr": {
               "display": "-0.1",
-              "pctile": 36,
+              "pctile": 37,
               "value": -0.1
             },
             "blocks": {
@@ -93310,7 +93310,7 @@
             },
             "bp_blk": {
               "display": "0.1",
-              "pctile": 75,
+              "pctile": 74,
               "value": 0.1
             },
             "abs_raa": {
@@ -94112,14 +94112,14 @@
               "value": 1.6
             },
             "drp": {
-              "display": "0.6",
-              "pctile": 63,
-              "value": 0.6
+              "display": "0.5",
+              "pctile": 58,
+              "value": 0.5
             },
             "bp_cda": {
-              "display": "0.6",
-              "pctile": 62,
-              "value": 0.6
+              "display": "0.5",
+              "pctile": 59,
+              "value": 0.5
             },
             "drs_rsz": {
               "display": "0.0",
@@ -94127,9 +94127,9 @@
               "value": 0.0
             },
             "bp_frm": {
-              "display": "0.6",
-              "pctile": 64,
-              "value": 0.6
+              "display": "0.5",
+              "pctile": 58,
+              "value": 0.5
             },
             "arm_strength": {
               "display": "83.5",
@@ -94153,18 +94153,18 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "-0.1",
-              "pctile": 36,
+              "pctile": 37,
               "value": -0.1
             },
             "bp_blk": {
-              "display": "0.0",
-              "pctile": 58,
-              "value": 0.0
+              "display": "0.1",
+              "pctile": 74,
+              "value": 0.1
             },
             "abs_raa": {
               "display": "0.0",
@@ -94604,14 +94604,14 @@
               "value": -3.8
             },
             "drp": {
-              "display": "-5.4",
-              "pctile": 3,
-              "value": -5.4
+              "display": "-5.0",
+              "pctile": 5,
+              "value": -5.0
             },
             "bp_cda": {
-              "display": "-5.4",
-              "pctile": 3,
-              "value": -5.4
+              "display": "-5.0",
+              "pctile": 4,
+              "value": -5.0
             },
             "framing": {
               "display": "-4.4",
@@ -94629,9 +94629,9 @@
               "value": -5.0
             },
             "bp_frm": {
-              "display": "-6.7",
+              "display": "-6.2",
               "pctile": 2,
-              "value": -6.7
+              "value": -6.2
             },
             "arm_strength": {
               "display": "87.4",
@@ -94660,13 +94660,13 @@
             },
             "bp_tr": {
               "display": "0.1",
-              "pctile": 82,
+              "pctile": 77,
               "value": 0.1
             },
             "bp_sr": {
-              "display": "0.7",
-              "pctile": 92,
-              "value": 0.7
+              "display": "0.6",
+              "pctile": 91,
+              "value": 0.6
             },
             "blocks": {
               "display": "-3.0",
@@ -94675,7 +94675,7 @@
             },
             "bp_blk": {
               "display": "0.2",
-              "pctile": 82,
+              "pctile": 83,
               "value": 0.2
             },
             "abs_raa": {
@@ -96513,17 +96513,17 @@
             },
             "drp": {
               "display": "-2.0",
-              "pctile": 18,
+              "pctile": 17,
               "value": -2.0
             },
             "bp_cda": {
               "display": "-2.0",
-              "pctile": 19,
+              "pctile": 18,
               "value": -2.0
             },
             "bp_frm": {
               "display": "-2.2",
-              "pctile": 17,
+              "pctile": 15,
               "value": -2.2
             },
             "arm_strength": {
@@ -96548,12 +96548,12 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "-0.1",
-              "pctile": 36,
+              "pctile": 37,
               "value": -0.1
             },
             "blocks": {
@@ -96563,7 +96563,7 @@
             },
             "bp_blk": {
               "display": "-0.1",
-              "pctile": 38,
+              "pctile": 35,
               "value": -0.1
             },
             "abs_raa": {
@@ -97062,14 +97062,14 @@
               "value": 8.3
             },
             "drp": {
-              "display": "3.9",
+              "display": "3.5",
               "pctile": 89,
-              "value": 3.9
+              "value": 3.5
             },
             "bp_cda": {
-              "display": "3.9",
+              "display": "3.5",
               "pctile": 89,
-              "value": 3.9
+              "value": 3.5
             },
             "framing": {
               "display": "5.7",
@@ -97087,9 +97087,9 @@
               "value": 3.0
             },
             "bp_frm": {
-              "display": "3.6",
-              "pctile": 88,
-              "value": 3.6
+              "display": "3.1",
+              "pctile": 87,
+              "value": 3.1
             },
             "arm_strength": {
               "display": "77.0",
@@ -97118,12 +97118,12 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "0.4",
-              "pctile": 86,
+              "pctile": 87,
               "value": 0.4
             },
             "blocks": {
@@ -97132,9 +97132,9 @@
               "value": -1.0
             },
             "bp_blk": {
-              "display": "0.0",
-              "pctile": 58,
-              "value": 0.0
+              "display": "0.1",
+              "pctile": 74,
+              "value": 0.1
             },
             "abs_raa": {
               "display": "0.7",
@@ -98050,14 +98050,14 @@
               "value": -8.2
             },
             "drp": {
-              "display": "-4.5",
-              "pctile": 7,
-              "value": -4.5
+              "display": "-5.9",
+              "pctile": 2,
+              "value": -5.9
             },
             "bp_cda": {
-              "display": "-4.4",
-              "pctile": 7,
-              "value": -4.4
+              "display": "-5.8",
+              "pctile": 3,
+              "value": -5.8
             },
             "framing": {
               "display": "-9.5",
@@ -98075,9 +98075,9 @@
               "value": -9.0
             },
             "bp_frm": {
-              "display": "-4.0",
-              "pctile": 9,
-              "value": -4.0
+              "display": "-5.2",
+              "pctile": 5,
+              "value": -5.2
             },
             "arm_strength": {
               "display": "82.0",
@@ -98106,12 +98106,12 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 67,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "-0.8",
-              "pctile": 7,
+              "pctile": 6,
               "value": -0.8
             },
             "blocks": {
@@ -98120,9 +98120,9 @@
               "value": 12.0
             },
             "bp_blk": {
-              "display": "0.4",
+              "display": "0.3",
               "pctile": 87,
-              "value": 0.4
+              "value": 0.3
             },
             "abs_raa": {
               "display": "0.4",
@@ -100314,14 +100314,14 @@
               "value": 2.1
             },
             "drp": {
-              "display": "3.9",
-              "pctile": 89,
-              "value": 3.9
+              "display": "4.2",
+              "pctile": 92,
+              "value": 4.2
             },
             "bp_cda": {
-              "display": "4.0",
-              "pctile": 90,
-              "value": 4.0
+              "display": "4.3",
+              "pctile": 92,
+              "value": 4.3
             },
             "framing": {
               "display": "2.9",
@@ -100339,9 +100339,9 @@
               "value": 4.0
             },
             "bp_frm": {
-              "display": "4.3",
-              "pctile": 92,
-              "value": 4.3
+              "display": "4.5",
+              "pctile": 94,
+              "value": 4.5
             },
             "arm_strength": {
               "display": "79.2",
@@ -100370,12 +100370,12 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "-0.9",
-              "pctile": 4,
+              "pctile": 3,
               "value": -0.9
             },
             "blocks": {
@@ -100385,7 +100385,7 @@
             },
             "bp_blk": {
               "display": "0.7",
-              "pctile": 95,
+              "pctile": 96,
               "value": 0.7
             },
             "abs_raa": {
@@ -102275,14 +102275,14 @@
               "value": -2.3
             },
             "drp": {
-              "display": "0.8",
-              "pctile": 67,
-              "value": 0.8
+              "display": "0.6",
+              "pctile": 62,
+              "value": 0.6
             },
             "bp_cda": {
-              "display": "0.7",
-              "pctile": 65,
-              "value": 0.7
+              "display": "0.5",
+              "pctile": 59,
+              "value": 0.5
             },
             "framing": {
               "display": "-1.2",
@@ -102300,9 +102300,9 @@
               "value": 2.0
             },
             "bp_frm": {
-              "display": "0.8",
-              "pctile": 67,
-              "value": 0.8
+              "display": "0.7",
+              "pctile": 66,
+              "value": 0.7
             },
             "arm_strength": {
               "display": "82.1",
@@ -102331,13 +102331,13 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
-              "display": "-0.1",
-              "pctile": 36,
-              "value": -0.1
+              "display": "-0.2",
+              "pctile": 24,
+              "value": -0.2
             },
             "blocks": {
               "display": "3.0",
@@ -102346,7 +102346,7 @@
             },
             "bp_blk": {
               "display": "0.2",
-              "pctile": 82,
+              "pctile": 83,
               "value": 0.2
             },
             "abs_raa": {
@@ -103250,13 +103250,13 @@
               "value": -2.3
             },
             "drp": {
-              "display": "-0.2",
-              "pctile": 42,
-              "value": -0.2
+              "display": "-0.3",
+              "pctile": 40,
+              "value": -0.3
             },
             "bp_cda": {
               "display": "-0.1",
-              "pctile": 45,
+              "pctile": 43,
               "value": -0.1
             },
             "framing": {
@@ -103275,9 +103275,9 @@
               "value": -1.0
             },
             "bp_frm": {
-              "display": "-0.4",
-              "pctile": 38,
-              "value": -0.4
+              "display": "-0.6",
+              "pctile": 32,
+              "value": -0.6
             },
             "arm_strength": {
               "display": "81.7",
@@ -103306,12 +103306,12 @@
             },
             "bp_tr": {
               "display": "0.4",
-              "pctile": 96,
+              "pctile": 97,
               "value": 0.4
             },
             "bp_sr": {
               "display": "0.6",
-              "pctile": 90,
+              "pctile": 91,
               "value": 0.6
             },
             "blocks": {
@@ -103321,7 +103321,7 @@
             },
             "bp_blk": {
               "display": "-0.6",
-              "pctile": 4,
+              "pctile": 3,
               "value": -0.6
             },
             "abs_raa": {
@@ -105835,9 +105835,9 @@
           "innings": 1065.1,
           "categories": {
             "frv": {
-              "display": "1.5",
+              "display": "1.6",
               "pctile": 54,
-              "value": 1.5
+              "value": 1.6
             },
             "drp": {
               "display": "-0.6",
@@ -106039,14 +106039,14 @@
               "value": -5.1
             },
             "drp": {
-              "display": "-6.5",
+              "display": "-5.9",
               "pctile": 2,
-              "value": -6.5
+              "value": -5.9
             },
             "bp_cda": {
-              "display": "-6.5",
+              "display": "-5.9",
               "pctile": 2,
-              "value": -6.5
+              "value": -5.9
             },
             "framing": {
               "display": "-4.1",
@@ -106059,9 +106059,9 @@
               "value": 43.6
             },
             "bp_frm": {
-              "display": "-6.2",
+              "display": "-5.6",
               "pctile": 3,
-              "value": -6.2
+              "value": -5.6
             },
             "arm_strength": {
               "display": "85.7",
@@ -106085,12 +106085,12 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "0.0",
-              "pctile": 55,
+              "pctile": 53,
               "value": 0.0
             },
             "blocks": {
@@ -106100,7 +106100,7 @@
             },
             "bp_blk": {
               "display": "-0.3",
-              "pctile": 16,
+              "pctile": 13,
               "value": -0.3
             },
             "abs_raa": {
@@ -107530,18 +107530,18 @@
               "value": -1.8
             },
             "drp": {
-              "display": "-0.1",
-              "pctile": 46,
-              "value": -0.1
+              "display": "0.0",
+              "pctile": 45,
+              "value": 0.0
             },
             "bp_cda": {
-              "display": "-0.1",
-              "pctile": 45,
-              "value": -0.1
+              "display": "0.0",
+              "pctile": 46,
+              "value": 0.0
             },
             "bp_frm": {
               "display": "-0.1",
-              "pctile": 45,
+              "pctile": 46,
               "value": -0.1
             },
             "arm_strength": {
@@ -107561,17 +107561,17 @@
             },
             "bp_tr": {
               "display": "0.0",
-              "pctile": 29,
+              "pctile": 30,
               "value": 0.0
             },
             "bp_sr": {
               "display": "0.0",
-              "pctile": 55,
+              "pctile": 53,
               "value": 0.0
             },
             "bp_blk": {
               "display": "0.0",
-              "pctile": 58,
+              "pctile": 55,
               "value": 0.0
             },
             "abs_raa": {
@@ -108310,6 +108310,6 @@
       "FanGraphs",
       "BP"
     ],
-    "generated_at": "2026-12-21 14:02:24 UTC"
+    "generated_at": "2026-12-22 14:02:03 UTC"
   }
 }
