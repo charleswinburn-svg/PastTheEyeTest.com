@@ -257,7 +257,7 @@
     {
       "player_id": 571510,
       "name": "Matthew Boyd",
-      "team": "TB",
+      "team": "CHC",
       "ip": 124.4,
       "gs": 22,
       "g": 22,
@@ -2777,7 +2777,7 @@
     {
       "player_id": 605488,
       "name": "Jeffrey Springs",
-      "team": "TB",
+      "team": "ATH",
       "ip": 142.0,
       "gs": 29,
       "g": 29,
@@ -7527,6 +7527,6 @@
     "min_ip": 20,
     "role_method": "starter_pct_gt_50",
     "total_pitches_analyzed": 716792,
-    "generated_at": "2026-12-22 15:08:47 UTC"
+    "generated_at": "2026-12-23 15:08:18 UTC"
   }
 }

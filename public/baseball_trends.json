@@ -140,26 +140,6 @@
         "BB%": 9.9
       }
     ],
-    "Gunnar Henderson": [
-      {
-        "season": 2026,
-        "xSLG": 0.401,
-        "xwOBACON": 0.369,
-        "Avg Exit Velocity": 89.2,
-        "90th % EV": 105.1,
-        "Barrel %": 7.7,
-        "Blasts/Contact": 0.1456,
-        "LA+SwtSpt%": 32.6,
-        "Avg Bat Speed": 74.1321,
-        "Fast Swing %": 0.4156,
-        "Avg Swing Length": 7.321,
-        "Chase %": 30.4,
-        "K%": 22.2,
-        "Z-Contact%": 85.6,
-        "Whiff %": 23.3,
-        "BB%": 9.5
-      }
-    ],
     "Junior Caminero": [
       {
         "season": 2026,
@@ -178,6 +158,26 @@
         "Z-Contact%": 84.5,
         "Whiff %": 24.1,
         "BB%": 11.3
+      }
+    ],
+    "Gunnar Henderson": [
+      {
+        "season": 2026,
+        "xSLG": 0.401,
+        "xwOBACON": 0.369,
+        "Avg Exit Velocity": 89.2,
+        "90th % EV": 105.1,
+        "Barrel %": 7.7,
+        "Blasts/Contact": 0.1456,
+        "LA+SwtSpt%": 32.6,
+        "Avg Bat Speed": 74.1321,
+        "Fast Swing %": 0.4156,
+        "Avg Swing Length": 7.321,
+        "Chase %": 30.4,
+        "K%": 22.2,
+        "Z-Contact%": 85.6,
+        "Whiff %": 23.3,
+        "BB%": 9.5
       }
     ],
     "Alex Bregman": [
@@ -560,26 +560,6 @@
         "BB%": 10.9
       }
     ],
-    "Randy Arozarena": [
-      {
-        "season": 2026,
-        "xSLG": 0.419,
-        "xwOBACON": 0.388,
-        "Avg Exit Velocity": 90.8,
-        "90th % EV": 104.4,
-        "Barrel %": 8.1,
-        "Blasts/Contact": 0.1473,
-        "LA+SwtSpt%": 36.0,
-        "Avg Bat Speed": 70.8665,
-        "Fast Swing %": 0.2224,
-        "Avg Swing Length": 7.2093,
-        "Chase %": 30.7,
-        "K%": 21.6,
-        "Z-Contact%": 76.6,
-        "Whiff %": 26.3,
-        "BB%": 10.1
-      }
-    ],
     "Alec Burleson": [
       {
         "season": 2026,
@@ -598,6 +578,26 @@
         "Z-Contact%": 83.4,
         "Whiff %": 22.5,
         "BB%": 8.2
+      }
+    ],
+    "Randy Arozarena": [
+      {
+        "season": 2026,
+        "xSLG": 0.419,
+        "xwOBACON": 0.388,
+        "Avg Exit Velocity": 90.8,
+        "90th % EV": 104.4,
+        "Barrel %": 8.1,
+        "Blasts/Contact": 0.1473,
+        "LA+SwtSpt%": 36.0,
+        "Avg Bat Speed": 70.8665,
+        "Fast Swing %": 0.2224,
+        "Avg Swing Length": 7.2093,
+        "Chase %": 30.7,
+        "K%": 21.6,
+        "Z-Contact%": 76.6,
+        "Whiff %": 26.3,
+        "BB%": 10.1
       }
     ],
     "Jonathan Aranda": [
@@ -620,26 +620,6 @@
         "BB%": 10.3
       }
     ],
-    "Jordan Walker": [
-      {
-        "season": 2026,
-        "xSLG": 0.462,
-        "xwOBACON": 0.431,
-        "Avg Exit Velocity": 92.6,
-        "90th % EV": 110.4,
-        "Barrel %": 13.2,
-        "Blasts/Contact": 0.2166,
-        "LA+SwtSpt%": 32.3,
-        "Avg Bat Speed": 79.2622,
-        "Fast Swing %": 0.8545,
-        "Avg Swing Length": 8.3365,
-        "Chase %": 35.9,
-        "K%": 26.1,
-        "Z-Contact%": 78.7,
-        "Whiff %": 32.3,
-        "BB%": 7.5
-      }
-    ],
     "Ben Rice": [
       {
         "season": 2026,
@@ -658,6 +638,26 @@
         "Z-Contact%": 83.6,
         "Whiff %": 25.4,
         "BB%": 12.7
+      }
+    ],
+    "Jordan Walker": [
+      {
+        "season": 2026,
+        "xSLG": 0.462,
+        "xwOBACON": 0.431,
+        "Avg Exit Velocity": 92.6,
+        "90th % EV": 110.4,
+        "Barrel %": 13.2,
+        "Blasts/Contact": 0.2166,
+        "LA+SwtSpt%": 32.3,
+        "Avg Bat Speed": 79.2622,
+        "Fast Swing %": 0.8545,
+        "Avg Swing Length": 8.3365,
+        "Chase %": 35.9,
+        "K%": 26.1,
+        "Z-Contact%": 78.7,
+        "Whiff %": 32.3,
+        "BB%": 7.5
       }
     ],
     "Jackson Merrill": [
@@ -1000,6 +1000,26 @@
         "BB%": 13.3
       }
     ],
+    "Elly De La Cruz": [
+      {
+        "season": 2026,
+        "xSLG": 0.506,
+        "xwOBACON": 0.489,
+        "Avg Exit Velocity": 94.7,
+        "90th % EV": 110.2,
+        "Barrel %": 16.3,
+        "Blasts/Contact": 0.2302,
+        "LA+SwtSpt%": 36.2,
+        "Avg Bat Speed": 76.1954,
+        "Fast Swing %": 0.6114,
+        "Avg Swing Length": 7.1808,
+        "Chase %": 25.1,
+        "K%": 27.5,
+        "Z-Contact%": 79.7,
+        "Whiff %": 28.1,
+        "BB%": 11.3
+      }
+    ],
     "Kazuma Okamoto": [
       {
         "season": 2026,
@@ -1040,26 +1060,6 @@
         "BB%": 12.7
       }
     ],
-    "Elly De La Cruz": [
-      {
-        "season": 2026,
-        "xSLG": 0.506,
-        "xwOBACON": 0.489,
-        "Avg Exit Velocity": 94.7,
-        "90th % EV": 110.2,
-        "Barrel %": 16.3,
-        "Blasts/Contact": 0.2302,
-        "LA+SwtSpt%": 36.2,
-        "Avg Bat Speed": 76.1954,
-        "Fast Swing %": 0.6114,
-        "Avg Swing Length": 7.1808,
-        "Chase %": 25.1,
-        "K%": 27.5,
-        "Z-Contact%": 79.7,
-        "Whiff %": 28.1,
-        "BB%": 11.3
-      }
-    ],
     "Christian Walker": [
       {
         "season": 2026,
@@ -1080,26 +1080,6 @@
         "BB%": 8.0
       }
     ],
-    "Seiya Suzuki": [
-      {
-        "season": 2026,
-        "xSLG": 0.427,
-        "xwOBACON": 0.398,
-        "Avg Exit Velocity": 88.6,
-        "90th % EV": 106.1,
-        "Barrel %": 10.7,
-        "Blasts/Contact": 0.1421,
-        "LA+SwtSpt%": 36.9,
-        "Avg Bat Speed": 73.3036,
-        "Fast Swing %": 0.3635,
-        "Avg Swing Length": 7.2185,
-        "Chase %": 22.5,
-        "K%": 24.4,
-        "Z-Contact%": 86.1,
-        "Whiff %": 23.5,
-        "BB%": 12.8
-      }
-    ],
     "Mike Trout": [
       {
         "season": 2026,
@@ -1118,6 +1098,26 @@
         "Z-Contact%": 84.2,
         "Whiff %": 25.6,
         "BB%": 16.9
+      }
+    ],
+    "Seiya Suzuki": [
+      {
+        "season": 2026,
+        "xSLG": 0.427,
+        "xwOBACON": 0.398,
+        "Avg Exit Velocity": 88.6,
+        "90th % EV": 106.1,
+        "Barrel %": 10.7,
+        "Blasts/Contact": 0.1421,
+        "LA+SwtSpt%": 36.9,
+        "Avg Bat Speed": 73.3036,
+        "Fast Swing %": 0.3635,
+        "Avg Swing Length": 7.2185,
+        "Chase %": 22.5,
+        "K%": 24.4,
+        "Z-Contact%": 86.1,
+        "Whiff %": 23.5,
+        "BB%": 12.8
       }
     ],
     "Rafael Devers": [
@@ -1160,26 +1160,6 @@
         "BB%": 10.6
       }
     ],
-    "Brooks Lee": [
-      {
-        "season": 2026,
-        "xSLG": 0.358,
-        "xwOBACON": 0.305,
-        "Avg Exit Velocity": 88.1,
-        "90th % EV": 101.6,
-        "Barrel %": 4.5,
-        "Blasts/Contact": 0.1041,
-        "LA+SwtSpt%": 32.2,
-        "Avg Bat Speed": 70.1813,
-        "Fast Swing %": 0.0822,
-        "Avg Swing Length": 7.017,
-        "Chase %": 35.0,
-        "K%": 16.2,
-        "Z-Contact%": 89.5,
-        "Whiff %": 20.8,
-        "BB%": 5.9
-      }
-    ],
     "Josh Bell": [
       {
         "season": 2026,
@@ -1218,6 +1198,26 @@
         "Z-Contact%": 91.5,
         "Whiff %": 18.8,
         "BB%": 11.4
+      }
+    ],
+    "Brooks Lee": [
+      {
+        "season": 2026,
+        "xSLG": 0.358,
+        "xwOBACON": 0.305,
+        "Avg Exit Velocity": 88.1,
+        "90th % EV": 101.6,
+        "Barrel %": 4.5,
+        "Blasts/Contact": 0.1041,
+        "LA+SwtSpt%": 32.2,
+        "Avg Bat Speed": 70.1813,
+        "Fast Swing %": 0.0822,
+        "Avg Swing Length": 7.017,
+        "Chase %": 35.0,
+        "K%": 16.2,
+        "Z-Contact%": 89.5,
+        "Whiff %": 20.8,
+        "BB%": 5.9
       }
     ],
     "Austin Riley": [
@@ -1260,26 +1260,6 @@
         "BB%": 7.6
       }
     ],
-    "Kyle Tucker": [
-      {
-        "season": 2026,
-        "xSLG": 0.393,
-        "xwOBACON": 0.343,
-        "Avg Exit Velocity": 88.5,
-        "90th % EV": null,
-        "Barrel %": 6.4,
-        "Blasts/Contact": 0.1,
-        "LA+SwtSpt%": 34.2,
-        "Avg Bat Speed": 71.3963,
-        "Fast Swing %": 0.193,
-        "Avg Swing Length": 7.308,
-        "Chase %": 23.9,
-        "K%": 16.7,
-        "Z-Contact%": 86.0,
-        "Whiff %": 20.8,
-        "BB%": 12.4
-      }
-    ],
     "Salvador Perez": [
       {
         "season": 2026,
@@ -1298,6 +1278,26 @@
         "Z-Contact%": 86.2,
         "Whiff %": 25.0,
         "BB%": 4.0
+      }
+    ],
+    "Kyle Tucker": [
+      {
+        "season": 2026,
+        "xSLG": 0.393,
+        "xwOBACON": 0.343,
+        "Avg Exit Velocity": 88.5,
+        "90th % EV": null,
+        "Barrel %": 6.4,
+        "Blasts/Contact": 0.1,
+        "LA+SwtSpt%": 34.2,
+        "Avg Bat Speed": 71.3963,
+        "Fast Swing %": 0.193,
+        "Avg Swing Length": 7.308,
+        "Chase %": 23.9,
+        "K%": 16.7,
+        "Z-Contact%": 86.0,
+        "Whiff %": 20.8,
+        "BB%": 12.4
       }
     ],
     "Ketel Marte": [
@@ -1340,26 +1340,6 @@
         "BB%": 16.4
       }
     ],
-    "Ernie Clement": [
-      {
-        "season": 2026,
-        "xSLG": 0.319,
-        "xwOBACON": 0.266,
-        "Avg Exit Velocity": 84.2,
-        "90th % EV": null,
-        "Barrel %": 2.0,
-        "Blasts/Contact": 0.0525,
-        "LA+SwtSpt%": 31.5,
-        "Avg Bat Speed": 67.3034,
-        "Fast Swing %": 0.0282,
-        "Avg Swing Length": 7.1077,
-        "Chase %": 44.4,
-        "K%": 9.3,
-        "Z-Contact%": 90.6,
-        "Whiff %": 15.1,
-        "BB%": 3.5
-      }
-    ],
     "Michael Harris II": [
       {
         "season": 2026,
@@ -1378,6 +1358,26 @@
         "Z-Contact%": 88.8,
         "Whiff %": 24.6,
         "BB%": 3.7
+      }
+    ],
+    "Ernie Clement": [
+      {
+        "season": 2026,
+        "xSLG": 0.319,
+        "xwOBACON": 0.266,
+        "Avg Exit Velocity": 84.2,
+        "90th % EV": null,
+        "Barrel %": 2.0,
+        "Blasts/Contact": 0.0525,
+        "LA+SwtSpt%": 31.5,
+        "Avg Bat Speed": 67.3034,
+        "Fast Swing %": 0.0282,
+        "Avg Swing Length": 7.1077,
+        "Chase %": 44.4,
+        "K%": 9.3,
+        "Z-Contact%": 90.6,
+        "Whiff %": 15.1,
+        "BB%": 3.5
       }
     ],
     "Jake Burger": [
@@ -1420,26 +1420,6 @@
         "BB%": 9.5
       }
     ],
-    "Mauricio Dub\u00f3n": [
-      {
-        "season": 2026,
-        "xSLG": 0.375,
-        "xwOBACON": 0.317,
-        "Avg Exit Velocity": 86.5,
-        "90th % EV": 100.6,
-        "Barrel %": 4.0,
-        "Blasts/Contact": 0.0797,
-        "LA+SwtSpt%": 36.5,
-        "Avg Bat Speed": 69.1182,
-        "Fast Swing %": 0.0466,
-        "Avg Swing Length": 7.6466,
-        "Chase %": 37.7,
-        "K%": 11.8,
-        "Z-Contact%": 89.9,
-        "Whiff %": 15.3,
-        "BB%": 5.7
-      }
-    ],
     "JJ Wetherholt": [
       {
         "season": 2026,
@@ -1458,6 +1438,26 @@
         "Z-Contact%": 85.4,
         "Whiff %": 20.2,
         "BB%": 10.3
+      }
+    ],
+    "Mauricio Dub\u00f3n": [
+      {
+        "season": 2026,
+        "xSLG": 0.375,
+        "xwOBACON": 0.317,
+        "Avg Exit Velocity": 86.5,
+        "90th % EV": 100.6,
+        "Barrel %": 4.0,
+        "Blasts/Contact": 0.0797,
+        "LA+SwtSpt%": 36.5,
+        "Avg Bat Speed": 69.1182,
+        "Fast Swing %": 0.0466,
+        "Avg Swing Length": 7.6466,
+        "Chase %": 37.7,
+        "K%": 11.8,
+        "Z-Contact%": 89.9,
+        "Whiff %": 15.3,
+        "BB%": 5.7
       }
     ],
     "Shohei Ohtani": [
@@ -1520,26 +1520,6 @@
         "BB%": 8.9
       }
     ],
-    "Spencer Torkelson": [
-      {
-        "season": 2026,
-        "xSLG": 0.392,
-        "xwOBACON": 0.402,
-        "Avg Exit Velocity": 89.5,
-        "90th % EV": 103.4,
-        "Barrel %": 12.2,
-        "Blasts/Contact": 0.1394,
-        "LA+SwtSpt%": 40.8,
-        "Avg Bat Speed": 73.1257,
-        "Fast Swing %": 0.2553,
-        "Avg Swing Length": 7.7309,
-        "Chase %": 21.5,
-        "K%": 31.7,
-        "Z-Contact%": 79.9,
-        "Whiff %": 32.4,
-        "BB%": 11.6
-      }
-    ],
     "Chandler Simpson": [
       {
         "season": 2026,
@@ -1558,6 +1538,26 @@
         "Z-Contact%": 93.2,
         "Whiff %": 10.8,
         "BB%": 4.2
+      }
+    ],
+    "Spencer Torkelson": [
+      {
+        "season": 2026,
+        "xSLG": 0.392,
+        "xwOBACON": 0.402,
+        "Avg Exit Velocity": 89.5,
+        "90th % EV": 103.4,
+        "Barrel %": 12.2,
+        "Blasts/Contact": 0.1394,
+        "LA+SwtSpt%": 40.8,
+        "Avg Bat Speed": 73.1257,
+        "Fast Swing %": 0.2553,
+        "Avg Swing Length": 7.7309,
+        "Chase %": 21.5,
+        "K%": 31.7,
+        "Z-Contact%": 79.9,
+        "Whiff %": 32.4,
+        "BB%": 11.6
       }
     ],
     "Vladimir Guerrero Jr.": [
@@ -1580,26 +1580,6 @@
         "BB%": 9.2
       }
     ],
-    "Bryson Stott": [
-      {
-        "season": 2026,
-        "xSLG": 0.402,
-        "xwOBACON": 0.351,
-        "Avg Exit Velocity": 89.4,
-        "90th % EV": 102.7,
-        "Barrel %": 5.9,
-        "Blasts/Contact": 0.1315,
-        "LA+SwtSpt%": 35.0,
-        "Avg Bat Speed": 69.8879,
-        "Fast Swing %": 0.0724,
-        "Avg Swing Length": 7.2383,
-        "Chase %": 30.0,
-        "K%": 16.4,
-        "Z-Contact%": 88.4,
-        "Whiff %": 18.7,
-        "BB%": 10.2
-      }
-    ],
     "Nick Gonzales": [
       {
         "season": 2026,
@@ -1618,6 +1598,26 @@
         "Z-Contact%": 85.4,
         "Whiff %": 22.7,
         "BB%": 7.1
+      }
+    ],
+    "Bryson Stott": [
+      {
+        "season": 2026,
+        "xSLG": 0.402,
+        "xwOBACON": 0.351,
+        "Avg Exit Velocity": 89.4,
+        "90th % EV": 102.7,
+        "Barrel %": 5.9,
+        "Blasts/Contact": 0.1315,
+        "LA+SwtSpt%": 35.0,
+        "Avg Bat Speed": 69.8879,
+        "Fast Swing %": 0.0724,
+        "Avg Swing Length": 7.2383,
+        "Chase %": 30.0,
+        "K%": 16.4,
+        "Z-Contact%": 88.4,
+        "Whiff %": 18.7,
+        "BB%": 10.2
       }
     ],
     "Jarren Duran": [
@@ -1640,26 +1640,6 @@
         "BB%": 6.7
       }
     ],
-    "Taylor Ward": [
-      {
-        "season": 2026,
-        "xSLG": 0.36,
-        "xwOBACON": 0.348,
-        "Avg Exit Velocity": 88.7,
-        "90th % EV": null,
-        "Barrel %": 5.1,
-        "Blasts/Contact": 0.1284,
-        "LA+SwtSpt%": 35.3,
-        "Avg Bat Speed": 68.544,
-        "Fast Swing %": 0.0304,
-        "Avg Swing Length": 6.9121,
-        "Chase %": 14.9,
-        "K%": 21.4,
-        "Z-Contact%": 87.0,
-        "Whiff %": 19.5,
-        "BB%": 16.3
-      }
-    ],
     "Dillon Dingler": [
       {
         "season": 2026,
@@ -1678,6 +1658,26 @@
         "Z-Contact%": 88.0,
         "Whiff %": 22.4,
         "BB%": 5.6
+      }
+    ],
+    "Taylor Ward": [
+      {
+        "season": 2026,
+        "xSLG": 0.36,
+        "xwOBACON": 0.348,
+        "Avg Exit Velocity": 88.7,
+        "90th % EV": null,
+        "Barrel %": 5.1,
+        "Blasts/Contact": 0.1284,
+        "LA+SwtSpt%": 35.3,
+        "Avg Bat Speed": 68.544,
+        "Fast Swing %": 0.0304,
+        "Avg Swing Length": 6.9121,
+        "Chase %": 14.9,
+        "K%": 21.4,
+        "Z-Contact%": 87.0,
+        "Whiff %": 19.5,
+        "BB%": 16.3
       }
     ],
     "Xander Bogaerts": [
@@ -2378,26 +2378,6 @@
         "BB%": 9.0
       }
     ],
-    "Jazz Chisholm Jr.": [
-      {
-        "season": 2026,
-        "xSLG": 0.366,
-        "xwOBACON": 0.37,
-        "Avg Exit Velocity": 90.4,
-        "90th % EV": 104.4,
-        "Barrel %": 8.2,
-        "Blasts/Contact": 0.1449,
-        "LA+SwtSpt%": 29.9,
-        "Avg Bat Speed": 72.881,
-        "Fast Swing %": 0.2826,
-        "Avg Swing Length": 7.8561,
-        "Chase %": 29.4,
-        "K%": 29.5,
-        "Z-Contact%": 76.7,
-        "Whiff %": 30.9,
-        "BB%": 10.5
-      }
-    ],
     "Masyn Winn": [
       {
         "season": 2026,
@@ -2416,6 +2396,26 @@
         "Z-Contact%": 85.0,
         "Whiff %": 23.7,
         "BB%": 9.0
+      }
+    ],
+    "Jazz Chisholm Jr.": [
+      {
+        "season": 2026,
+        "xSLG": 0.366,
+        "xwOBACON": 0.37,
+        "Avg Exit Velocity": 90.4,
+        "90th % EV": 104.4,
+        "Barrel %": 8.2,
+        "Blasts/Contact": 0.1449,
+        "LA+SwtSpt%": 29.9,
+        "Avg Bat Speed": 72.881,
+        "Fast Swing %": 0.2826,
+        "Avg Swing Length": 7.8561,
+        "Chase %": 29.4,
+        "K%": 29.5,
+        "Z-Contact%": 76.7,
+        "Whiff %": 30.9,
+        "BB%": 10.5
       }
     ],
     "Garrett Mitchell": [
@@ -2658,26 +2658,6 @@
         "BB%": 5.7
       }
     ],
-    "Heriberto Hern\u00e1ndez": [
-      {
-        "season": 2026,
-        "xSLG": 0.475,
-        "xwOBACON": 0.433,
-        "Avg Exit Velocity": 91.5,
-        "90th % EV": 105.7,
-        "Barrel %": 12.7,
-        "Blasts/Contact": 0.1969,
-        "LA+SwtSpt%": 32.1,
-        "Avg Bat Speed": 74.3258,
-        "Fast Swing %": 0.4655,
-        "Avg Swing Length": 7.7343,
-        "Chase %": 23.9,
-        "K%": 26.5,
-        "Z-Contact%": 78.0,
-        "Whiff %": 32.5,
-        "BB%": 10.3
-      }
-    ],
     "Willy Adames": [
       {
         "season": 2026,
@@ -2696,6 +2676,26 @@
         "Z-Contact%": 82.9,
         "Whiff %": 28.9,
         "BB%": 7.3
+      }
+    ],
+    "Heriberto Hern\u00e1ndez": [
+      {
+        "season": 2026,
+        "xSLG": 0.475,
+        "xwOBACON": 0.433,
+        "Avg Exit Velocity": 91.5,
+        "90th % EV": 105.7,
+        "Barrel %": 12.7,
+        "Blasts/Contact": 0.1969,
+        "LA+SwtSpt%": 32.1,
+        "Avg Bat Speed": 74.3258,
+        "Fast Swing %": 0.4655,
+        "Avg Swing Length": 7.7343,
+        "Chase %": 23.9,
+        "K%": 26.5,
+        "Z-Contact%": 78.0,
+        "Whiff %": 32.5,
+        "BB%": 10.3
       }
     ],
     "Cedric Mullins": [
@@ -2718,26 +2718,6 @@
         "BB%": 8.6
       }
     ],
-    "Ty France": [
-      {
-        "season": 2026,
-        "xSLG": 0.421,
-        "xwOBACON": 0.375,
-        "Avg Exit Velocity": 91.5,
-        "90th % EV": 104.6,
-        "Barrel %": 9.1,
-        "Blasts/Contact": 0.1451,
-        "LA+SwtSpt%": 38.5,
-        "Avg Bat Speed": 71.9902,
-        "Fast Swing %": 0.2154,
-        "Avg Swing Length": 7.587,
-        "Chase %": 34.5,
-        "K%": 21.6,
-        "Z-Contact%": 83.0,
-        "Whiff %": 28.1,
-        "BB%": 7.4
-      }
-    ],
     "Christian Yelich": [
       {
         "season": 2026,
@@ -2756,6 +2736,26 @@
         "Z-Contact%": 79.8,
         "Whiff %": 29.6,
         "BB%": 9.8
+      }
+    ],
+    "Ty France": [
+      {
+        "season": 2026,
+        "xSLG": 0.421,
+        "xwOBACON": 0.375,
+        "Avg Exit Velocity": 91.5,
+        "90th % EV": 104.6,
+        "Barrel %": 9.1,
+        "Blasts/Contact": 0.1451,
+        "LA+SwtSpt%": 38.5,
+        "Avg Bat Speed": 71.9902,
+        "Fast Swing %": 0.2154,
+        "Avg Swing Length": 7.587,
+        "Chase %": 34.5,
+        "K%": 21.6,
+        "Z-Contact%": 83.0,
+        "Whiff %": 28.1,
+        "BB%": 7.4
       }
     ],
     "Eugenio Su\u00e1rez": [
@@ -2838,26 +2838,6 @@
         "BB%": 9.3
       }
     ],
-    "Tristan Peters": [
-      {
-        "season": 2026,
-        "xSLG": 0.384,
-        "xwOBACON": 0.34,
-        "Avg Exit Velocity": 87.5,
-        "90th % EV": 102.3,
-        "Barrel %": 5.4,
-        "Blasts/Contact": 0.1203,
-        "LA+SwtSpt%": 33.1,
-        "Avg Bat Speed": 69.7149,
-        "Fast Swing %": 0.0728,
-        "Avg Swing Length": 6.9061,
-        "Chase %": 32.6,
-        "K%": 18.3,
-        "Z-Contact%": 83.5,
-        "Whiff %": 23.0,
-        "BB%": 7.5
-      }
-    ],
     "Teoscar Hern\u00e1ndez": [
       {
         "season": 2026,
@@ -2876,6 +2856,26 @@
         "Z-Contact%": 77.0,
         "Whiff %": 32.6,
         "BB%": 8.6
+      }
+    ],
+    "Tristan Peters": [
+      {
+        "season": 2026,
+        "xSLG": 0.384,
+        "xwOBACON": 0.34,
+        "Avg Exit Velocity": 87.5,
+        "90th % EV": 102.3,
+        "Barrel %": 5.4,
+        "Blasts/Contact": 0.1203,
+        "LA+SwtSpt%": 33.1,
+        "Avg Bat Speed": 69.7149,
+        "Fast Swing %": 0.0728,
+        "Avg Swing Length": 6.9061,
+        "Chase %": 32.6,
+        "K%": 18.3,
+        "Z-Contact%": 83.5,
+        "Whiff %": 23.0,
+        "BB%": 7.5
       }
     ],
     "Javier Sanoja": [
@@ -2918,26 +2918,6 @@
         "BB%": 13.1
       }
     ],
-    "Ildemaro Vargas": [
-      {
-        "season": 2026,
-        "xSLG": 0.363,
-        "xwOBACON": 0.305,
-        "Avg Exit Velocity": 87.4,
-        "90th % EV": null,
-        "Barrel %": 3.2,
-        "Blasts/Contact": 0.13,
-        "LA+SwtSpt%": 30.7,
-        "Avg Bat Speed": 70.9003,
-        "Fast Swing %": 0.1696,
-        "Avg Swing Length": 7.395,
-        "Chase %": 39.2,
-        "K%": 10.1,
-        "Z-Contact%": 91.8,
-        "Whiff %": 15.2,
-        "BB%": 5.6
-      }
-    ],
     "Dansby Swanson": [
       {
         "season": 2026,
@@ -2956,6 +2936,26 @@
         "Z-Contact%": 80.1,
         "Whiff %": 30.4,
         "BB%": 10.5
+      }
+    ],
+    "Ildemaro Vargas": [
+      {
+        "season": 2026,
+        "xSLG": 0.363,
+        "xwOBACON": 0.305,
+        "Avg Exit Velocity": 87.4,
+        "90th % EV": null,
+        "Barrel %": 3.2,
+        "Blasts/Contact": 0.13,
+        "LA+SwtSpt%": 30.7,
+        "Avg Bat Speed": 70.9003,
+        "Fast Swing %": 0.1696,
+        "Avg Swing Length": 7.395,
+        "Chase %": 39.2,
+        "K%": 10.1,
+        "Z-Contact%": 91.8,
+        "Whiff %": 15.2,
+        "BB%": 5.6
       }
     ],
     "Trent Grisham": [
@@ -2998,26 +2998,6 @@
         "BB%": 5.0
       }
     ],
-    "Juan Soto": [
-      {
-        "season": 2026,
-        "xSLG": 0.574,
-        "xwOBACON": 0.436,
-        "Avg Exit Velocity": 92.6,
-        "90th % EV": 106.8,
-        "Barrel %": 14.0,
-        "Blasts/Contact": 0.2274,
-        "LA+SwtSpt%": 32.0,
-        "Avg Bat Speed": 72.4786,
-        "Fast Swing %": 0.2905,
-        "Avg Swing Length": 7.1017,
-        "Chase %": 20.9,
-        "K%": 13.5,
-        "Z-Contact%": 85.4,
-        "Whiff %": 20.9,
-        "BB%": 16.2
-      }
-    ],
     "Leody Taveras": [
       {
         "season": 2026,
@@ -3036,6 +3016,26 @@
         "Z-Contact%": 86.0,
         "Whiff %": 24.3,
         "BB%": 8.5
+      }
+    ],
+    "Juan Soto": [
+      {
+        "season": 2026,
+        "xSLG": 0.574,
+        "xwOBACON": 0.436,
+        "Avg Exit Velocity": 92.6,
+        "90th % EV": 106.8,
+        "Barrel %": 14.0,
+        "Blasts/Contact": 0.2274,
+        "LA+SwtSpt%": 32.0,
+        "Avg Bat Speed": 72.4786,
+        "Fast Swing %": 0.2905,
+        "Avg Swing Length": 7.1017,
+        "Chase %": 20.9,
+        "K%": 13.5,
+        "Z-Contact%": 85.4,
+        "Whiff %": 20.9,
+        "BB%": 16.2
       }
     ],
     "Vinnie Pasquantino": [
@@ -3238,26 +3238,6 @@
         "BB%": 5.3
       }
     ],
-    "Ronald Acu\u00f1a Jr.": [
-      {
-        "season": 2026,
-        "xSLG": 0.495,
-        "xwOBACON": 0.428,
-        "Avg Exit Velocity": 89.6,
-        "90th % EV": 107.3,
-        "Barrel %": 13.0,
-        "Blasts/Contact": 0.1681,
-        "LA+SwtSpt%": 34.7,
-        "Avg Bat Speed": 75.6727,
-        "Fast Swing %": 0.5864,
-        "Avg Swing Length": 7.6033,
-        "Chase %": 28.6,
-        "K%": 22.0,
-        "Z-Contact%": 77.7,
-        "Whiff %": 29.0,
-        "BB%": 11.3
-      }
-    ],
     "Francisco Lindor": [
       {
         "season": 2026,
@@ -3278,24 +3258,24 @@
         "BB%": 9.8
       }
     ],
-    "Tyler Stephenson": [
+    "Ronald Acu\u00f1a Jr.": [
       {
         "season": 2026,
-        "xSLG": 0.426,
-        "xwOBACON": 0.405,
-        "Avg Exit Velocity": 90.8,
-        "90th % EV": 103.6,
-        "Barrel %": 12.4,
-        "Blasts/Contact": 0.1396,
-        "LA+SwtSpt%": 39.9,
-        "Avg Bat Speed": 70.5955,
-        "Fast Swing %": 0.0785,
-        "Avg Swing Length": 7.3971,
-        "Chase %": 22.3,
-        "K%": 27.4,
-        "Z-Contact%": 85.3,
-        "Whiff %": 26.5,
-        "BB%": 10.5
+        "xSLG": 0.495,
+        "xwOBACON": 0.428,
+        "Avg Exit Velocity": 89.6,
+        "90th % EV": 107.3,
+        "Barrel %": 13.0,
+        "Blasts/Contact": 0.1681,
+        "LA+SwtSpt%": 34.7,
+        "Avg Bat Speed": 75.6727,
+        "Fast Swing %": 0.5864,
+        "Avg Swing Length": 7.6033,
+        "Chase %": 28.6,
+        "K%": 22.0,
+        "Z-Contact%": 77.7,
+        "Whiff %": 29.0,
+        "BB%": 11.3
       }
     ],
     "Andrew Benintendi": [
@@ -3316,6 +3296,26 @@
         "Z-Contact%": 78.3,
         "Whiff %": 28.3,
         "BB%": 8.3
+      }
+    ],
+    "Tyler Stephenson": [
+      {
+        "season": 2026,
+        "xSLG": 0.426,
+        "xwOBACON": 0.405,
+        "Avg Exit Velocity": 90.8,
+        "90th % EV": 103.6,
+        "Barrel %": 12.4,
+        "Blasts/Contact": 0.1396,
+        "LA+SwtSpt%": 39.9,
+        "Avg Bat Speed": 70.5955,
+        "Fast Swing %": 0.0785,
+        "Avg Swing Length": 7.3971,
+        "Chase %": 22.3,
+        "K%": 27.4,
+        "Z-Contact%": 85.3,
+        "Whiff %": 26.5,
+        "BB%": 10.5
       }
     ],
     "Shea Langeliers": [
@@ -3478,26 +3478,6 @@
         "BB%": 4.6
       }
     ],
-    "Spencer Horwitz": [
-      {
-        "season": 2026,
-        "xSLG": 0.345,
-        "xwOBACON": 0.306,
-        "Avg Exit Velocity": 86.8,
-        "90th % EV": null,
-        "Barrel %": 5.7,
-        "Blasts/Contact": 0.0951,
-        "LA+SwtSpt%": 30.3,
-        "Avg Bat Speed": 68.6988,
-        "Fast Swing %": 0.0452,
-        "Avg Swing Length": 6.9413,
-        "Chase %": 24.6,
-        "K%": 16.2,
-        "Z-Contact%": 91.1,
-        "Whiff %": 16.4,
-        "BB%": 12.0
-      }
-    ],
     "Ryan O'Hearn": [
       {
         "season": 2026,
@@ -3516,6 +3496,26 @@
         "Z-Contact%": 86.6,
         "Whiff %": 22.5,
         "BB%": 7.8
+      }
+    ],
+    "Spencer Horwitz": [
+      {
+        "season": 2026,
+        "xSLG": 0.345,
+        "xwOBACON": 0.306,
+        "Avg Exit Velocity": 86.8,
+        "90th % EV": null,
+        "Barrel %": 5.7,
+        "Blasts/Contact": 0.0951,
+        "LA+SwtSpt%": 30.3,
+        "Avg Bat Speed": 68.6988,
+        "Fast Swing %": 0.0452,
+        "Avg Swing Length": 6.9413,
+        "Chase %": 24.6,
+        "K%": 16.2,
+        "Z-Contact%": 91.1,
+        "Whiff %": 16.4,
+        "BB%": 12.0
       }
     ],
     "Nathan Lukes": [
@@ -4778,26 +4778,6 @@
         "BB%": 9.6
       }
     ],
-    "Matt Chapman": [
-      {
-        "season": 2026,
-        "xSLG": 0.319,
-        "xwOBACON": 0.313,
-        "Avg Exit Velocity": 88.2,
-        "90th % EV": 107.0,
-        "Barrel %": 6.6,
-        "Blasts/Contact": 0.1335,
-        "LA+SwtSpt%": 25.3,
-        "Avg Bat Speed": 76.1296,
-        "Fast Swing %": 0.6105,
-        "Avg Swing Length": 7.3694,
-        "Chase %": 26.4,
-        "K%": 23.0,
-        "Z-Contact%": 84.6,
-        "Whiff %": 23.1,
-        "BB%": 10.5
-      }
-    ],
     "Mois\u00e9s Ballesteros": [
       {
         "season": 2026,
@@ -4816,6 +4796,26 @@
         "Z-Contact%": 83.0,
         "Whiff %": 28.5,
         "BB%": 8.5
+      }
+    ],
+    "Matt Chapman": [
+      {
+        "season": 2026,
+        "xSLG": 0.319,
+        "xwOBACON": 0.313,
+        "Avg Exit Velocity": 88.2,
+        "90th % EV": 107.0,
+        "Barrel %": 6.6,
+        "Blasts/Contact": 0.1335,
+        "LA+SwtSpt%": 25.3,
+        "Avg Bat Speed": 76.1296,
+        "Fast Swing %": 0.6105,
+        "Avg Swing Length": 7.3694,
+        "Chase %": 26.4,
+        "K%": 23.0,
+        "Z-Contact%": 84.6,
+        "Whiff %": 23.1,
+        "BB%": 10.5
       }
     ],
     "Tim Tawa": [
@@ -5798,26 +5798,6 @@
         "BB%": 11.2
       }
     ],
-    "Will Smith": [
-      {
-        "season": 2026,
-        "xSLG": 0.502,
-        "xwOBACON": 0.419,
-        "Avg Exit Velocity": 89.1,
-        "90th % EV": 104.1,
-        "Barrel %": 12.4,
-        "Blasts/Contact": 0.1398,
-        "LA+SwtSpt%": 43.3,
-        "Avg Bat Speed": 69.8727,
-        "Fast Swing %": 0.0641,
-        "Avg Swing Length": 7.2814,
-        "Chase %": 20.9,
-        "K%": 16.3,
-        "Z-Contact%": 87.9,
-        "Whiff %": 16.7,
-        "BB%": 12.3
-      }
-    ],
     "Edouard Julien": [
       {
         "season": 2026,
@@ -5836,6 +5816,26 @@
         "Z-Contact%": 84.4,
         "Whiff %": 23.7,
         "BB%": 14.1
+      }
+    ],
+    "Will Smith": [
+      {
+        "season": 2026,
+        "xSLG": 0.502,
+        "xwOBACON": 0.419,
+        "Avg Exit Velocity": 89.1,
+        "90th % EV": 104.1,
+        "Barrel %": 12.4,
+        "Blasts/Contact": 0.1398,
+        "LA+SwtSpt%": 43.3,
+        "Avg Bat Speed": 69.8727,
+        "Fast Swing %": 0.0641,
+        "Avg Swing Length": 7.2814,
+        "Chase %": 20.9,
+        "K%": 16.3,
+        "Z-Contact%": 87.9,
+        "Whiff %": 16.7,
+        "BB%": 12.3
       }
     ],
     "Logan O'Hoppe": [
@@ -5998,46 +5998,6 @@
         "BB%": 7.9
       }
     ],
-    "Trevor Story": [
-      {
-        "season": 2026,
-        "xSLG": 0.317,
-        "xwOBACON": 0.343,
-        "Avg Exit Velocity": 87.1,
-        "90th % EV": null,
-        "Barrel %": 5.4,
-        "Blasts/Contact": 0.118,
-        "LA+SwtSpt%": 29.3,
-        "Avg Bat Speed": 70.9454,
-        "Fast Swing %": 0.1332,
-        "Avg Swing Length": 7.4102,
-        "Chase %": 43.6,
-        "K%": 32.3,
-        "Z-Contact%": 77.0,
-        "Whiff %": 31.8,
-        "BB%": 4.1
-      }
-    ],
-    "Cooper Pratt": [
-      {
-        "season": 2026,
-        "xSLG": 0.362,
-        "xwOBACON": 0.341,
-        "Avg Exit Velocity": 87.0,
-        "90th % EV": 101.1,
-        "Barrel %": 3.2,
-        "Blasts/Contact": 0.1,
-        "LA+SwtSpt%": 41.1,
-        "Avg Bat Speed": 69.9176,
-        "Fast Swing %": 0.0855,
-        "Avg Swing Length": 6.9923,
-        "Chase %": 29.8,
-        "K%": 18.0,
-        "Z-Contact%": 86.9,
-        "Whiff %": 21.8,
-        "BB%": 9.8
-      }
-    ],
     "Pedro Ram\u00edrez": [
       {
         "season": 2026,
@@ -6076,6 +6036,46 @@
         "Z-Contact%": 89.2,
         "Whiff %": 20.0,
         "BB%": 6.8
+      }
+    ],
+    "Cooper Pratt": [
+      {
+        "season": 2026,
+        "xSLG": 0.362,
+        "xwOBACON": 0.341,
+        "Avg Exit Velocity": 87.0,
+        "90th % EV": 101.1,
+        "Barrel %": 3.2,
+        "Blasts/Contact": 0.1,
+        "LA+SwtSpt%": 41.1,
+        "Avg Bat Speed": 69.9176,
+        "Fast Swing %": 0.0855,
+        "Avg Swing Length": 6.9923,
+        "Chase %": 29.8,
+        "K%": 18.0,
+        "Z-Contact%": 86.9,
+        "Whiff %": 21.8,
+        "BB%": 9.8
+      }
+    ],
+    "Trevor Story": [
+      {
+        "season": 2026,
+        "xSLG": 0.317,
+        "xwOBACON": 0.343,
+        "Avg Exit Velocity": 87.1,
+        "90th % EV": null,
+        "Barrel %": 5.4,
+        "Blasts/Contact": 0.118,
+        "LA+SwtSpt%": 29.3,
+        "Avg Bat Speed": 70.9454,
+        "Fast Swing %": 0.1332,
+        "Avg Swing Length": 7.4102,
+        "Chase %": 43.6,
+        "K%": 32.3,
+        "Z-Contact%": 77.0,
+        "Whiff %": 31.8,
+        "BB%": 4.1
       }
     ],
     "Freddy Fermin": [
@@ -6138,26 +6138,6 @@
         "BB%": 10.4
       }
     ],
-    "Kerry Carpenter": [
-      {
-        "season": 2026,
-        "xSLG": 0.388,
-        "xwOBACON": 0.376,
-        "Avg Exit Velocity": 89.8,
-        "90th % EV": null,
-        "Barrel %": 9.6,
-        "Blasts/Contact": 0.1095,
-        "LA+SwtSpt%": 35.2,
-        "Avg Bat Speed": 71.7706,
-        "Fast Swing %": 0.1648,
-        "Avg Swing Length": 7.3918,
-        "Chase %": 36.3,
-        "K%": 29.0,
-        "Z-Contact%": 81.9,
-        "Whiff %": 28.6,
-        "BB%": 6.9
-      }
-    ],
     "Adolis Garc\u00eda": [
       {
         "season": 2026,
@@ -6176,6 +6156,26 @@
         "Z-Contact%": 78.3,
         "Whiff %": 34.6,
         "BB%": 8.1
+      }
+    ],
+    "Kerry Carpenter": [
+      {
+        "season": 2026,
+        "xSLG": 0.388,
+        "xwOBACON": 0.376,
+        "Avg Exit Velocity": 89.8,
+        "90th % EV": null,
+        "Barrel %": 9.6,
+        "Blasts/Contact": 0.1095,
+        "LA+SwtSpt%": 35.2,
+        "Avg Bat Speed": 71.7706,
+        "Fast Swing %": 0.1648,
+        "Avg Swing Length": 7.3918,
+        "Chase %": 36.3,
+        "K%": 29.0,
+        "Z-Contact%": 81.9,
+        "Whiff %": 28.6,
+        "BB%": 6.9
       }
     ],
     "Agust\u00edn Ram\u00edrez": [
@@ -6538,26 +6538,6 @@
         "BB%": 12.0
       }
     ],
-    "Colt Emerson": [
-      {
-        "season": 2026,
-        "xSLG": 0.3,
-        "xwOBACON": 0.34,
-        "Avg Exit Velocity": 86.7,
-        "90th % EV": null,
-        "Barrel %": 5.0,
-        "Blasts/Contact": 0.0732,
-        "LA+SwtSpt%": 36.2,
-        "Avg Bat Speed": 72.5457,
-        "Fast Swing %": 0.2636,
-        "Avg Swing Length": 7.2116,
-        "Chase %": 38.9,
-        "K%": 34.4,
-        "Z-Contact%": 73.6,
-        "Whiff %": 34.1,
-        "BB%": 6.2
-      }
-    ],
     "Tyrone Taylor": [
       {
         "season": 2026,
@@ -6576,6 +6556,26 @@
         "Z-Contact%": 88.1,
         "Whiff %": 20.6,
         "BB%": 5.8
+      }
+    ],
+    "Colt Emerson": [
+      {
+        "season": 2026,
+        "xSLG": 0.3,
+        "xwOBACON": 0.34,
+        "Avg Exit Velocity": 86.7,
+        "90th % EV": null,
+        "Barrel %": 5.0,
+        "Blasts/Contact": 0.0732,
+        "LA+SwtSpt%": 36.2,
+        "Avg Bat Speed": 72.5457,
+        "Fast Swing %": 0.2636,
+        "Avg Swing Length": 7.2116,
+        "Chase %": 38.9,
+        "K%": 34.4,
+        "Z-Contact%": 73.6,
+        "Whiff %": 34.1,
+        "BB%": 6.2
       }
     ],
     "Connor Wong": [
@@ -6598,26 +6598,6 @@
         "BB%": 7.1
       }
     ],
-    "Brett Sullivan": [
-      {
-        "season": 2026,
-        "xSLG": 0.354,
-        "xwOBACON": 0.311,
-        "Avg Exit Velocity": 86.9,
-        "90th % EV": null,
-        "Barrel %": 3.8,
-        "Blasts/Contact": 0.0897,
-        "LA+SwtSpt%": 32.2,
-        "Avg Bat Speed": 68.8703,
-        "Fast Swing %": 0.0476,
-        "Avg Swing Length": 7.2951,
-        "Chase %": 33.3,
-        "K%": 16.9,
-        "Z-Contact%": 88.1,
-        "Whiff %": 17.5,
-        "BB%": 5.5
-      }
-    ],
     "Elias D\u00edaz": [
       {
         "season": 2026,
@@ -6638,24 +6618,24 @@
         "BB%": 3.8
       }
     ],
-    "Alejandro Osuna": [
+    "Brett Sullivan": [
       {
         "season": 2026,
-        "xSLG": 0.309,
-        "xwOBACON": 0.299,
-        "Avg Exit Velocity": 86.8,
+        "xSLG": 0.354,
+        "xwOBACON": 0.311,
+        "Avg Exit Velocity": 86.9,
         "90th % EV": null,
-        "Barrel %": 0.6,
-        "Blasts/Contact": 0.1065,
-        "LA+SwtSpt%": 33.9,
-        "Avg Bat Speed": 71.6955,
-        "Fast Swing %": 0.2277,
-        "Avg Swing Length": 6.9922,
-        "Chase %": 32.4,
-        "K%": 15.9,
-        "Z-Contact%": 87.4,
+        "Barrel %": 3.8,
+        "Blasts/Contact": 0.0897,
+        "LA+SwtSpt%": 32.2,
+        "Avg Bat Speed": 68.8703,
+        "Fast Swing %": 0.0476,
+        "Avg Swing Length": 7.2951,
+        "Chase %": 33.3,
+        "K%": 16.9,
+        "Z-Contact%": 88.1,
         "Whiff %": 17.5,
-        "BB%": 8.2
+        "BB%": 5.5
       }
     ],
     "Brice Matthews": [
@@ -6676,6 +6656,26 @@
         "Z-Contact%": 74.7,
         "Whiff %": 36.0,
         "BB%": 6.9
+      }
+    ],
+    "Alejandro Osuna": [
+      {
+        "season": 2026,
+        "xSLG": 0.309,
+        "xwOBACON": 0.299,
+        "Avg Exit Velocity": 86.8,
+        "90th % EV": null,
+        "Barrel %": 0.6,
+        "Blasts/Contact": 0.1065,
+        "LA+SwtSpt%": 33.9,
+        "Avg Bat Speed": 71.6955,
+        "Fast Swing %": 0.2277,
+        "Avg Swing Length": 6.9922,
+        "Chase %": 32.4,
+        "K%": 15.9,
+        "Z-Contact%": 87.4,
+        "Whiff %": 17.5,
+        "BB%": 8.2
       }
     ],
     "Alika Williams": [
@@ -6838,26 +6838,6 @@
         "BB%": 5.4
       }
     ],
-    "Jasson Dom\u00ednguez": [
-      {
-        "season": 2026,
-        "xSLG": 0.364,
-        "xwOBACON": 0.344,
-        "Avg Exit Velocity": 88.1,
-        "90th % EV": null,
-        "Barrel %": 5.6,
-        "Blasts/Contact": 0.1514,
-        "LA+SwtSpt%": 30.4,
-        "Avg Bat Speed": 74.5307,
-        "Fast Swing %": 0.4202,
-        "Avg Swing Length": 7.7777,
-        "Chase %": 34.4,
-        "K%": 21.6,
-        "Z-Contact%": 84.4,
-        "Whiff %": 24.8,
-        "BB%": 4.5
-      }
-    ],
     "Jose Fernandez": [
       {
         "season": 2026,
@@ -6878,24 +6858,24 @@
         "BB%": 5.0
       }
     ],
-    "Jorge Mateo": [
+    "Jasson Dom\u00ednguez": [
       {
         "season": 2026,
-        "xSLG": 0.358,
-        "xwOBACON": 0.369,
-        "Avg Exit Velocity": 87.3,
+        "xSLG": 0.364,
+        "xwOBACON": 0.344,
+        "Avg Exit Velocity": 88.1,
         "90th % EV": null,
-        "Barrel %": 7.9,
-        "Blasts/Contact": 0.1207,
-        "LA+SwtSpt%": 40.7,
-        "Avg Bat Speed": 73.8119,
-        "Fast Swing %": 0.3744,
-        "Avg Swing Length": 7.7373,
-        "Chase %": 44.2,
-        "K%": 31.2,
-        "Z-Contact%": 80.4,
-        "Whiff %": 32.0,
-        "BB%": 5.0
+        "Barrel %": 5.6,
+        "Blasts/Contact": 0.1514,
+        "LA+SwtSpt%": 30.4,
+        "Avg Bat Speed": 74.5307,
+        "Fast Swing %": 0.4202,
+        "Avg Swing Length": 7.7777,
+        "Chase %": 34.4,
+        "K%": 21.6,
+        "Z-Contact%": 84.4,
+        "Whiff %": 24.8,
+        "BB%": 4.5
       }
     ],
     "Christian Koss": [
@@ -6916,6 +6896,26 @@
         "Z-Contact%": 79.9,
         "Whiff %": 30.1,
         "BB%": 4.1
+      }
+    ],
+    "Jorge Mateo": [
+      {
+        "season": 2026,
+        "xSLG": 0.358,
+        "xwOBACON": 0.369,
+        "Avg Exit Velocity": 87.3,
+        "90th % EV": null,
+        "Barrel %": 7.9,
+        "Blasts/Contact": 0.1207,
+        "LA+SwtSpt%": 40.7,
+        "Avg Bat Speed": 73.8119,
+        "Fast Swing %": 0.3744,
+        "Avg Swing Length": 7.7373,
+        "Chase %": 44.2,
+        "K%": 31.2,
+        "Z-Contact%": 80.4,
+        "Whiff %": 32.0,
+        "BB%": 5.0
       }
     ],
     "Edgar Quero": [
@@ -7038,23 +7038,23 @@
         "BB%": 6.6
       }
     ],
-    "Drew Romo": [
+    "Ram\u00f3n Laureano": [
       {
         "season": 2026,
-        "xSLG": 0.294,
-        "xwOBACON": 0.278,
-        "Avg Exit Velocity": 84.4,
+        "xSLG": 0.409,
+        "xwOBACON": 0.411,
+        "Avg Exit Velocity": 88.0,
         "90th % EV": null,
-        "Barrel %": 5.9,
-        "Blasts/Contact": 0.0928,
-        "LA+SwtSpt%": 26.5,
-        "Avg Bat Speed": 69.8692,
-        "Fast Swing %": 0.0511,
-        "Avg Swing Length": 7.4501,
-        "Chase %": 34.4,
-        "K%": 22.8,
-        "Z-Contact%": 82.6,
-        "Whiff %": 30.2,
+        "Barrel %": 14.3,
+        "Blasts/Contact": 0.1205,
+        "LA+SwtSpt%": 37.0,
+        "Avg Bat Speed": 72.4749,
+        "Fast Swing %": 0.2598,
+        "Avg Swing Length": 7.0982,
+        "Chase %": 32.7,
+        "K%": 31.6,
+        "Z-Contact%": 81.4,
+        "Whiff %": 31.1,
         "BB%": 9.7
       }
     ],
@@ -7078,23 +7078,23 @@
         "BB%": 8.7
       }
     ],
-    "Ram\u00f3n Laureano": [
+    "Drew Romo": [
       {
         "season": 2026,
-        "xSLG": 0.409,
-        "xwOBACON": 0.411,
-        "Avg Exit Velocity": 88.0,
+        "xSLG": 0.294,
+        "xwOBACON": 0.278,
+        "Avg Exit Velocity": 84.4,
         "90th % EV": null,
-        "Barrel %": 14.3,
-        "Blasts/Contact": 0.1205,
-        "LA+SwtSpt%": 37.0,
-        "Avg Bat Speed": 72.4749,
-        "Fast Swing %": 0.2598,
-        "Avg Swing Length": 7.0982,
-        "Chase %": 32.7,
-        "K%": 31.6,
-        "Z-Contact%": 81.4,
-        "Whiff %": 31.1,
+        "Barrel %": 5.9,
+        "Blasts/Contact": 0.0928,
+        "LA+SwtSpt%": 26.5,
+        "Avg Bat Speed": 69.8692,
+        "Fast Swing %": 0.0511,
+        "Avg Swing Length": 7.4501,
+        "Chase %": 34.4,
+        "K%": 22.8,
+        "Z-Contact%": 82.6,
+        "Whiff %": 30.2,
         "BB%": 9.7
       }
     ],
@@ -7118,26 +7118,6 @@
         "BB%": 5.4
       }
     ],
-    "Brent Rooker": [
-      {
-        "season": 2026,
-        "xSLG": 0.438,
-        "xwOBACON": 0.424,
-        "Avg Exit Velocity": 89.9,
-        "90th % EV": null,
-        "Barrel %": 15.5,
-        "Blasts/Contact": 0.191,
-        "LA+SwtSpt%": 34.2,
-        "Avg Bat Speed": 73.9743,
-        "Fast Swing %": 0.4108,
-        "Avg Swing Length": 7.0853,
-        "Chase %": 31.0,
-        "K%": 31.7,
-        "Z-Contact%": 74.7,
-        "Whiff %": 38.4,
-        "BB%": 9.4
-      }
-    ],
     "Matt Shaw": [
       {
         "season": 2026,
@@ -7156,6 +7136,26 @@
         "Z-Contact%": 87.2,
         "Whiff %": 20.1,
         "BB%": 10.4
+      }
+    ],
+    "Brent Rooker": [
+      {
+        "season": 2026,
+        "xSLG": 0.438,
+        "xwOBACON": 0.424,
+        "Avg Exit Velocity": 89.9,
+        "90th % EV": null,
+        "Barrel %": 15.5,
+        "Blasts/Contact": 0.191,
+        "LA+SwtSpt%": 34.2,
+        "Avg Bat Speed": 73.9743,
+        "Fast Swing %": 0.4108,
+        "Avg Swing Length": 7.0853,
+        "Chase %": 31.0,
+        "K%": 31.7,
+        "Z-Contact%": 74.7,
+        "Whiff %": 38.4,
+        "BB%": 9.4
       }
     ],
     "Lourdes Gurriel Jr.": [
@@ -7278,44 +7278,24 @@
         "BB%": 3.1
       }
     ],
-    "Tommy White": [
+    "Alex Call": [
       {
         "season": 2026,
-        "xSLG": 0.383,
-        "xwOBACON": 0.344,
-        "Avg Exit Velocity": 85.9,
+        "xSLG": 0.261,
+        "xwOBACON": 0.252,
+        "Avg Exit Velocity": 83.6,
         "90th % EV": null,
-        "Barrel %": 7.1,
-        "Blasts/Contact": 0.1119,
-        "LA+SwtSpt%": 30.3,
-        "Avg Bat Speed": 69.2799,
-        "Fast Swing %": 0.1275,
-        "Avg Swing Length": 7.3491,
-        "Chase %": 42.4,
+        "Barrel %": 2.3,
+        "Blasts/Contact": 0.0338,
+        "LA+SwtSpt%": 27.7,
+        "Avg Bat Speed": 66.6207,
+        "Fast Swing %": 0.0317,
+        "Avg Swing Length": 6.7258,
+        "Chase %": 24.3,
         "K%": 17.9,
-        "Z-Contact%": 87.0,
-        "Whiff %": 21.9,
-        "BB%": 2.6
-      }
-    ],
-    "Petey Halpin": [
-      {
-        "season": 2026,
-        "xSLG": 0.377,
-        "xwOBACON": 0.335,
-        "Avg Exit Velocity": 85.5,
-        "90th % EV": null,
-        "Barrel %": 5.4,
-        "Blasts/Contact": 0.1042,
-        "LA+SwtSpt%": 38.3,
-        "Avg Bat Speed": 69.7222,
-        "Fast Swing %": 0.0444,
-        "Avg Swing Length": 7.031,
-        "Chase %": 38.6,
-        "K%": 17.9,
-        "Z-Contact%": 80.5,
-        "Whiff %": 25.1,
-        "BB%": 4.6
+        "Z-Contact%": 89.5,
+        "Whiff %": 17.2,
+        "BB%": 11.8
       }
     ],
     "Victor Scott II": [
@@ -7338,24 +7318,44 @@
         "BB%": 8.2
       }
     ],
-    "Alex Call": [
+    "Petey Halpin": [
       {
         "season": 2026,
-        "xSLG": 0.261,
-        "xwOBACON": 0.252,
-        "Avg Exit Velocity": 83.6,
+        "xSLG": 0.377,
+        "xwOBACON": 0.335,
+        "Avg Exit Velocity": 85.5,
         "90th % EV": null,
-        "Barrel %": 2.3,
-        "Blasts/Contact": 0.0338,
-        "LA+SwtSpt%": 27.7,
-        "Avg Bat Speed": 66.6207,
-        "Fast Swing %": 0.0317,
-        "Avg Swing Length": 6.7258,
-        "Chase %": 24.3,
+        "Barrel %": 5.4,
+        "Blasts/Contact": 0.1042,
+        "LA+SwtSpt%": 38.3,
+        "Avg Bat Speed": 69.7222,
+        "Fast Swing %": 0.0444,
+        "Avg Swing Length": 7.031,
+        "Chase %": 38.6,
         "K%": 17.9,
-        "Z-Contact%": 89.5,
-        "Whiff %": 17.2,
-        "BB%": 11.8
+        "Z-Contact%": 80.5,
+        "Whiff %": 25.1,
+        "BB%": 4.6
+      }
+    ],
+    "Tommy White": [
+      {
+        "season": 2026,
+        "xSLG": 0.383,
+        "xwOBACON": 0.344,
+        "Avg Exit Velocity": 85.9,
+        "90th % EV": null,
+        "Barrel %": 7.1,
+        "Blasts/Contact": 0.1119,
+        "LA+SwtSpt%": 30.3,
+        "Avg Bat Speed": 69.2799,
+        "Fast Swing %": 0.1275,
+        "Avg Swing Length": 7.3491,
+        "Chase %": 42.4,
+        "K%": 17.9,
+        "Z-Contact%": 87.0,
+        "Whiff %": 21.9,
+        "BB%": 2.6
       }
     ],
     "Leo Jim\u00e9nez": [
@@ -7438,26 +7438,6 @@
         "BB%": 10.2
       }
     ],
-    "Weston Wilson": [
-      {
-        "season": 2026,
-        "xSLG": 0.273,
-        "xwOBACON": 0.309,
-        "Avg Exit Velocity": 84.8,
-        "90th % EV": null,
-        "Barrel %": 3.8,
-        "Blasts/Contact": 0.1005,
-        "LA+SwtSpt%": 34.0,
-        "Avg Bat Speed": 72.0733,
-        "Fast Swing %": 0.1956,
-        "Avg Swing Length": 7.5587,
-        "Chase %": 25.6,
-        "K%": 31.7,
-        "Z-Contact%": 77.8,
-        "Whiff %": 33.1,
-        "BB%": 9.8
-      }
-    ],
     "Isiah Kiner-Falefa": [
       {
         "season": 2026,
@@ -7478,24 +7458,24 @@
         "BB%": 10.4
       }
     ],
-    "Jahmai Jones": [
+    "Weston Wilson": [
       {
         "season": 2026,
-        "xSLG": 0.428,
-        "xwOBACON": 0.439,
-        "Avg Exit Velocity": 90.6,
+        "xSLG": 0.273,
+        "xwOBACON": 0.309,
+        "Avg Exit Velocity": 84.8,
         "90th % EV": null,
-        "Barrel %": 10.8,
-        "Blasts/Contact": 0.1719,
-        "LA+SwtSpt%": 34.3,
-        "Avg Bat Speed": 73.2827,
-        "Fast Swing %": 0.3492,
-        "Avg Swing Length": 7.672,
-        "Chase %": 29.7,
-        "K%": 32.0,
-        "Z-Contact%": 76.8,
-        "Whiff %": 34.7,
-        "BB%": 9.4
+        "Barrel %": 3.8,
+        "Blasts/Contact": 0.1005,
+        "LA+SwtSpt%": 34.0,
+        "Avg Bat Speed": 72.0733,
+        "Fast Swing %": 0.1956,
+        "Avg Swing Length": 7.5587,
+        "Chase %": 25.6,
+        "K%": 31.7,
+        "Z-Contact%": 77.8,
+        "Whiff %": 33.1,
+        "BB%": 9.8
       }
     ],
     "Brett Bateman": [
@@ -7518,24 +7498,24 @@
         "BB%": 9.9
       }
     ],
-    "Yohendrick Pi\u00f1ango": [
+    "Jahmai Jones": [
       {
         "season": 2026,
-        "xSLG": 0.398,
-        "xwOBACON": 0.383,
-        "Avg Exit Velocity": 90.9,
+        "xSLG": 0.428,
+        "xwOBACON": 0.439,
+        "Avg Exit Velocity": 90.6,
         "90th % EV": null,
-        "Barrel %": 8.0,
-        "Blasts/Contact": 0.1743,
-        "LA+SwtSpt%": 35.2,
-        "Avg Bat Speed": 75.595,
-        "Fast Swing %": 0.5741,
-        "Avg Swing Length": 7.1493,
-        "Chase %": 35.2,
-        "K%": 24.4,
-        "Z-Contact%": 80.0,
-        "Whiff %": 25.6,
-        "BB%": 6.1
+        "Barrel %": 10.8,
+        "Blasts/Contact": 0.1719,
+        "LA+SwtSpt%": 34.3,
+        "Avg Bat Speed": 73.2827,
+        "Fast Swing %": 0.3492,
+        "Avg Swing Length": 7.672,
+        "Chase %": 29.7,
+        "K%": 32.0,
+        "Z-Contact%": 76.8,
+        "Whiff %": 34.7,
+        "BB%": 9.4
       }
     ],
     "Thomas Saggese": [
@@ -7556,6 +7536,26 @@
         "Z-Contact%": 79.0,
         "Whiff %": 28.0,
         "BB%": 7.2
+      }
+    ],
+    "Yohendrick Pi\u00f1ango": [
+      {
+        "season": 2026,
+        "xSLG": 0.398,
+        "xwOBACON": 0.383,
+        "Avg Exit Velocity": 90.9,
+        "90th % EV": null,
+        "Barrel %": 8.0,
+        "Blasts/Contact": 0.1743,
+        "LA+SwtSpt%": 35.2,
+        "Avg Bat Speed": 75.595,
+        "Fast Swing %": 0.5741,
+        "Avg Swing Length": 7.1493,
+        "Chase %": 35.2,
+        "K%": 24.4,
+        "Z-Contact%": 80.0,
+        "Whiff %": 25.6,
+        "BB%": 6.1
       }
     ],
     "Jordan Beck": [
@@ -7958,26 +7958,6 @@
         "BB%": 10.2
       }
     ],
-    "Jose Trevino": [
-      {
-        "season": 2026,
-        "xSLG": 0.295,
-        "xwOBACON": 0.271,
-        "Avg Exit Velocity": 85.8,
-        "90th % EV": null,
-        "Barrel %": 2.4,
-        "Blasts/Contact": 0.0919,
-        "LA+SwtSpt%": 30.2,
-        "Avg Bat Speed": 68.4347,
-        "Fast Swing %": 0.0259,
-        "Avg Swing Length": 7.1482,
-        "Chase %": 37.6,
-        "K%": 18.6,
-        "Z-Contact%": 88.3,
-        "Whiff %": 21.5,
-        "BB%": 0.6
-      }
-    ],
     "Davis Schneider": [
       {
         "season": 2026,
@@ -7996,6 +7976,26 @@
         "Z-Contact%": 76.7,
         "Whiff %": 32.5,
         "BB%": 18.6
+      }
+    ],
+    "Jose Trevino": [
+      {
+        "season": 2026,
+        "xSLG": 0.295,
+        "xwOBACON": 0.271,
+        "Avg Exit Velocity": 85.8,
+        "90th % EV": null,
+        "Barrel %": 2.4,
+        "Blasts/Contact": 0.0919,
+        "LA+SwtSpt%": 30.2,
+        "Avg Bat Speed": 68.4347,
+        "Fast Swing %": 0.0259,
+        "Avg Swing Length": 7.1482,
+        "Chase %": 37.6,
+        "K%": 18.6,
+        "Z-Contact%": 88.3,
+        "Whiff %": 21.5,
+        "BB%": 0.6
       }
     ],
     "Blake Dunn": [
@@ -8078,26 +8078,6 @@
         "BB%": 6.5
       }
     ],
-    "Dustin Harris": [
-      {
-        "season": 2026,
-        "xSLG": 0.36,
-        "xwOBACON": 0.321,
-        "Avg Exit Velocity": 85.2,
-        "90th % EV": null,
-        "Barrel %": 1.7,
-        "Blasts/Contact": 0.087,
-        "LA+SwtSpt%": 39.8,
-        "Avg Bat Speed": 66.7744,
-        "Fast Swing %": 0.0312,
-        "Avg Swing Length": 6.558,
-        "Chase %": 33.2,
-        "K%": 13.2,
-        "Z-Contact%": 87.5,
-        "Whiff %": 19.3,
-        "BB%": 7.2
-      }
-    ],
     "Drew Millas": [
       {
         "season": 2026,
@@ -8138,24 +8118,24 @@
         "BB%": 4.6
       }
     ],
-    "Victor Robles": [
+    "Dustin Harris": [
       {
         "season": 2026,
-        "xSLG": 0.321,
-        "xwOBACON": 0.29,
-        "Avg Exit Velocity": 83.5,
+        "xSLG": 0.36,
+        "xwOBACON": 0.321,
+        "Avg Exit Velocity": 85.2,
         "90th % EV": null,
         "Barrel %": 1.7,
-        "Blasts/Contact": 0.0652,
-        "LA+SwtSpt%": 32.2,
-        "Avg Bat Speed": 68.1286,
-        "Fast Swing %": 0.0252,
-        "Avg Swing Length": 6.7227,
-        "Chase %": 36.1,
-        "K%": 14.8,
-        "Z-Contact%": 89.0,
-        "Whiff %": 21.6,
-        "BB%": 6.0
+        "Blasts/Contact": 0.087,
+        "LA+SwtSpt%": 39.8,
+        "Avg Bat Speed": 66.7744,
+        "Fast Swing %": 0.0312,
+        "Avg Swing Length": 6.558,
+        "Chase %": 33.2,
+        "K%": 13.2,
+        "Z-Contact%": 87.5,
+        "Whiff %": 19.3,
+        "BB%": 7.2
       }
     ],
     "Mitch Garver": [
@@ -8178,23 +8158,23 @@
         "BB%": 14.8
       }
     ],
-    "Jimmy Crooks": [
+    "Victor Robles": [
       {
         "season": 2026,
-        "xSLG": 0.397,
-        "xwOBACON": 0.391,
-        "Avg Exit Velocity": 91.7,
+        "xSLG": 0.321,
+        "xwOBACON": 0.29,
+        "Avg Exit Velocity": 83.5,
         "90th % EV": null,
-        "Barrel %": 11.6,
-        "Blasts/Contact": 0.1515,
-        "LA+SwtSpt%": 37.9,
-        "Avg Bat Speed": 71.9016,
-        "Fast Swing %": 0.2063,
-        "Avg Swing Length": 7.1647,
-        "Chase %": 36.3,
-        "K%": 32.2,
-        "Z-Contact%": 75.6,
-        "Whiff %": 34.2,
+        "Barrel %": 1.7,
+        "Blasts/Contact": 0.0652,
+        "LA+SwtSpt%": 32.2,
+        "Avg Bat Speed": 68.1286,
+        "Fast Swing %": 0.0252,
+        "Avg Swing Length": 6.7227,
+        "Chase %": 36.1,
+        "K%": 14.8,
+        "Z-Contact%": 89.0,
+        "Whiff %": 21.6,
         "BB%": 6.0
       }
     ],
@@ -8218,24 +8198,24 @@
         "BB%": 5.4
       }
     ],
-    "Tyler Tolbert": [
+    "Jimmy Crooks": [
       {
         "season": 2026,
-        "xSLG": 0.307,
-        "xwOBACON": 0.322,
-        "Avg Exit Velocity": 84.7,
+        "xSLG": 0.397,
+        "xwOBACON": 0.391,
+        "Avg Exit Velocity": 91.7,
         "90th % EV": null,
-        "Barrel %": 2.9,
-        "Blasts/Contact": 0.0839,
-        "LA+SwtSpt%": 35.6,
-        "Avg Bat Speed": 69.1688,
-        "Fast Swing %": 0.0287,
-        "Avg Swing Length": 6.7262,
-        "Chase %": 27.6,
-        "K%": 20.9,
-        "Z-Contact%": 81.2,
-        "Whiff %": 29.8,
-        "BB%": 8.1
+        "Barrel %": 11.6,
+        "Blasts/Contact": 0.1515,
+        "LA+SwtSpt%": 37.9,
+        "Avg Bat Speed": 71.9016,
+        "Fast Swing %": 0.2063,
+        "Avg Swing Length": 7.1647,
+        "Chase %": 36.3,
+        "K%": 32.2,
+        "Z-Contact%": 75.6,
+        "Whiff %": 34.2,
+        "BB%": 6.0
       }
     ],
     "Leo Rivas": [
@@ -8258,24 +8238,24 @@
         "BB%": 10.8
       }
     ],
-    "Adam Frazier": [
+    "Tyler Tolbert": [
       {
         "season": 2026,
-        "xSLG": 0.294,
-        "xwOBACON": 0.321,
-        "Avg Exit Velocity": 85.6,
+        "xSLG": 0.307,
+        "xwOBACON": 0.322,
+        "Avg Exit Velocity": 84.7,
         "90th % EV": null,
-        "Barrel %": 2.1,
-        "Blasts/Contact": 0.0365,
-        "LA+SwtSpt%": 35.1,
-        "Avg Bat Speed": 65.1703,
-        "Fast Swing %": 0.0156,
-        "Avg Swing Length": 6.8321,
-        "Chase %": 36.5,
-        "K%": 26.5,
-        "Z-Contact%": 84.4,
-        "Whiff %": 26.4,
-        "BB%": 7.5
+        "Barrel %": 2.9,
+        "Blasts/Contact": 0.0839,
+        "LA+SwtSpt%": 35.6,
+        "Avg Bat Speed": 69.1688,
+        "Fast Swing %": 0.0287,
+        "Avg Swing Length": 6.7262,
+        "Chase %": 27.6,
+        "K%": 20.9,
+        "Z-Contact%": 81.2,
+        "Whiff %": 29.8,
+        "BB%": 8.1
       }
     ],
     "Christian Moore": [
@@ -8295,6 +8275,26 @@
         "K%": 32.7,
         "Z-Contact%": 81.8,
         "Whiff %": 31.7,
+        "BB%": 7.5
+      }
+    ],
+    "Adam Frazier": [
+      {
+        "season": 2026,
+        "xSLG": 0.294,
+        "xwOBACON": 0.321,
+        "Avg Exit Velocity": 85.6,
+        "90th % EV": null,
+        "Barrel %": 2.1,
+        "Blasts/Contact": 0.0365,
+        "LA+SwtSpt%": 35.1,
+        "Avg Bat Speed": 65.1703,
+        "Fast Swing %": 0.0156,
+        "Avg Swing Length": 6.8321,
+        "Chase %": 36.5,
+        "K%": 26.5,
+        "Z-Contact%": 84.4,
+        "Whiff %": 26.4,
         "BB%": 7.5
       }
     ],
@@ -8378,26 +8378,6 @@
         "BB%": 7.6
       }
     ],
-    "Kyle Teel": [
-      {
-        "season": 2026,
-        "xSLG": 0.375,
-        "xwOBACON": 0.431,
-        "Avg Exit Velocity": 85.7,
-        "90th % EV": null,
-        "Barrel %": 11.4,
-        "Blasts/Contact": 0.1212,
-        "LA+SwtSpt%": 41.4,
-        "Avg Bat Speed": 72.1134,
-        "Fast Swing %": 0.2915,
-        "Avg Swing Length": 6.9017,
-        "Chase %": 31.3,
-        "K%": 35.4,
-        "Z-Contact%": 76.8,
-        "Whiff %": 35.6,
-        "BB%": 13.2
-      }
-    ],
     "MJ Melendez": [
       {
         "season": 2026,
@@ -8418,24 +8398,24 @@
         "BB%": 11.8
       }
     ],
-    "Osleivis Basabe": [
+    "Kyle Teel": [
       {
         "season": 2026,
-        "xSLG": 0.343,
-        "xwOBACON": 0.314,
-        "Avg Exit Velocity": 87.6,
+        "xSLG": 0.375,
+        "xwOBACON": 0.431,
+        "Avg Exit Velocity": 85.7,
         "90th % EV": null,
-        "Barrel %": 6.9,
-        "Blasts/Contact": 0.1395,
-        "LA+SwtSpt%": 34.3,
-        "Avg Bat Speed": 73.7436,
-        "Fast Swing %": 0.3665,
-        "Avg Swing Length": 7.2984,
-        "Chase %": 34.5,
-        "K%": 20.3,
-        "Z-Contact%": 81.0,
-        "Whiff %": 23.3,
-        "BB%": 6.3
+        "Barrel %": 11.4,
+        "Blasts/Contact": 0.1212,
+        "LA+SwtSpt%": 41.4,
+        "Avg Bat Speed": 72.1134,
+        "Fast Swing %": 0.2915,
+        "Avg Swing Length": 6.9017,
+        "Chase %": 31.3,
+        "K%": 35.4,
+        "Z-Contact%": 76.8,
+        "Whiff %": 35.6,
+        "BB%": 13.2
       }
     ],
     "Tommy Troy": [
@@ -8456,6 +8436,26 @@
         "Z-Contact%": 81.9,
         "Whiff %": 25.9,
         "BB%": 9.1
+      }
+    ],
+    "Osleivis Basabe": [
+      {
+        "season": 2026,
+        "xSLG": 0.343,
+        "xwOBACON": 0.314,
+        "Avg Exit Velocity": 87.6,
+        "90th % EV": null,
+        "Barrel %": 6.9,
+        "Blasts/Contact": 0.1395,
+        "LA+SwtSpt%": 34.3,
+        "Avg Bat Speed": 73.7436,
+        "Fast Swing %": 0.3665,
+        "Avg Swing Length": 7.2984,
+        "Chase %": 34.5,
+        "K%": 20.3,
+        "Z-Contact%": 81.0,
+        "Whiff %": 23.3,
+        "BB%": 6.3
       }
     ],
     "Carlos Correa": [
@@ -8538,26 +8538,6 @@
         "BB%": 4.3
       }
     ],
-    "Abimelec Ortiz": [
-      {
-        "season": 2026,
-        "xSLG": 0.382,
-        "xwOBACON": 0.348,
-        "Avg Exit Velocity": 89.7,
-        "90th % EV": null,
-        "Barrel %": 7.5,
-        "Blasts/Contact": 0.1023,
-        "LA+SwtSpt%": 39.8,
-        "Avg Bat Speed": 75.8001,
-        "Fast Swing %": 0.6222,
-        "Avg Swing Length": 7.3352,
-        "Chase %": 37.1,
-        "K%": 26.5,
-        "Z-Contact%": 85.0,
-        "Whiff %": 23.4,
-        "BB%": 5.1
-      }
-    ],
     "Jordan Lawlar": [
       {
         "season": 2026,
@@ -8576,6 +8556,26 @@
         "Z-Contact%": 83.5,
         "Whiff %": 26.9,
         "BB%": 3.7
+      }
+    ],
+    "Abimelec Ortiz": [
+      {
+        "season": 2026,
+        "xSLG": 0.382,
+        "xwOBACON": 0.348,
+        "Avg Exit Velocity": 89.7,
+        "90th % EV": null,
+        "Barrel %": 7.5,
+        "Blasts/Contact": 0.1023,
+        "LA+SwtSpt%": 39.8,
+        "Avg Bat Speed": 75.8001,
+        "Fast Swing %": 0.6222,
+        "Avg Swing Length": 7.3352,
+        "Chase %": 37.1,
+        "K%": 26.5,
+        "Z-Contact%": 85.0,
+        "Whiff %": 23.4,
+        "BB%": 5.1
       }
     ],
     "Matt Wallner": [
@@ -8622,7 +8622,7 @@
       {
         "season": 2026,
         "xSLG": 0.286,
-        "xwOBACON": 0.331,
+        "xwOBACON": 0.33,
         "Avg Exit Velocity": 90.3,
         "90th % EV": null,
         "Barrel %": 7.7,
@@ -8958,26 +8958,6 @@
         "BB%": 3.4
       }
     ],
-    "Juan Brito": [
-      {
-        "season": 2026,
-        "xSLG": 0.365,
-        "xwOBACON": 0.339,
-        "Avg Exit Velocity": 85.3,
-        "90th % EV": null,
-        "Barrel %": 6.2,
-        "Blasts/Contact": 0.1098,
-        "LA+SwtSpt%": 33.3,
-        "Avg Bat Speed": 69.6511,
-        "Fast Swing %": 0.0459,
-        "Avg Swing Length": 7.4878,
-        "Chase %": 32.1,
-        "K%": 22.6,
-        "Z-Contact%": 82.5,
-        "Whiff %": 27.2,
-        "BB%": 6.1
-      }
-    ],
     "Josh Rojas": [
       {
         "season": 2026,
@@ -8996,6 +8976,26 @@
         "Z-Contact%": 90.3,
         "Whiff %": 19.2,
         "BB%": 4.3
+      }
+    ],
+    "Juan Brito": [
+      {
+        "season": 2026,
+        "xSLG": 0.365,
+        "xwOBACON": 0.339,
+        "Avg Exit Velocity": 85.3,
+        "90th % EV": null,
+        "Barrel %": 6.2,
+        "Blasts/Contact": 0.1098,
+        "LA+SwtSpt%": 33.3,
+        "Avg Bat Speed": 69.6511,
+        "Fast Swing %": 0.0459,
+        "Avg Swing Length": 7.4878,
+        "Chase %": 32.1,
+        "K%": 22.6,
+        "Z-Contact%": 82.5,
+        "Whiff %": 27.2,
+        "BB%": 6.1
       }
     ],
     "Will Benson": [
@@ -9018,26 +9018,6 @@
         "BB%": 14.0
       }
     ],
-    "Nelson Vel\u00e1zquez": [
-      {
-        "season": 2026,
-        "xSLG": 0.486,
-        "xwOBACON": 0.482,
-        "Avg Exit Velocity": 94.8,
-        "90th % EV": null,
-        "Barrel %": 13.8,
-        "Blasts/Contact": 0.2195,
-        "LA+SwtSpt%": 41.5,
-        "Avg Bat Speed": 74.6553,
-        "Fast Swing %": 0.5202,
-        "Avg Swing Length": 7.4397,
-        "Chase %": 31.6,
-        "K%": 33.6,
-        "Z-Contact%": 73.6,
-        "Whiff %": 39.2,
-        "BB%": 8.0
-      }
-    ],
     "Brandon Lockridge": [
       {
         "season": 2026,
@@ -9056,6 +9036,26 @@
         "Z-Contact%": 79.0,
         "Whiff %": 29.1,
         "BB%": 9.7
+      }
+    ],
+    "Nelson Vel\u00e1zquez": [
+      {
+        "season": 2026,
+        "xSLG": 0.486,
+        "xwOBACON": 0.482,
+        "Avg Exit Velocity": 94.8,
+        "90th % EV": null,
+        "Barrel %": 13.8,
+        "Blasts/Contact": 0.2195,
+        "LA+SwtSpt%": 41.5,
+        "Avg Bat Speed": 74.6553,
+        "Fast Swing %": 0.5202,
+        "Avg Swing Length": 7.4397,
+        "Chase %": 31.6,
+        "K%": 33.6,
+        "Z-Contact%": 73.6,
+        "Whiff %": 39.2,
+        "BB%": 8.0
       }
     ],
     "Harrison Bader": [
@@ -9082,7 +9082,7 @@
       {
         "season": 2026,
         "xSLG": 0.4,
-        "xwOBACON": 0.403,
+        "xwOBACON": 0.404,
         "Avg Exit Velocity": 88.5,
         "90th % EV": null,
         "Barrel %": 12.7,
@@ -9158,26 +9158,6 @@
         "BB%": 6.6
       }
     ],
-    "Christopher Morel": [
-      {
-        "season": 2026,
-        "xSLG": 0.234,
-        "xwOBACON": 0.273,
-        "Avg Exit Velocity": 87.2,
-        "90th % EV": null,
-        "Barrel %": 3.2,
-        "Blasts/Contact": 0.1468,
-        "LA+SwtSpt%": 25.4,
-        "Avg Bat Speed": 76.2656,
-        "Fast Swing %": 0.6235,
-        "Avg Swing Length": 8.0174,
-        "Chase %": 34.7,
-        "K%": 33.3,
-        "Z-Contact%": 71.3,
-        "Whiff %": 35.1,
-        "BB%": 5.7
-      }
-    ],
     "Austin Hays": [
       {
         "season": 2026,
@@ -9196,6 +9176,26 @@
         "Z-Contact%": 76.9,
         "Whiff %": 33.8,
         "BB%": 3.8
+      }
+    ],
+    "Christopher Morel": [
+      {
+        "season": 2026,
+        "xSLG": 0.234,
+        "xwOBACON": 0.273,
+        "Avg Exit Velocity": 87.2,
+        "90th % EV": null,
+        "Barrel %": 3.2,
+        "Blasts/Contact": 0.1468,
+        "LA+SwtSpt%": 25.4,
+        "Avg Bat Speed": 76.2656,
+        "Fast Swing %": 0.6235,
+        "Avg Swing Length": 8.0174,
+        "Chase %": 34.7,
+        "K%": 33.3,
+        "Z-Contact%": 71.3,
+        "Whiff %": 35.1,
+        "BB%": 5.7
       }
     ],
     "Jase Bowen": [
@@ -10790,7 +10790,7 @@
         "Avg Exit Velo": 87.8,
         "Barrel%": 4.0,
         "xBA": 0.235,
-        "xSLG": 0.331,
+        "xSLG": 0.332,
         "xwOBA": 0.277,
         "Avg FB Velo": 91.798116,
         "Whiff%": 23.1,
