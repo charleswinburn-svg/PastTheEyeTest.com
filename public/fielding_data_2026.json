@@ -16439,9 +16439,9 @@
         },
         "categories": {
           "frv": {
-            "display": "-12.4",
+            "display": "-12.3",
             "pctile": 5,
-            "value": -12.4
+            "value": -12.3
           },
           "drp": {
             "display": "-1.5",
@@ -41991,9 +41991,9 @@
           "innings": 1289.2,
           "categories": {
             "frv": {
-              "display": "1.6",
+              "display": "1.7",
               "pctile": 62,
-              "value": 1.6
+              "value": 1.7
             },
             "drp": {
               "display": "-0.4",
@@ -105835,9 +105835,9 @@
           "innings": 1065.1,
           "categories": {
             "frv": {
-              "display": "1.5",
+              "display": "1.6",
               "pctile": 54,
-              "value": 1.5
+              "value": 1.6
             },
             "drp": {
               "display": "-0.6",
@@ -108310,6 +108310,6 @@
       "FanGraphs",
       "BP"
     ],
-    "generated_at": "2026-12-23 14:02:30 UTC"
+    "generated_at": "2026-12-24 14:02:00 UTC"
   }
 }
