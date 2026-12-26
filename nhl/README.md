@@ -139,6 +139,9 @@ logged as "games: FAILED" and never stops the ratings from being published.
   in any case, so it never overlaps the nightly run). Its log is `/var/lib/pte-nhl/logs/games_live_latest.log`.
 - **Which days, nightly:** the last three days every night, plus any day still waiting on a game (unfinished, or the NHL's shift
   chart not complete yet) for up to a week.
+- **Complete shift charts only:** a chart must cover every period and match the NHL box score's ice time (within 60
+  skater-seconds) before a game is scored. If the shift API is short, the printed shift reports are used; if they are
+  too, the game waits. After a week the closest chart is used (`nhl_live/shifts.py`).
 - **"Better than" pool:** the season's baselines and every player-game so far are rebuilt once a week, in
   `game_cards/live/`. The first run of a season reads every game played so far, so it takes a while.
 - **Backfill or rebuild by hand:**
