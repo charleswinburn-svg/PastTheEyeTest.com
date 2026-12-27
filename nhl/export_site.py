@@ -29,6 +29,8 @@ TIER_SLOTS = {"F": [("1st line", 3), ("2nd line", 3), ("3rd line", 3), ("4th lin
               "G": [("Starter (1)", 1), ("1B", 0.5)]}
 TIER_LAST = {"F": "Depth", "D": "Depth", "G": "Backup"}
 TIER_COLS = {"WAR": "war_1y", "GAR": "gar_1y", "GAA": "gaa_1y"}
+RATE_MIN = 1200          # the impact chart's full-season view: skaters per this many minutes, all situations
+RATE_FLOOR = 200         # skaters under this many minutes are left out of that view
 
 # z-scores against the league average: (value column, column that says a player is ranked there, sign)
 SKATER_Z = [("xgf60_{v}", "off_{v}_pct", 1), ("xga60_{v}", "def_{v}_pct", -1), ("fin_{v}", "fin_{v}_pct", 1),
@@ -150,9 +152,11 @@ def dump(path, obj):
 def build_history(published, kinds, seasons, teams):
     """Each player's WAR / GAR / GAA, tier and games played by season; where the tier lines fell;
     and how many games the average team had played each season, which the site uses to put the
-    tier lines on a per-82 basis. `published(name)` returns a season file as it will be served."""
-    history = {"columns": ["season", "team", "war", "gar", "gaa", "tier_war", "tier_gar", "tier_gaa", "gp"],
-               "players": {}, "cuts": {},
+    goalie tier lines on a per-82 basis. Skaters go per RATE_MIN minutes instead: `cuts_rate` holds their
+    tier lines from ranking everyone with RATE_FLOOR minutes on that rate, with the same number of
+    places per tier. `published(name)` returns a season file as it will be served."""
+    history = {"columns": ["season", "team", "war", "gar", "gaa", "tier_war", "tier_gar", "tier_gaa", "gp", "min"],
+               "players": {}, "cuts": {}, "rate": {"minutes": RATE_MIN, "floor": RATE_FLOOR}, "cuts_rate": {},
                "games": {str(int(y)): round(float(g), 2) for y, g in teams.groupby("season").gp.mean().items()}}
     for kind in kinds:
         gp = "gp" if kind == "skaters" else "games"
@@ -162,10 +166,18 @@ def build_history(published, kinds, seasons, teams):
             need = ["team", "war_1y", "gar_1y", "gaa_1y", "tier_WAR", "tier_GAR", "tier_GAA", gp]
             if any(c not in ix for c in need + ["player_id", "pos_group"]):
                 continue
+            mins = ix.get("min_all_1y")                       # goalie files have no minutes
+            rates, clubs = {}, set()
             for row in f["rows"]:
                 if row[ix["tier_WAR"]] is None:               # did not play that season
                     continue
-                history["players"].setdefault(str(row[ix["player_id"]]), []).append([y] + [row[ix[c]] for c in need])
+                played = row[mins] if mins is not None else None
+                history["players"].setdefault(str(row[ix["player_id"]]), []).append([y] + [row[ix[c]] for c in need] + [played])
+                clubs.add(row[ix["team"]])
+                if played is not None and played >= RATE_FLOOR:
+                    for m, col in TIER_COLS.items():
+                        if row[ix[col]] is not None:
+                            rates.setdefault((row[ix["pos_group"]], m), []).append(row[ix[col]] * RATE_MIN / played)
                 # the lowest value in each tier is the line between it and the tier below
                 for m, col in TIER_COLS.items():
                     tier, val = row[ix[f"tier_{m}"]], row[ix[col]]
@@ -173,6 +185,12 @@ def build_history(published, kinds, seasons, teams):
                         continue
                     slot = history["cuts"].setdefault(row[ix["pos_group"]], {}).setdefault(m, {}).setdefault(str(y), {})
                     slot[tier] = val if tier not in slot else min(slot[tier], val)
+            for (g, m), vals in rates.items():
+                vals.sort(reverse=True)
+                places, slot = 0, history["cuts_rate"].setdefault(g, {}).setdefault(m, {}).setdefault(str(y), {})
+                for tier, n in TIER_SLOTS[g]:
+                    places += n * len(clubs)
+                    slot[tier] = round(vals[min(int(places), len(vals)) - 1], 4)
     return history
 
 
