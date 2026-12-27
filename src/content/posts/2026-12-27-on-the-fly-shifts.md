@@ -50,7 +50,7 @@ The first reason is that when the model was not sure, it picked the neutral zone
   <figcaption>Figure 4: Model correctness using all 3 zones, and neutral zone reliability</figcaption>
 </figure>
 
-After searching for the culprit, the verdict was simpler than I originally thought. The puck simply does not spend much time in the neutral zone, and when testing against the puck tracking. When combined with possible clock error adjustments, it’s really impossible to decipher neutral zone shifts from pucks that are across the blue line. The puck spends ≈2-4 seconds on average in the neutral zone, on average, while it spans close to 10-15 seconds on average when across the blue line.
+After searching for the culprit, the verdict was simpler than I originally thought. The puck simply does not spend much time in the neutral zone, and that showed up when testing against the puck tracking. When combined with possible clock error adjustments, it’s really impossible to decipher neutral zone shifts from pucks that are across the blue line. The puck spends ≈2-4 seconds on average in the neutral zone, on average, while it spans close to 10-15 seconds on average when across the blue line.
 
 <figure>
   <img src="/posts/on-the-fly-shifts/fig5-time-in-zone.png" alt="How long the puck stays in each zone, and how often the zone is the same after a clock error of up to 3 seconds" loading="lazy" />
@@ -68,7 +68,7 @@ For the final tests, I trained against the events in which we know where the puc
   <figcaption>Figure 6: Full model results on known shifts, split by NHL events + Big Data Cup puck tracking. Simple guess (gray) = always guessing attacking zone</figcaption>
 </figure>
 
-As displayed, the final model picked the right half of the ice 87% of the time, and wins by just guessing the offensive zone when 1, 2, or 3+ players are changing at one time. The model is honest when displaying the odds as it gets more certain, though there is some gray area when it is too close to call (usually within 10 feet of the red line). The real gain is with forwards, as the model gets them right closer to 68% of the time, which shows a 23.64% relative gain in puck tracking testing. A big reason as to why forwards get a big gain is because they get off the ice a lot more when the puck is in transition (or moving up the ice), leading to there being a 12% share being within 50%-60% model certainty, but when it is certain for transition events, the puck usually starts in the forward’s own zone.
+As displayed, the final model picked the right half of the ice 87% of the time, and beats just guessing the offensive zone when 1, 2, or 3+ players are changing at one time. The model is honest when displaying the odds as it gets more certain, though there is some gray area when it is too close to call (usually within 10 feet of the red line). The real gain is with forwards, as the model gets them right closer to 68% of the time, which shows a 23.64% relative gain in puck tracking testing. A big reason as to why forwards get a big gain is because they get off the ice a lot more when the puck is in transition (or moving up the ice), leading to there being a 12% share being within 50%-60% model certainty, but when it is certain for transition events, the puck usually starts in the forward’s own zone.
 
 <figure>
   <img src="/posts/on-the-fly-shifts/fig7-puck-location.png" alt="Puck location at on-the-fly changes in 2025-26, all skaters, forwards and defensemen" loading="lazy" />
