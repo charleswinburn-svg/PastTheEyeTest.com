@@ -209,7 +209,7 @@ export default function PlayerCard({ p, kind, v, season, seasonDone, zRef, histo
   const { theme: t, isDark } = useTheme();
   const cardRef = useRef(null), captureRef = useRef(null);
   const [measure, setMeasure] = useState("WAR");
-  const [basis, setBasis] = useState("full");         // impact chart: "full" = per full season (82 or 84 GP), "raw" = season totals
+  const [basis, setBasis] = useState("full");         // impact chart: "full" = per 1,200 minutes (goalies: per 82 or 84 GP), "raw" = season totals
   const [saving, setSaving] = useState(false);
   const [showNumbers, setShowNumbers] = useState(false);
   // the chart under the percentiles: the impact chart or the game score chart, as the reader last chose
@@ -313,13 +313,13 @@ export default function PlayerCard({ p, kind, v, season, seasonDone, zRef, histo
       <GameScoreChart view={chartView} log={gameLog} season={season} width={leftW} height={k.chartH} big={wide} t={t} isDark={isDark} />
     </Section>
   ) : (
-    <Section t={t} k={k} title={`${basis === "full" ? "Impact per full season" : "Impact by season"} · ${unit}`}
+    <Section t={t} k={k} title={`${basis !== "full" ? "Impact by season" : !goalie && history?.rate ? `Impact per ${history.rate.minutes.toLocaleString("en-US")} minutes` : "Impact per full season"} · ${unit}`}
       right={<div style={{ display: "flex", gap: 6, flexShrink: 0, flexWrap: "wrap", justifyContent: "flex-end" }}>
         {picker}
         <Segmented small t={t} value={basis} onChange={setBasis} options={[["full", "Full season"], ["raw", "Total"]]} />
         <Segmented small t={t} value={measure} onChange={setMeasure} options={MEASURES.map(m => [m.id, m.id])} />
       </div>}>
-      <ImpactChart rows={mine} cuts={history?.cuts?.[p.pos_group]} games={history?.games} perSeason={basis === "full"}
+      <ImpactChart rows={mine} cuts={history?.cuts?.[p.pos_group]} rateCuts={history?.cuts_rate?.[p.pos_group]} rate={history?.rate} games={history?.games} perSeason={basis === "full"}
         pos={p.pos_group} seasons={seasons} inProgress={inProgressSeason} measure={measure} width={leftW} height={k.chartH} big={wide} t={t} />
     </Section>
   );

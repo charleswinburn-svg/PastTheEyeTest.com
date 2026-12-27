@@ -9,10 +9,12 @@ import { seasonLabel, seasonShort, seasonGames } from "./nhlData.js";
 // that season. A tier's lower edge in a season is the lowest value that made it, so the
 // edges move from season to season; they are drawn as smooth curves, not a block per season.
 //
-// Per full season (`perSeason`): his value is scaled by L / his games played, and each tier line
-// by L / the games the average team had played that season, where L is that season's length
-// (82, or 84 from 2026-27). A tier line then reads as the pace of the last player to make that
-// tier. Seasons under MIN_GP games are left off: too few to scale.
+// Full season (`perSeason`), skaters: his value per 1,200 minutes of ice time (`rate.minutes`),
+// over tier lines ranked on that same rate (`rateCuts`). Seasons under `rate.floor` minutes are
+// left off: too few to scale.
+// Goalies have no minutes in the data, so theirs stays on games: his value is scaled by L / his
+// games played, and each tier line by L / the games the average team had played that season, where
+// L is that season's length (82, or 84 from 2026-27). Seasons under MIN_GP games are left off.
 //
 // Shapes are SVG; every piece of text is HTML laid over it, so the numbers stay in the
 // site's number font on screen and in the saved PNG (html2canvas draws an <svg> as a
@@ -20,7 +22,7 @@ import { seasonLabel, seasonShort, seasonGames } from "./nhlData.js";
 // ═══════════════════════════════════════════════════════════
 
 const PAD = { left: 46, right: 14, top: 12, bottom: 24 };
-const COL = { war: 2, gar: 3, gaa: 4 }, TIER_COL = { tier_war: 5, tier_gar: 6, tier_gaa: 7 }, GP_COL = 8;
+const COL = { war: 2, gar: 3, gaa: 4 }, TIER_COL = { tier_war: 5, tier_gar: 6, tier_gaa: 7 }, GP_COL = 8, MIN_COL = 9;
 const MIN_GP = 10;
 
 // Monotone cubic segments through the points (never overshoots a value).
@@ -50,7 +52,7 @@ function bandPath(upper, lower) {
   return `M${f(upper[0][0])},${f(upper[0][1])} ${forward(u)} L${f(lower[lower.length - 1][0])},${f(lower[lower.length - 1][1])} ${backward(l)} Z`;
 }
 
-export default function ImpactChart({ rows, cuts, games, perSeason, pos, seasons, inProgress, measure, width, height = 300, big, t }) {
+export default function ImpactChart({ rows, cuts, rateCuts, rate, games, perSeason, pos, seasons, inProgress, measure, width, height = 300, big, t }) {
   const fs = big ? { tick: 12, point: 15, legend: 14, note: 12, sw: 14 } : { tick: 10, point: 12, legend: 11, note: 10, sw: 12 };
   const boxRef = useRef(null);
   const clipId = "nhl-impact-" + useId().replace(/[^a-zA-Z0-9]/g, "");   // two charts can be on the page while saving
@@ -61,18 +63,24 @@ export default function ImpactChart({ rows, cuts, games, perSeason, pos, seasons
     const tiers = TIERS[pos] || [];
     const edges = tiers.slice(0, -1);                           // tiers that have a lower edge
     const banded = pos === "G" ? tiers : edges;                 // tiers drawn as a colored band
-    const scaled = perSeason && games;                             // older history files have no games played
+    const byMin = !!(perSeason && rate && rateCuts);             // skaters: per 1,200 minutes
+    const scaled = !!(perSeason && (byMin || games));            // older history files have no games played
+    const cutAt = (y, n) => {
+      const c = (byMin ? rateCuts : cuts)?.[M.id]?.[y]?.[n];
+      return c == null || !scaled || byMin ? c : games[y] ? c * seasonGames(y) / games[y] : null;
+    };
     const all = (rows || []).map(r => {
-      const raw = r[COL[M.col]], gp = r[GP_COL] ?? null;
-      const value = !scaled || raw == null ? raw : gp >= MIN_GP ? raw * seasonGames(r[0]) / gp : null;
-      return { season: r[0], team: r[1], raw, gp, value, tier: r[TIER_COL[M.tier]] };
+      const raw = r[COL[M.col]], gp = r[GP_COL] ?? null, min = r[MIN_COL] ?? null;
+      const value = !scaled || raw == null ? raw
+        : byMin ? (min >= rate.floor ? raw * rate.minutes / min : null)
+        : gp >= MIN_GP ? raw * seasonGames(r[0]) / gp : null;
+      // per 1,200 minutes, the tier is the band his rate falls in, not where his total ranked
+      const tier = byMin && value != null ? edges.find(n => value >= cutAt(r[0], n)) || tiers[tiers.length - 1] : r[TIER_COL[M.tier]];
+      return { season: r[0], team: r[1], raw, gp, min, value, tier };
     }).filter(d => d.raw != null && seasons.includes(d.season));
     const mine = all.filter(d => d.value != null);
     const few = Object.fromEntries(all.filter(d => d.value == null).map(d => [d.season, d]));
-    const cut = seasons.map(y => edges.map(n => {
-      const c = cuts?.[M.id]?.[y]?.[n];
-      return c == null || !scaled ? c : games[y] ? c * seasonGames(y) / games[y] : null;
-    }));
+    const cut = seasons.map(y => edges.map(n => cutAt(y, n)));
     const flat = cut.flat().filter(v => v != null);
     const mineVals = mine.map(d => d.value);
     if (!flat.length && !mineVals.length) return null;
@@ -105,10 +113,12 @@ export default function ImpactChart({ rows, cuts, games, perSeason, pos, seasons
       d: bandPath(across(j ? edgeVals[j - 1] : top), across(j < edgeVals.length ? edgeVals[j] : bottom)),
     }));
     const pts = mine.map(d => ({ ...d, i: seasons.indexOf(d.season), x: x(seasons.indexOf(d.season)), y: y(d.value) }));
-    return { tiers, banded, bands, pts, few, scaled, line: linePath(pts.map(p => [p.x, p.y])), x, y, bw, lo, hi, plotH,
+    return { tiers, banded, bands, pts, few, scaled, byMin, line: linePath(pts.map(p => [p.x, p.y])), x, y, bw, lo, hi, plotH,
              ticks: niceTicks(lo, hi), zeroY: lo < 0 && hi > 0 ? y(0) : null };
-  }, [rows, cuts, games, perSeason, pos, seasons, M, width, height]);
+  }, [rows, cuts, rateCuts, rate, games, perSeason, pos, seasons, M, width, height]);
 
+  const per = g?.byMin ? rate.minutes.toLocaleString("en-US") : null;           // "1,200"
+  const amount = d => (g.byMin ? `${Math.round(d.min ?? 0).toLocaleString("en-US")} min` : `${d.gp ?? "?"} GP`);
   if (!g) return <div style={{ color: t.textFaint, fontSize: 12, padding: "12px 0" }}>No seasons to show.</div>;
 
   const onMove = e => {
@@ -181,8 +191,8 @@ export default function ImpactChart({ rows, cuts, games, perSeason, pos, seasons
             <div style={{ fontWeight: 800, color: t.text }}>{seasonLabel(seasons[hover])}{seasons[hover] === inProgress ? " (in progress)" : ""}</div>
             {hp ? (
               <>
-                <div>{hp.team} · {M.id}{g.scaled ? `/${seasonGames(hp.season)}` : ""} <b style={{ color: t.text }}>{fixed(hp.value, 2)}</b></div>
-                {g.scaled && <div>{M.id} <b style={{ color: t.text }}>{fixed(hp.raw, 2)}</b> in {hp.gp} GP</div>}
+                <div>{hp.team} · {M.id}{g.byMin ? ` per ${per} min` : g.scaled ? `/${seasonGames(hp.season)}` : ""} <b style={{ color: t.text }}>{fixed(hp.value, 2)}</b></div>
+                {g.scaled && <div>{M.id} <b style={{ color: t.text }}>{fixed(hp.raw, 2)}</b> in {amount(hp)}</div>}
                 <div style={{ display: "flex", alignItems: "center", gap: 5 }}>
                   <span style={{ width: 9, height: 9, borderRadius: 2, background: TIER_COLORS[pos]?.[hp.tier] || "transparent",
                                  border: TIER_COLORS[pos]?.[hp.tier] ? "none" : `1px dashed ${t.textFaint}` }} />
@@ -190,18 +200,20 @@ export default function ImpactChart({ rows, cuts, games, perSeason, pos, seasons
                 </div>
               </>
             ) : hf ? (
-              <div style={{ color: t.textFaint }}>{hf.team} · {M.id} {fixed(hf.raw, 2)} in {hf.gp ?? "?"} GP<br />Under {MIN_GP} games, not scaled to {seasonGames(hf.season)}</div>
+              <div style={{ color: t.textFaint }}>{hf.team} · {M.id} {fixed(hf.raw, 2)} in {amount(hf)}<br />{g.byMin ? `Under ${rate.floor} minutes, not scaled to ${per}` : `Under ${MIN_GP} games, not scaled to ${seasonGames(hf.season)}`}</div>
             ) : <div style={{ color: t.textFaint }}>Did not play</div>}
           </div>
         )}
       </div>
       {inProgress != null && seasons.includes(inProgress) && (
         <div style={{ fontSize: fs.note, color: t.textFaint, marginTop: 6 }}>* {seasonLabel(inProgress)} is in progress, so {g.scaled
-          ? `its per-${seasonGames(inProgress)} pace is from a small sample.` : "its totals and tier lines are still small."}</div>
+          ? `its per-${g.byMin ? `${per}-minute` : seasonGames(inProgress)} pace is from a small sample.` : "its totals and tier lines are still small."}</div>
       )}
       {g.scaled && (
         <div style={{ fontSize: fs.note, color: t.textFaint, marginTop: 4 }}>
-          Full season = 82 games (84 from 2026-27): his total × that ÷ his games; tier lines × that ÷ team games. Under {MIN_GP} GP left off.
+          {g.byMin
+            ? `Full season = ${per} minutes of ice time: his total × ${per} ÷ his minutes, all situations; tier lines rank skaters on the same rate. Under ${rate.floor} minutes left off.`
+            : `Full season = 82 games (84 from 2026-27): his total × that ÷ his games; tier lines × that ÷ team games. Under ${MIN_GP} GP left off.`}
         </div>
       )}
     </div>
