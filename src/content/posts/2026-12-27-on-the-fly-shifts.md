@@ -25,7 +25,7 @@ The NHL allows play-by-play and shift charts to be published publicly after ever
   <figcaption>Figure 1: How the model was built</figcaption>
 </figure>
 
-A simpler illustration of the above pipeline is this rink visual, which shows the actual model inputs. This is a real shift from Winnipeg vs. Nashville, specifically at 10:31 in the 1st period.
+A simpler illustration of the above pipeline is this rink visual, which shows the actual model inputs. This is a real shift from Winnipeg vs. Vancouver, specifically at 10:31 in the 1st period.
 
 <figure>
   <img src="/posts/on-the-fly-shifts/fig2-real-shift.jpg" alt="Rink diagram of one hidden event, the inputs used and their share of importance, and the model’s verdict: attacking half, 97%, correct" loading="lazy" />
