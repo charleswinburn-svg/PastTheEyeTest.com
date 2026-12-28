@@ -350,7 +350,17 @@ def stage_export(a):
 
 
 def stage_games(a):
-    """The game cards: every finished game's players in goals above replacement (nhl_live/publish.py)."""
+    """The game cards and game logs, then the team files, which are built from the logs."""
+    game_cards()
+    try:
+        from . import team_pages
+        team_pages.write(SITE, team_pages.caches(DATA), log=log)
+    except Exception as e:                                  # an extra too
+        log(f"team pages: FAILED ({type(e).__name__}: {e}); yesterday's stay up")
+
+
+def game_cards():
+    """Every finished game's players in goals above replacement (nhl_live/publish.py)."""
     models = Path(os.environ.get("NHL_GAME_MODELS", DATA / "game_cards"))
     try:
         from nhl_live import notebook

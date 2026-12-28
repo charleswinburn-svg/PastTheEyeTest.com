@@ -73,6 +73,9 @@ export const TEAM_NAMES = {
   VAN: "Vancouver Canucks", VGK: "Vegas Golden Knights", WPG: "Winnipeg Jets", WSH: "Washington Capitals",
 };
 
+// Utah played its first season, 2024-25, as the Utah Hockey Club.
+export const teamName = (team, season) => (team === "UTA" && season === 2024 ? "Utah Hockey Club" : TEAM_NAMES[team] || team);
+
 export const NHL_TEAM_PRIMARY = {
   ANA: "#F47A38", ARI: "#8C2633", BOS: "#FFB81C", BUF: "#003087", CAR: "#CC0000",
   CBJ: "#002654", CGY: "#C8102E", CHI: "#CF0A2C", COL: "#6F263D",

@@ -5,19 +5,18 @@ import FitToWidth from "../FitToWidth.jsx";
 import { Section, rasterizeSvgImages, imagesSettled } from "./PlayerCard.jsx";
 import { spectrumRgb, inkOn, luminance } from "./nhlColors.js";
 import { fixed } from "./rows.js";
-import { seasonLabel, logoUrl, NHL_TEAM_PRIMARY, TEAM_NAMES } from "./nhlData.js";
+import { seasonLabel, logoUrl, NHL_TEAM_PRIMARY, teamName } from "./nhlData.js";
 
 // ═══════════════════════════════════════════════════════════
 // TEAM PAGE
 // Four standings boxes (points% rank, xPoints% rank, place and playoff probability), then where the team
-// ranks on ten numbers. Data: standings_{season}.json (nhl/standings.py) for the boxes and
-// team_{season}.json (nhl/team_site.py) for the ranks; either can be missing.
+// ranks on ten numbers. Data: team_{season}.json (nhl/team_pages.py), 2019-20 to now.
 // ═══════════════════════════════════════════════════════════
 
 const SITE_FONT = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
 const SIZES = {
-  wide:   { width: 1320, pad: 28, name: 39, sub: 17, img: 104, section: 14, row: 44, label: 17, labelW: 250, valueW: 72,
-            num: 21, foot: 12, boxLabel: 14, boxCell: 92, boxNum: 44 },
+  wide:   { width: 1080, pad: 28, name: 39, sub: 17, img: 104, section: 14, row: 42, label: 17, labelW: 290, valueW: 64,
+            num: 21, foot: 12, boxLabel: 14, boxCell: 104, boxNum: 46 },
   narrow: { width: 640, pad: 20, name: 30, sub: 14, img: 80, section: 12, row: 36, label: 14, labelW: 190, valueW: 58,
             num: 17, foot: 10, boxLabel: 12.5, boxCell: 74, boxNum: 36 },
 };
@@ -26,8 +25,8 @@ const SIZES = {
 export const TEAM_STATS = [
   ["gf_pg", "Goals for / game", 2, "Goals scored per game, all situations (no shootouts)."],
   ["ga_pg", "Goals against / game", 2, "Goals allowed per game, all situations (no shootouts)."],
-  ["xgf_pg", "Expected goals for / game", 2, "Expected goals from the team's unblocked shots, per game."],
-  ["xga_pg", "Expected goals against / game", 2, "Expected goals from the opponents' unblocked shots, per game."],
+  ["xgf_pg", "Expected goals for / game", 2, "Expected goals from the team's unblocked shots, per game. A shot at an empty net counts as the league's scoring rate on them."],
+  ["xga_pg", "Expected goals against / game", 2, "Expected goals from the opponents' unblocked shots, per game. A shot at an empty net counts as the league's scoring rate on them."],
   ["pen_pg", "Penalty differential / game", 2, "Penalties drawn minus taken per game (minors, majors and bench minors; a double minor counts two)."],
   ["pp60", "Power play goals / 60", 2, "Goals scored per 60 minutes of power play."],
   ["xpp60", "Expected PP goals / 60 (shooters)", 2, "Expected goals per 60 minutes of power play, adjusted for how well the players taking the shots finish."],
@@ -76,7 +75,7 @@ function RankRows({ rows, stats, team, n, isDark, t, k }) {
   );
 }
 
-const ordinal = n => `${n}${["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th"}`;
+export const ordinal = n => `${n}${["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th"}`;
 
 // ── one standings box: a header over a heat-colored cell; `at` is 0 (worst) to 1 (best) and sets the color ──
 function StandingBox({ label, value, at, tip, isDark, t, k }) {
@@ -92,41 +91,45 @@ function StandingBox({ label, value, at, tip, isDark, t, k }) {
   );
 }
 
-function standingBoxes(s, n) {
-  const best = (rank, of) => (rank == null ? null : of > 1 ? (of - rank) / (of - 1) : 0.5);
+// The chance of the playoffs as text; 0% and 100% only once it is settled.
+export function playoffText(s) {
   const p = s.playoff;
-  const odds = s.clinch === "e" ? "0%" : s.clinch ? "100%" : p >= 0.995 ? ">99%" : p < 0.005 ? "<1%" : `${Math.round(p * 100)}%`;
+  return s.clinch === "e" ? "0%" : s.clinch ? "100%" : p >= 0.995 ? ">99%" : p < 0.005 ? "<1%" : `${Math.round(p * 100)}%`;
+}
+
+function standingBoxes(s, n, final) {
+  const best = (rank, of) => (rank == null ? null : of > 1 ? (of - rank) / (of - 1) : 0.5);
   return [
     { label: "Points% rank", value: ordinal(s.pts_rank), at: best(s.pts_rank, n),
       tip: `${fixed(s.pts_pct * 100, 1)}%: points earned out of points available, ranked across the league.` },
     { label: "xPoints% rank", value: s.xpts_rank == null ? null : ordinal(s.xpts_rank), at: best(s.xpts_rank, n),
-      tip: `${s.xpts_pct == null ? "" : `${fixed(s.xpts_pct * 100, 1)}%: `}expected points out of points available, ranked across the league. Each game is worth 2 points for the chance of winning it plus 1 for the chance of losing it in overtime or a shootout, from both teams' shots. Each shot's expected goals are adjusted for the goalie in net.` },
+      tip: `${s.xpts_pct == null ? "" : `${fixed(s.xpts_pct * 100, 1)}%: `}expected points out of points available, ranked across the league. Each game is worth 2 points for the chance of winning it plus 1 for the chance of losing it in overtime or a shootout, from both teams' shots. Each shot's expected goals are adjusted for the shooter's finishing and the goalie in net.` },
     { label: "Standings place", value: ordinal(s.div_place), at: best(s.div_place, s.div_size),
       tip: `Place in the ${s.division} Division, from the NHL's standings.` },
-    { label: "Playoff probability", value: odds, at: p,
-      tip: "How often the team makes the playoffs in 20,000 simulations of the rest of the schedule. Team strength is goal difference averaged with goalie-adjusted expected goal difference." },
+    final ? { label: "Made playoffs", value: s.playoff ? "Yes" : "No", at: s.playoff, tip: "Whether the team reached the 16-team playoffs." }
+    : { label: "Playoff probability", value: playoffText(s), at: s.playoff,
+      tip: "How often the team makes the playoffs in 20,000 simulations of the rest of the schedule. Team strength is goal difference averaged with expected goal difference, adjusted for shooters and goalies." },
   ];
 }
 
-export default function TeamPage({ data, standings, team, season, inProgress, wide }) {
+export default function TeamPage({ data, team, season, wide }) {
   const { theme: t, isDark } = useTheme();
   const cardRef = useRef(null), captureRef = useRef(null);
   const [saving, setSaving] = useState(false);
-  const td = data?.teams?.[team], st = standings?.teams?.[team];
-  if (!td && !st) return <div style={{ color: t.textFaint, padding: 40, textAlign: "center" }}>No data for this team in {seasonLabel(season)}.</div>;
+  const st = data.teams[team];
+  if (!st) return <div style={{ color: t.textFaint, padding: 40, textAlign: "center" }}>No data for this team in {seasonLabel(season)}.</div>;
 
-  const n = Object.keys((data || standings).teams).length;
-  const name = TEAM_NAMES[team] || team;
-  const seasonText = seasonLabel(season) + (inProgress ? " (in progress)" : "");
-  const rec = st?.record || td?.record;                                    // [W, L, OTL, points]
-  const subtitle = rec ? `${seasonText} | ${rec[0]}-${rec[1]}-${rec[2]} | ${rec[3]} PTS` : `${seasonText} | ${td.gp} GP`;
-  const asOf = standings?.date ? new Date(standings.date + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : null;
+  const n = Object.keys(data.teams).length;
+  const name = teamName(team, season);
+  const seasonText = seasonLabel(season) + (data.final ? "" : " (in progress)");
+  const rec = st.record;                                                   // [W, L, OTL, points]
+  const subtitle = `${seasonText} | ${rec[0]}-${rec[1]}-${rec[2]} | ${rec[3]} PTS`;
+  const asOf = !data.final ? new Date(data.date + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : null;
 
   const face = (wide, ref) => {
     const k = wide ? SIZES.wide : SIZES.narrow, width = k.width;
     const bg = NHL_TEAM_PRIMARY[team] || "#1e293b";
     const light = luminance(bg) > 0.179;
-    const ranks1 = TEAM_STATS.slice(0, 5), ranks2 = TEAM_STATS.slice(5);
     return (
       <div ref={ref} style={{ width, background: t.cardBg, borderRadius: 12, border: `1px solid ${t.cardBorder}`, overflow: "hidden", boxShadow: `0 4px 24px ${t.shadow}` }}>
         {/* header: same type as the player cards */}
@@ -141,19 +144,14 @@ export default function TeamPage({ data, standings, team, season, inProgress, wi
           <div style={{ width: k.img }} />
         </div>
         <div style={{ padding: `${k.pad - 4}px ${k.pad}px 6px`, fontFamily: NUM_FONT, color: t.text, display: "grid", rowGap: k.pad }}>
-          {st && <Section t={t} k={k} title={`Standings${asOf ? ` (${asOf})` : ""}`}>
+          <Section t={t} k={k} title={`Standings${asOf ? ` (${asOf})` : ""}`}>
             <div style={{ display: "grid", gridTemplateColumns: `repeat(${wide ? 4 : 2}, minmax(0, 1fr))`, gap: wide ? 16 : 12 }}>
-              {standingBoxes(st, Object.keys(standings.teams).length).map(b => <StandingBox key={b.label} {...b} isDark={isDark} t={t} k={k} />)}
+              {standingBoxes(st, n, data.final).map(b => <StandingBox key={b.label} {...b} isDark={isDark} t={t} k={k} />)}
             </div>
-          </Section>}
-          {td && <Section t={t} k={k} title="League rank">
-            {wide ? (
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: 40 }}>
-                <RankRows rows={ranks1} stats={data.stats} team={team} n={n} isDark={isDark} t={t} k={k} />
-                <RankRows rows={ranks2} stats={data.stats} team={team} n={n} isDark={isDark} t={t} k={k} />
-              </div>
-            ) : <RankRows rows={TEAM_STATS} stats={data.stats} team={team} n={n} isDark={isDark} t={t} k={k} />}
-          </Section>}
+          </Section>
+          <Section t={t} k={k} title="League rank">
+            <RankRows rows={TEAM_STATS} stats={data.stats} team={team} n={n} isDark={isDark} t={t} k={k} />
+          </Section>
         </div>
         <div style={{ padding: `12px ${k.pad}px 14px`, display: "flex", justifyContent: "space-between", gap: 12, fontSize: k.foot,
                       color: t.textFaint, fontFamily: NUM_FONT, fontWeight: 600 }}>

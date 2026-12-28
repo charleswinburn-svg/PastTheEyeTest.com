@@ -62,12 +62,12 @@ export const NHL_NAV = [
   { key: "nhl-leaderboards", label: "Leaderboards", items: [
     { id: "lb_skaters", label: "Skaters", path: "/nhl/leaderboards/skaters", view: "leaderboard", kind: "skaters" },
     { id: "lb_goalies", label: "Goalies", path: "/nhl/leaderboards/goalies", view: "leaderboard", kind: "goalies" },
+    { id: "lb_teams", label: "Teams", path: "/nhl/leaderboards/teams", view: "leaderboard", kind: "teams", isNew: true },
   ] },
   { key: "nhl-scatter", label: "Scatter plots", id: "scatter", path: "/nhl/scatter", view: "scatter", isNew: true },
   { key: "nhl-games", label: "Game cards", id: "nhl_games", path: "/nhl/games", view: "games", isNew: true },
   { key: "nhl-onoff", label: "On/off", id: "nhl_onoff", path: "/nhl/onoff", view: "onoff", isNew: true },
   { key: "nhl-teams", label: "Teams", id: "teams", path: "/nhl/teams", view: "team", isNew: true },
-  { key: "nhl-lines", label: "Lines", id: "lines", path: "/nhl/lines", view: "lines", isNew: true },
   { key: "nhl-about", label: "About the numbers", id: "about", path: "/nhl/about", view: "about" },
 ];
 

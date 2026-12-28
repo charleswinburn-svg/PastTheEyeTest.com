@@ -84,6 +84,7 @@ export default function Scatter({ season, v, query, setQuery, team, onTeam, onPi
   const mode = query.mode === "player" ? "player" : "team";
   const kind = query.kind === "goalies" ? "goalies" : "skaters";
   const skaters = useNhl(`skaters_${season}.json`), goalies = useNhl(`goalies_${season}.json`), teamsFile = useNhl("teams.json");
+  const teamPages = useNhl(`team_${season}.json`);              // points% and xPoints%; the other stats work without it
   const [basis, setBasis] = useState("total");
   const [pos, setPos] = useState("All");
   const [minGp, setMinGp] = useState(null);
@@ -119,7 +120,10 @@ export default function Scatter({ season, v, query, setQuery, team, onTeam, onPi
         x: p[X.col], y: p[Y.col], color: TIER_COLORS[p.pos_group]?.[p.tier_WAR] || null,
       })).filter(p => p.x != null && p.y != null && isFinite(p.x) && isFinite(p.y));
     }
-    const rows = toObjects(teamsFile.data).filter(r => r.season === season);
+    const rows = toObjects(teamsFile.data).filter(r => r.season === season).map(r => {
+      const s = teamPages.data?.teams?.[r.team];
+      return { ...r, pts_pct: s?.pts_pct, xpts_pct: s?.xpts_pct };
+    });
     const byTeam = kind => {
       const m = new Map();
       for (const p of kind === "skaters" ? sk : gk) if (p.team) (m.get(p.team) || m.set(p.team, []).get(p.team)).push(p);
@@ -144,7 +148,7 @@ export default function Scatter({ season, v, query, setQuery, team, onTeam, onPi
     };
     return rows.map(r => ({ id: r.team, label: r.team, team: r.team, gp: r.gp, x: valueOf(X, r), y: valueOf(Y, r) }))
       .filter(p => p.x != null && p.y != null);
-  }, [mode, people, gpKey, least, pos, basis, X, Y, L, teamsFile.data, season, sk, gk, v]);
+  }, [mode, people, gpKey, least, pos, basis, X, Y, L, teamsFile.data, teamPages.data, season, sk, gk, v]);
 
   // ── layout ──
   // a team's players are all named, so a narrow screen gets a taller plot to fit them
@@ -217,7 +221,7 @@ export default function Scatter({ season, v, query, setQuery, team, onTeam, onPi
   );
   const fmt = (c, val) => fixed(val, c.dec === 0 && basis === "full" && c.perGame ? 1 : c.dec);
   const axisName = (c, dir) => `${c.head}${basis === "full" && c.perGame ? ` /${L}` : ""}${c.invert ? (width < 600 ? " (reversed)" : `  (reversed: lower is better ${dir})`) : ""}`;
-  const loading = !skaters.data || !goalies.data || (mode === "team" && !teamsFile.data);
+  const loading = !skaters.data || !goalies.data || (mode === "team" && (!teamsFile.data || !(teamPages.data || teamPages.error)));
   const hp = hover && g?.pts.find(p => p.id === hover);
   const legend = mode === "player" ? (kind === "goalies" ? ["G"] : pos === "All" ? ["F", "D"] : [pos]) : [];
 

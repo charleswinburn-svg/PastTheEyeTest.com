@@ -106,39 +106,24 @@ the baseball update uses, and commits only `public/nhl/`.
 - **The ratings notebook still chooses its own shrinkage and weights each run**, as it does in
   Colab. When a choice differs from the previous run the log says so (`NOTE settings ...`).
 
-## Team pages and the line tool
+## Team numbers
 
-`nhl/team_site.py` writes `public/nhl/team_{season}.json` during the export stage, for the Teams and
-Lines pages:
+`nhl/team_pages.py` writes `public/nhl/team_{season}.json` for the Teams page, the team leaderboard and the points% and
+xPoints% axes of the team scatter plot. It runs at the end of the `games` stage, because it is built from the game logs
+in `game_cards/logs/`, with goalie and shooter ratings from the season files and the NHL's play-by-play and standings.
 
-- **League ranks** on ten team numbers: goals and expected goals for and against per game,
-  penalty differential per game, power play and penalty kill goals per 60, the same expected
-  (power play adjusted for who shot, penalty kill adjusted for who was in goal), and team GSAx.
-- **Every unit that played together**: 5v5 forward lines and D pairs, five-man power play units and
-  four-man penalty kill units, with ice time, goals and expected goals for and against.
-- **An optimal lineup** from the players in the lineup for at least 2 of the team's last 4 games: four
-  lines, three pairs, two goalies, two power play and two penalty kill units, with typical minutes per
-  game for each slot (measured from real usage), and an "out lately" note for good players who are
-  missing (injured or scratched). How players are valued and units built is described at the top of
-  `nhl/lineup.py`: every part of a player's ratings in goals per 60 (offense, defense, finishing, setup,
-  penalties, faceoffs, power play, penalty kill), blended with his current deployment when his ratings
-  rest on few minutes; real results for units that already play together; one of the team's top four
-  centers on every line; left and right shots on D pairs and power plays. Decision trees on each unit's
-  skill mix, and the handedness and no-center effects, are tested on seasons the ratings did not see
-  and only used when they predict better. The log prints those tests and what a faceoff win is worth.
+- **xPoints%**: every shot's xG is adjusted for the shooter's 3-year finishing and the goalie's 3-year rating, and each
+  game is worth 2 points for the chance of winning plus 1 for the chance of losing past regulation.
+- **Playoff probability**: 20,000 simulations of the games left. Finished seasons say whether the team got in.
+- **Ten league ranks**: goals and expected goals for and against, penalties, power play, penalty kill and GSAx.
 
-The Teams page shows the league ranks; the Lines page shows the units. The optimal lineup is still built into the
-file but is not shown on the site.
+Every season from 2019-20 is built the same way, and a finished one is written once and left alone. If this step fails,
+the log says `WARNING team_{season}.json not rebuilt` and everything else still publishes. By hand:
 
-`nhl/standings.py` writes `public/nhl/standings_{season}.json` in the same stage, for the season under way: the four
-boxes at the top of the Teams page. Points% and place come from the NHL's standings. xPoints% comes from the shots in
-`game_cards/`: each shot's xG is adjusted for the goalie in net, and each game is worth 2 points for the chance of
-winning plus 1 for the chance of losing past regulation. Playoff odds come from 20,000 simulations of the games left.
-To rebuild it alone: `python -m nhl.standings`.
-
-The first run builds every season (a few extra minutes); after that only the current season is
-rebuilt. If this step fails, the log says `WARNING team pages not rebuilt` and everything else
-still publishes.
+```bash
+python -m nhl.team_pages                 # the season under way
+python -m nhl.team_pages --all           # every season (after a change to the numbers)
+```
 
 ## Flags
 

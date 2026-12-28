@@ -11,8 +11,8 @@ import Scatter from "./Scatter.jsx";
 import GameCards from "./GameCards.jsx";
 import OnOff from "./onoff/OnOff.jsx";
 import TeamPage from "./TeamPage.jsx";
-import LinesTool from "./LinesTool.jsx";
-import { useNhl, toObjects, seasonLabel, periodLabel, logoUrl, headshotUrl, TEAM_NAMES } from "./nhlData.js";
+import TeamLeaderboard from "./TeamLeaderboard.jsx";
+import { useNhl, toObjects, seasonLabel, periodLabel, logoUrl, headshotUrl, teamName } from "./nhlData.js";
 import { VERSIONS } from "./rows.js";
 
 // ═══════════════════════════════════════════════════════════
@@ -57,17 +57,13 @@ function Hockey() {
 
   const meta = useNhl("meta.json");
   const y = season ?? meta.data?.latest_season ?? null;
-  const teamView = view === "team" || view === "lines";
+  const teamBoard = view === "leaderboard" && leaf?.kind === "teams";
+  const teamView = view === "team" || teamBoard;
   const file = useNhl(y == null || teamView ? null : `${kind}_${y}.json`);
   const teamFile = useNhl(y == null || !teamView ? null : `team_${y}.json`);
   const inProgressSeason = meta.data?.seasons?.find(s => s.in_progress)?.season ?? null;
-  const standings = useNhl(y == null || view !== "team" ? null : `standings_${y}.json`);
-  // The Teams page shows whatever is there: league ranks (team file), standings boxes, or both.
-  const teamReady = view === "team" ? (teamFile.data || teamFile.error) && (standings.data || standings.error) : teamFile.data;
-  const teamMissing = teamFile.error && (view !== "team" || standings.error);
-  const teamDone = teamFile.data?.season_done ?? (y === inProgressSeason ? 0 : 1);
-  const teamList = useMemo(() => Object.keys(teamFile.data?.teams || standings.data?.teams || {}).sort(), [teamFile.data, standings.data]);
-  const pageTeam = view === "team" ? (teamList.includes(team) ? team : teamList[0] || "") : teamList.includes(team) ? team : "";
+  const teamList = useMemo(() => Object.keys(teamFile.data?.teams || {}).sort(), [teamFile.data]);
+  const pageTeam = teamList.includes(team) ? team : teamList[0] || "";
   const history = useNhl("history.json");
 
   const seasons = useMemo(() => (meta.data?.seasons || []).map(s => s.season), [meta.data]);
@@ -112,10 +108,9 @@ function Hockey() {
                 </option>
               ))}
             </select>
-            {teamView ? (
+            {teamBoard ? null : teamView ? (
               <select value={pageTeam} onChange={e => setTeam(e.target.value)} style={plainSelectStyle(t)} aria-label="Team">
-                {view === "lines" && <option value="">All teams</option>}
-                {teamList.map(x => <option key={x} value={x}>{TEAM_NAMES[x] || x}</option>)}
+                {teamList.map(x => <option key={x} value={x}>{teamName(x, y)}</option>)}
               </select>
             ) : (
               <select value={v} onChange={e => setV(e.target.value)} style={plainSelectStyle(t)} aria-label="3-year or 1-year">
@@ -150,22 +145,26 @@ function Hockey() {
       ) : view === "about" ? (
         <About t={t} />
       ) : teamView ? (
-        teamMissing ? (
+        teamFile.error ? (
           <div style={{ color: t.textMuted, padding: 60, textAlign: "center", fontSize: 14, lineHeight: 1.8 }}>
-            Team pages for {y != null ? seasonLabel(y) : "this season"} are not built yet. They are added by the nightly run.
+            Team numbers for {y != null ? seasonLabel(y) : "this season"} are not built yet. They are added by the nightly run.
           </div>
-        ) : !teamReady ? (
+        ) : !teamFile.data ? (
           <div style={{ color: t.textFaint, padding: 60, textAlign: "center", fontSize: 14 }}>Loading{y != null ? ` ${seasonLabel(y)}` : ""}…</div>
         ) : view === "team" ? (
           <div style={{ padding: mobile ? "14px 10px 40px" : "24px 24px 60px" }}>
-            <TeamPage data={teamFile.data} standings={standings.data} team={pageTeam} season={y} inProgress={teamDone < 1} wide={wide} />
+            <TeamPage data={teamFile.data} team={pageTeam} season={y} wide={wide} />
           </div>
         ) : (
           <div style={{ padding: mobile ? "14px 10px 40px" : "20px 24px 60px", maxWidth: 1560, margin: "0 auto" }}>
             <div style={{ fontSize: 12, color: t.textMuted, fontWeight: 600, marginBottom: 12 }}>
-              {pageTeam ? `${TEAM_NAMES[pageTeam] || pageTeam} · ` : "All teams · "}{seasonLabel(y)}{teamFile.data.season_done < 1 ? " (in progress)" : ""}
+              {seasonLabel(y)}{teamFile.data.final ? "" : " (in progress)"}
             </div>
-            <LinesTool data={teamFile.data} team={pageTeam} />
+            <TeamLeaderboard key={y} data={teamFile.data} season={y}
+              onPick={x => {
+                const u = new URLSearchParams(loc.search); u.set("team", x);
+                navigate(`/nhl/teams?${u}`);
+              }} />
           </div>
         )
       ) : !file.data || !meta.data ? (

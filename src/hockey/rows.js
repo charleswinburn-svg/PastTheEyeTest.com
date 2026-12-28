@@ -215,10 +215,13 @@ export function perGamePace(players, cols, L, gpKey) {
 //    team's own results. Counting columns are summed over his players; rates and ratings are
 //    averaged, weighted by minutes (skaters) or shots (goalies); percentiles are left out. ──
 const SUMMED = col => /^(war|gar|gaa)(_[a-z0-9]+)*_(1y|3y)$/.test(col);
+const pct100 = x => (x == null ? null : x * 100);
 export const TEAM_RESULTS = [
   { id: "t.gf_gp", head: "GF/GP", tip: "Goals for per game.", dec: 2, get: r => (r.gp ? r.gf / r.gp : null) },
   { id: "t.ga_gp", head: "GA/GP", tip: "Goals against per game. Lower is better.", dec: 2, invert: true, get: r => (r.gp ? r.ga / r.gp : null) },
   { id: "t.gd_pg", head: "GD/GP", tip: "Goal differential per game.", dec: 2, get: r => r.gd_pg },
+  { id: "t.pts_pct", head: "Points%", tip: "Points earned out of points available.", dec: 1, get: r => pct100(r.pts_pct) },
+  { id: "t.xpts_pct", head: "xPoints%", tip: "Expected points out of points available, from both teams' shots in every game, adjusted for shooters and goalies.", dec: 1, get: r => pct100(r.xpts_pct) },
   { id: "t.win_pct", head: "Win %", tip: "Share of games won (ties count half).", dec: 3, get: r => r.win_pct },
   { id: "t.total_war", head: "Team WAR", tip: "Skater and goalie WAR together.", dec: 1, perGame: true, get: r => r.total_war },
   { id: "t.skater_war", head: "Skater WAR", tip: "WAR of the team's skaters.", dec: 1, perGame: true, get: r => r.skater_war },
