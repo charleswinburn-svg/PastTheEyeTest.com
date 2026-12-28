@@ -80,7 +80,7 @@ function useWidth(ref) {
 }
 
 export default function Scatter({ season, v, query, setQuery, team, onTeam, onPick }) {
-  const { theme: t } = useTheme();
+  const { theme: t, isDark } = useTheme();
   const mode = query.mode === "player" ? "player" : "team";
   const kind = query.kind === "goalies" ? "goalies" : "skaters";
   const skaters = useNhl(`skaters_${season}.json`), goalies = useNhl(`goalies_${season}.json`), teamsFile = useNhl("teams.json");
@@ -304,7 +304,7 @@ export default function Scatter({ season, v, query, setQuery, team, onTeam, onPi
                 return (
                   <g key={p.id} opacity={dim ? 0.3 : 1}>
                     {(hover === p.id || team === p.team) && <circle cx={p.px} cy={p.py} r={s / 2 + 4} fill="none" stroke={t.accent} strokeWidth="2" />}
-                    <image href={logoUrl(p.team)} x={p.px - s / 2} y={p.py - s / 2} width={s} height={s} />
+                    <image href={logoUrl(p.team, isDark ? "dark" : "light")} x={p.px - s / 2} y={p.py - s / 2} width={s} height={s} />
                   </g>
                 );
               }) : (

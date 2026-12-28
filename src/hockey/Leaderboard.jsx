@@ -160,7 +160,7 @@ export default function Leaderboard({ players: given, kind, v, season, teams, te
                   <td key={col} style={{ ...td, color: t.textMuted, textAlign: ["team", "position", "tier_WAR"].includes(col) ? "left" : "right" }}>
                     {col === "team" ? (
                       <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
-                        <img src={logoUrl(p.team)} alt="" loading="lazy" style={{ width: 16, height: 16, objectFit: "contain" }} onError={e => { e.currentTarget.style.display = "none"; }} />{p.team}
+                        <img src={logoUrl(p.team, isDark ? "dark" : "light")} alt="" loading="lazy" style={{ width: 16, height: 16, objectFit: "contain" }} onError={e => { e.currentTarget.style.display = "none"; }} />{p.team}
                       </span>
                     ) : ["gp", "games", "shots", "min_all_1y"].includes(col) ? whole(p[col]) : (p[col] ?? "–")}
                   </td>

@@ -2,10 +2,11 @@ import { useMemo, useRef, useState } from "react";
 import { useTheme } from "../baseball/ThemeContext.jsx";
 import { NUM_FONT, saveCardAsPng } from "../baseball/SharedComponents.jsx";
 import FitToWidth from "../FitToWidth.jsx";
-import { Section, rasterizeSvgImages, imagesSettled } from "./PlayerCard.jsx";
+import { CHRISTMAS, CardBorderLights } from "../holiday/Christmas.jsx";
+import { Section, HeaderLogo, rasterizeSvgImages, imagesSettled } from "./PlayerCard.jsx";
 import { spectrumRgb, inkOn, luminance } from "./nhlColors.js";
 import { fixed } from "./rows.js";
-import { seasonLabel, logoUrl, NHL_TEAM_PRIMARY, teamName } from "./nhlData.js";
+import { seasonLabel, NHL_TEAM_PRIMARY, teamName } from "./nhlData.js";
 
 // ═══════════════════════════════════════════════════════════
 // TEAM PAGE
@@ -17,7 +18,7 @@ const SITE_FONT = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Robot
 const SIZES = {
   wide:   { width: 1080, pad: 28, name: 39, sub: 17, img: 104, section: 14, row: 42, label: 17, labelW: 290, valueW: 64,
             num: 21, foot: 12, boxLabel: 14, boxCell: 104, boxNum: 46 },
-  narrow: { width: 640, pad: 20, name: 30, sub: 14, img: 80, section: 12, row: 36, label: 14, labelW: 190, valueW: 58,
+  narrow: { width: 640, pad: 20, name: 30, sub: 12.5, img: 80, section: 12, row: 36, label: 14, labelW: 190, valueW: 58,
             num: 17, foot: 10, boxLabel: 12.5, boxCell: 74, boxNum: 36 },
 };
 
@@ -133,15 +134,16 @@ export default function TeamPage({ data, team, season, wide }) {
     return (
       <div ref={ref} style={{ width, background: t.cardBg, borderRadius: 12, border: `1px solid ${t.cardBorder}`, overflow: "hidden", boxShadow: `0 4px 24px ${t.shadow}` }}>
         {/* header: same type as the player cards */}
-        <div style={{ display: "flex", alignItems: "center", gap: 18, padding: `${k.pad - 4}px ${k.pad}px ${k.pad - 6}px`, background: bg, fontFamily: SITE_FONT }}>
-          <img src={logoUrl(team)} alt={team} style={{ width: k.img, height: k.img, objectFit: "contain", filter: "drop-shadow(0 2px 8px rgba(0,0,0,0.4))" }}
-            onError={e => { e.currentTarget.style.display = "none"; }} />
+        <div style={{ display: "flex", alignItems: "center", gap: wide ? 18 : 8, position: "relative", padding: `${k.pad - 4}px ${k.pad}px ${k.pad - 6}px`, background: bg, fontFamily: SITE_FONT }}>
+          {CHRISTMAS && <CardBorderLights />}
+          <HeaderLogo team={team} k={k} />
           <div style={{ flex: 1, textAlign: "center", minWidth: 0 }}>
             <div style={{ fontSize: k.name, fontWeight: 800, color: light ? "#111" : "#fff", letterSpacing: "-0.02em" }}>{name}</div>
             <div style={{ fontSize: k.sub, color: light ? "rgba(0,0,0,0.62)" : "rgba(255,255,255,0.74)", marginTop: 5, letterSpacing: "0.06em",
                           fontStyle: "italic", fontWeight: 600, textTransform: "uppercase" }}>{subtitle}</div>
           </div>
-          <div style={{ width: k.img }} />
+          {/* as wide as the logo (and its lights), so the name stays centered */}
+          <div style={{ width: Math.round(k.img * (CHRISTMAS ? 1.53 : 1)), flexShrink: 0 }} />
         </div>
         <div style={{ padding: `${k.pad - 4}px ${k.pad}px 6px`, fontFamily: NUM_FONT, color: t.text, display: "grid", rowGap: k.pad }}>
           <Section t={t} k={k} title={`Standings${asOf ? ` (${asOf})` : ""}`}>
