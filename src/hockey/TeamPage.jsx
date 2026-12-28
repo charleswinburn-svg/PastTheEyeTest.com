@@ -9,7 +9,7 @@ import { seasonLabel, logoUrl, NHL_TEAM_PRIMARY, TEAM_NAMES } from "./nhlData.js
 
 // ═══════════════════════════════════════════════════════════
 // TEAM PAGE
-// Four standings boxes (points% rank, xPoints%, place and playoff probability), then where the team
+// Four standings boxes (points% rank, xPoints% rank, place and playoff probability), then where the team
 // ranks on ten numbers. Data: standings_{season}.json (nhl/standings.py) for the boxes and
 // team_{season}.json (nhl/team_site.py) for the ranks; either can be missing.
 // ═══════════════════════════════════════════════════════════
@@ -98,9 +98,9 @@ function standingBoxes(s, n) {
   const odds = s.clinch === "e" ? "0%" : s.clinch ? "100%" : p >= 0.995 ? ">99%" : p < 0.005 ? "<1%" : `${Math.round(p * 100)}%`;
   return [
     { label: "Points% rank", value: ordinal(s.pts_rank), at: best(s.pts_rank, n),
-      tip: "Points earned out of points available, ranked across the league." },
-    { label: "xPoints%", value: s.xpts_pct == null ? null : `${fixed(s.xpts_pct * 100, 1)}%`, at: best(s.xpts_rank, n),
-      tip: "Expected points out of points available. Each game is worth 2 points for the chance of winning it plus 1 for the chance of losing it in overtime or a shootout, from both teams' shots. Each shot's expected goals are adjusted for the goalie in net." },
+      tip: `${fixed(s.pts_pct * 100, 1)}%: points earned out of points available, ranked across the league.` },
+    { label: "xPoints% rank", value: s.xpts_rank == null ? null : ordinal(s.xpts_rank), at: best(s.xpts_rank, n),
+      tip: `${s.xpts_pct == null ? "" : `${fixed(s.xpts_pct * 100, 1)}%: `}expected points out of points available, ranked across the league. Each game is worth 2 points for the chance of winning it plus 1 for the chance of losing it in overtime or a shootout, from both teams' shots. Each shot's expected goals are adjusted for the goalie in net.` },
     { label: "Standings place", value: ordinal(s.div_place), at: best(s.div_place, s.div_size),
       tip: `Place in the ${s.division} Division, from the NHL's standings.` },
     { label: "Playoff probability", value: odds, at: p,
@@ -146,7 +146,7 @@ export default function TeamPage({ data, standings, team, season, inProgress, wi
               {standingBoxes(st, Object.keys(standings.teams).length).map(b => <StandingBox key={b.label} {...b} isDark={isDark} t={t} k={k} />)}
             </div>
           </Section>}
-          {td && <Section t={t} k={k} title={`League rank (1 = best of ${n})`}>
+          {td && <Section t={t} k={k} title="League rank">
             {wide ? (
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: 40 }}>
                 <RankRows rows={ranks1} stats={data.stats} team={team} n={n} isDark={isDark} t={t} k={k} />
