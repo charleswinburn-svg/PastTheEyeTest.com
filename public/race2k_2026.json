@@ -1069,7 +1069,7 @@
     {
       "player_id": 684007,
       "name": "Shota Imanaga",
-      "team": "CHC",
+      "team": "TEX",
       "ip": 173.0,
       "gs": 32,
       "g": 32,
@@ -1391,7 +1391,7 @@
     {
       "player_id": 605280,
       "name": "Clay Holmes",
-      "team": "CHC",
+      "team": "LAD",
       "ip": 102.4,
       "gs": 18,
       "g": 18,
@@ -1433,7 +1433,7 @@
     {
       "player_id": 656849,
       "name": "David Peterson",
-      "team": "CHC",
+      "team": "COL",
       "ip": 150.9,
       "gs": 23,
       "g": 32,
@@ -1587,7 +1587,7 @@
     {
       "player_id": 663436,
       "name": "Davis Martin",
-      "team": "CWS",
+      "team": "COL",
       "ip": 145.4,
       "gs": 28,
       "g": 29,
@@ -1657,7 +1657,7 @@
     {
       "player_id": 622491,
       "name": "Luis Castillo",
-      "team": "CWS",
+      "team": "COL",
       "ip": 132.0,
       "gs": 23,
       "g": 29,
@@ -1825,7 +1825,7 @@
     {
       "player_id": 663776,
       "name": "Patrick Sandoval",
-      "team": "BOS",
+      "team": "COL",
       "ip": 70.0,
       "gs": 13,
       "g": 15,
@@ -2903,7 +2903,7 @@
     {
       "player_id": 669456,
       "name": "Shane Bieber",
-      "team": "TOR",
+      "team": "SD",
       "ip": 55.9,
       "gs": 11,
       "g": 11,
@@ -4221,7 +4221,7 @@
     {
       "player_id": 660853,
       "name": "Enyel De Los Santos",
-      "team": "HOU",
+      "team": "CIN",
       "ip": 71.9,
       "gs": 0,
       "g": 66,
@@ -4669,7 +4669,7 @@
     {
       "player_id": 623474,
       "name": "Jimmy Herget",
-      "team": "COL",
+      "team": "CIN",
       "ip": 53.0,
       "gs": 3,
       "g": 51,
@@ -5257,7 +5257,7 @@
     {
       "player_id": 668941,
       "name": "JoJo Romero",
-      "team": "MIL",
+      "team": "SD",
       "ip": 56.9,
       "gs": 0,
       "g": 55,
@@ -5537,7 +5537,7 @@
     {
       "player_id": 666808,
       "name": "Camilo Doval",
-      "team": "PIT",
+      "team": "SF",
       "ip": 61.0,
       "gs": 0,
       "g": 66,
@@ -5789,7 +5789,7 @@
     {
       "player_id": 445276,
       "name": "Kenley Jansen",
-      "team": "DET",
+      "team": "SF",
       "ip": 45.0,
       "gs": 0,
       "g": 50,
@@ -6139,7 +6139,7 @@
     {
       "player_id": 650556,
       "name": "Bryan Abreu",
-      "team": "HOU",
+      "team": "SD",
       "ip": 61.4,
       "gs": 0,
       "g": 66,
@@ -6307,7 +6307,7 @@
     {
       "player_id": 680802,
       "name": "Ryan Weiss",
-      "team": "HOU",
+      "team": "SD",
       "ip": 26.0,
       "gs": 2,
       "g": 9,
@@ -6755,7 +6755,7 @@
     {
       "player_id": 642121,
       "name": "Cole Sulser",
-      "team": "TB",
+      "team": "CIN",
       "ip": 56.0,
       "gs": 2,
       "g": 51,
@@ -7527,6 +7527,6 @@
     "min_ip": 20,
     "role_method": "starter_pct_gt_50",
     "total_pitches_analyzed": 716792,
-    "generated_at": "2026-12-27 14:59:57 UTC"
+    "generated_at": "2026-12-28 15:01:03 UTC"
   }
 }
