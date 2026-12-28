@@ -17,9 +17,9 @@ import { seasonLabel, logoUrl, NHL_TEAM_PRIMARY, TEAM_NAMES } from "./nhlData.js
 const SITE_FONT = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
 const SIZES = {
   wide:   { width: 1320, pad: 28, name: 39, sub: 17, img: 104, section: 14, row: 44, label: 17, labelW: 250, valueW: 72,
-            num: 21, foot: 12, boxLabel: 14, boxCell: 92, boxNum: 44, boxNote: 14 },
+            num: 21, foot: 12, boxLabel: 14, boxCell: 92, boxNum: 44 },
   narrow: { width: 640, pad: 20, name: 30, sub: 14, img: 80, section: 12, row: 36, label: 14, labelW: 190, valueW: 58,
-            num: 17, foot: 10, boxLabel: 12.5, boxCell: 74, boxNum: 36, boxNote: 12.5 },
+            num: 17, foot: 10, boxLabel: 12.5, boxCell: 74, boxNum: 36 },
 };
 
 // [key, label, decimals, help]
@@ -78,51 +78,32 @@ function RankRows({ rows, stats, team, n, isDark, t, k }) {
 
 const ordinal = n => `${n}${["th", "st", "nd", "rd"][(n % 100 - 20) % 10] || ["th", "st", "nd", "rd"][n % 100] || "th"}`;
 
-// ── one standings box: a big heat-colored cell, then the same color scale as small cells with the team's lit ──
-// `at` is 0 (worst) to 1 (best) and sets the color; `cells` / `lit` draw the scale underneath, worst on the left.
-function StandingBox({ label, value, note, at, cells, lit, tip, isDark, t, k }) {
+// ── one standings box: a header over a heat-colored cell; `at` is 0 (worst) to 1 (best) and sets the color ──
+function StandingBox({ label, value, at, tip, isDark, t, k }) {
   const none = value == null;
   const rgb = spectrumRgb((at ?? 0.5) * 100, isDark);
-  const H = Math.round(k.row * 0.42);
   return (
-    <div title={tip} style={{ background: t.inputBg, border: `1px solid ${t.cardBorder}`, borderRadius: 10, padding: 12, minWidth: 0,
-                              display: "grid", rowGap: 10, alignContent: "start" }}>
-      <div style={{ fontSize: k.boxLabel, fontWeight: 800, color: t.text, letterSpacing: "0.05em", textTransform: "uppercase", textAlign: "center" }}>{label}</div>
-      <div style={{ height: k.boxCell, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center",
-                    background: none ? t.cardBg : `rgb(${rgb.join(",")})`, color: none ? t.textFaint : inkOn(rgb),
+    <div title={tip} style={{ minWidth: 0 }}>
+      <div style={{ fontSize: k.boxLabel, fontWeight: 800, color: t.text, letterSpacing: "0.05em", textTransform: "uppercase", textAlign: "center", marginBottom: 10 }}>{label}</div>
+      <div style={{ height: k.boxCell, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center",
+                    background: none ? t.inputBg : `rgb(${rgb.join(",")})`, color: none ? t.textFaint : inkOn(rgb),
                     fontSize: k.boxNum, fontWeight: 800, lineHeight: 1 }}>{none ? "–" : value}</div>
-      <div style={{ display: "flex", gap: 2, alignItems: "center", height: H }}>
-        {Array.from({ length: cells }, (_, i) => {
-          const on = !none && i === lit;
-          return <div key={i} style={{ flex: on ? 1.8 : 1, height: on ? H : Math.round(H * 0.55), borderRadius: 2, boxSizing: "border-box",
-                                       background: `rgb(${spectrumRgb(cells > 1 ? (i / (cells - 1)) * 100 : 50, isDark).join(",")})`,
-                                       border: on ? `2px solid ${t.text}` : "none", opacity: on ? 1 : isDark ? 0.55 : 0.7 }} />;
-        })}
-      </div>
-      <div style={{ fontSize: k.boxNote, fontWeight: 600, color: t.textSecondary, textAlign: "center", lineHeight: 1.4 }}>{note}</div>
     </div>
   );
 }
 
 function standingBoxes(s, n) {
   const best = (rank, of) => (rank == null ? null : of > 1 ? (of - rank) / (of - 1) : 0.5);
-  const p = s.playoff, PCELLS = 20;
+  const p = s.playoff;
   const odds = s.clinch === "e" ? "0%" : s.clinch ? "100%" : p >= 0.995 ? ">99%" : p < 0.005 ? "<1%" : `${Math.round(p * 100)}%`;
-  const spot = s.wildcard === 0 ? "In a division spot" : s.wildcard <= 2 ? `In as wild card ${s.wildcard}`
-    : s.back > 0 ? `${s.back} ${s.back === 1 ? "point" : "points"} out of a spot` : "Level with the last spot in";
   return [
-    { label: "Points% rank", value: ordinal(s.pts_rank), at: best(s.pts_rank, n), cells: n, lit: n - s.pts_rank,
-      note: <>{fixed(s.pts_pct * 100, 1)}% of points<br />{s.record[3]} in {s.gp} games</>,
+    { label: "Points% rank", value: ordinal(s.pts_rank), at: best(s.pts_rank, n),
       tip: "Points earned out of points available, ranked across the league." },
-    { label: "xPoints%", value: s.xpts_pct == null ? null : `${fixed(s.xpts_pct * 100, 1)}%`, at: best(s.xpts_rank, n), cells: n,
-      lit: s.xpts_rank == null ? -1 : n - s.xpts_rank,
-      note: s.xpts_pct == null ? "No games yet" : <>{ordinal(s.xpts_rank)} of {n}<br />{fixed(s.xpts, 1)} xPoints in {s.xgp} games</>,
+    { label: "xPoints%", value: s.xpts_pct == null ? null : `${fixed(s.xpts_pct * 100, 1)}%`, at: best(s.xpts_rank, n),
       tip: "Expected points out of points available. Each game is worth 2 points for the chance of winning it plus 1 for the chance of losing it in overtime or a shootout, from both teams' shots. Each shot's expected goals are adjusted for the goalie in net." },
-    { label: "Standings place", value: ordinal(s.div_place), at: best(s.div_place, s.div_size), cells: s.div_size, lit: s.div_size - s.div_place,
-      note: <>{s.division} Division<br />{ordinal(s.conf_place)} in the {s.conference.replace(/ern$/, "")}</>,
-      tip: "Place in the division, from the NHL's standings." },
-    { label: "Playoff probability", value: odds, at: p, cells: PCELLS, lit: Math.min(PCELLS - 1, Math.floor(p * PCELLS)),
-      note: <>{spot}<br />{s.left} games left</>,
+    { label: "Standings place", value: ordinal(s.div_place), at: best(s.div_place, s.div_size),
+      tip: `Place in the ${s.division} Division, from the NHL's standings.` },
+    { label: "Playoff probability", value: odds, at: p,
       tip: "How often the team makes the playoffs in 20,000 simulations of the rest of the schedule. Team strength is goal difference averaged with goalie-adjusted expected goal difference." },
   ];
 }
