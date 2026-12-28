@@ -246,6 +246,29 @@ def export(data_dir, site_dir, every_season=False, picks=None):
     dump(tmp / "history.json", history)
     written.append("history.json")
 
+    # ---- team pages and the line tool: team_{season}.json. A problem here is logged and skipped,
+    #      so the player cards and leaderboards still publish.
+    want = [y for y in seasons if y == latest or every_season or not (site_dir / f"team_{y}.json").exists()]
+    try:
+        from .team_site import build_all
+        for y, obj in build_all(data_dir, want, seasons).items():
+            for pid, pl in obj["players"].items():
+                pl["flag"] = flags.get(int(pid))
+            dump(tmp / f"team_{y}.json", obj)
+            written.append(f"team_{y}.json")
+    except Exception as e:                                    # noqa: BLE001
+        import traceback
+        traceback.print_exc()
+        log(f"WARNING team pages not rebuilt ({type(e).__name__}: {e}); yesterday's stay up")
+
+    # ---- standings boxes on the Teams page: standings_{latest}.json. Same rule: a problem is logged and skipped.
+    try:
+        from .standings import build as build_standings
+        dump(tmp / f"standings_{latest}.json", build_standings(site_dir, data_dir, latest))
+        written.append(f"standings_{latest}.json")
+    except Exception as e:                                    # noqa: BLE001
+        log(f"WARNING standings not rebuilt ({type(e).__name__}: {e}); yesterday's stay up")
+
     # ---- teams and meta
     dump(tmp / "teams.json", {"columns": list(tw.columns),
                               "rows": [[value(x) for x in rec] for rec in tw.itertuples(index=False, name=None)]})

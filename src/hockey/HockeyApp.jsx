@@ -10,7 +10,9 @@ import Leaderboard from "./Leaderboard.jsx";
 import Scatter from "./Scatter.jsx";
 import GameCards from "./GameCards.jsx";
 import OnOff from "./onoff/OnOff.jsx";
-import { useNhl, toObjects, seasonLabel, periodLabel, logoUrl, headshotUrl } from "./nhlData.js";
+import TeamPage from "./TeamPage.jsx";
+import LinesTool from "./LinesTool.jsx";
+import { useNhl, toObjects, seasonLabel, periodLabel, logoUrl, headshotUrl, TEAM_NAMES } from "./nhlData.js";
 import { VERSIONS } from "./rows.js";
 
 // ═══════════════════════════════════════════════════════════
@@ -55,11 +57,20 @@ function Hockey() {
 
   const meta = useNhl("meta.json");
   const y = season ?? meta.data?.latest_season ?? null;
-  const file = useNhl(y == null ? null : `${kind}_${y}.json`);
+  const teamView = view === "team" || view === "lines";
+  const file = useNhl(y == null || teamView ? null : `${kind}_${y}.json`);
+  const teamFile = useNhl(y == null || !teamView ? null : `team_${y}.json`);
+  const inProgressSeason = meta.data?.seasons?.find(s => s.in_progress)?.season ?? null;
+  const standings = useNhl(y == null || view !== "team" ? null : `standings_${y}.json`);
+  // The Teams page shows whatever is there: league ranks (team file), standings boxes, or both.
+  const teamReady = view === "team" ? (teamFile.data || teamFile.error) && (standings.data || standings.error) : teamFile.data;
+  const teamMissing = teamFile.error && (view !== "team" || standings.error);
+  const teamDone = teamFile.data?.season_done ?? (y === inProgressSeason ? 0 : 1);
+  const teamList = useMemo(() => Object.keys(teamFile.data?.teams || standings.data?.teams || {}).sort(), [teamFile.data, standings.data]);
+  const pageTeam = view === "team" ? (teamList.includes(team) ? team : teamList[0] || "") : teamList.includes(team) ? team : "";
   const history = useNhl("history.json");
 
   const seasons = useMemo(() => (meta.data?.seasons || []).map(s => s.season), [meta.data]);
-  const inProgressSeason = meta.data?.seasons?.find(s => s.in_progress)?.season ?? null;
   const players = useMemo(() => toObjects(file.data), [file.data]);
   const teams = useMemo(() => [...new Set(players.map(p => p.team).filter(Boolean))].sort(), [players]);
   const pool = useMemo(() => (team ? players.filter(p => p.team === team) : players), [players, team]);
@@ -68,9 +79,9 @@ function Hockey() {
     value: p.player_id, label: p.player, sublabel: `${p.team}${p.position ? " · " + p.position : " · G"}`,
     image: headshotUrl(p.player_id, p.team, y), logo: logoUrl(p.team),
   })), [pool, y]);
-  useEffect(() => { if (team && teams.length && !teams.includes(team)) setTeam(""); }, [teams, team]);
+  useEffect(() => { if (!teamView && team && teams.length && !teams.includes(team)) setTeam(""); }, [teams, team, teamView]);
 
-  const error = meta.error || file.error;
+  const error = meta.error || (teamView ? null : file.error);
 
   if (view === "games" || view === "onoff") {
     const Page = view === "games" ? GameCards : OnOff;
@@ -96,12 +107,21 @@ function Hockey() {
             {/* Season and search look exactly like MLB's (src/nav/toolbarStyles.js). */}
             <select value={y ?? ""} onChange={e => setSeason(+e.target.value)} style={seasonSelectStyle(t)} aria-label="Season">
               {[...(meta.data?.seasons || [])].reverse().map(s => (
-                <option key={s.season} value={s.season} style={seasonOptionStyle(t)}>{periodLabel(s.season, v, inProgressSeason)}</option>
+                <option key={s.season} value={s.season} style={seasonOptionStyle(t)}>
+                  {teamView ? seasonLabel(s.season) + (s.in_progress ? " (in progress)" : "") : periodLabel(s.season, v, inProgressSeason)}
+                </option>
               ))}
             </select>
-            <select value={v} onChange={e => setV(e.target.value)} style={plainSelectStyle(t)} aria-label="3-year or 1-year">
-              {VERSIONS.map(x => <option key={x.id} value={x.id}>{x.label}</option>)}
-            </select>
+            {teamView ? (
+              <select value={pageTeam} onChange={e => setTeam(e.target.value)} style={plainSelectStyle(t)} aria-label="Team">
+                {view === "lines" && <option value="">All teams</option>}
+                {teamList.map(x => <option key={x} value={x}>{TEAM_NAMES[x] || x}</option>)}
+              </select>
+            ) : (
+              <select value={v} onChange={e => setV(e.target.value)} style={plainSelectStyle(t)} aria-label="3-year or 1-year">
+                {VERSIONS.map(x => <option key={x.id} value={x.id}>{x.label}</option>)}
+              </select>
+            )}
             {view === "player" && (
               <>
                 <select value={team} onChange={e => setTeam(e.target.value)} style={plainSelectStyle(t)} aria-label="Team">
@@ -129,6 +149,25 @@ function Hockey() {
         </div>
       ) : view === "about" ? (
         <About t={t} />
+      ) : teamView ? (
+        teamMissing ? (
+          <div style={{ color: t.textMuted, padding: 60, textAlign: "center", fontSize: 14, lineHeight: 1.8 }}>
+            Team pages for {y != null ? seasonLabel(y) : "this season"} are not built yet. They are added by the nightly run.
+          </div>
+        ) : !teamReady ? (
+          <div style={{ color: t.textFaint, padding: 60, textAlign: "center", fontSize: 14 }}>Loading{y != null ? ` ${seasonLabel(y)}` : ""}…</div>
+        ) : view === "team" ? (
+          <div style={{ padding: mobile ? "14px 10px 40px" : "24px 24px 60px" }}>
+            <TeamPage data={teamFile.data} standings={standings.data} team={pageTeam} season={y} inProgress={teamDone < 1} wide={wide} />
+          </div>
+        ) : (
+          <div style={{ padding: mobile ? "14px 10px 40px" : "20px 24px 60px", maxWidth: 1560, margin: "0 auto" }}>
+            <div style={{ fontSize: 12, color: t.textMuted, fontWeight: 600, marginBottom: 12 }}>
+              {pageTeam ? `${TEAM_NAMES[pageTeam] || pageTeam} · ` : "All teams · "}{seasonLabel(y)}{teamFile.data.season_done < 1 ? " (in progress)" : ""}
+            </div>
+            <LinesTool data={teamFile.data} team={pageTeam} />
+          </div>
+        )
       ) : !file.data || !meta.data ? (
         <div style={{ color: t.textFaint, padding: 60, textAlign: "center", fontSize: 14 }}>Loading{y != null ? ` ${seasonLabel(y)}` : ""}…</div>
       ) : view === "scatter" ? (

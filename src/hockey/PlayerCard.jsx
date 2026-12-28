@@ -175,7 +175,7 @@ function SignedRows({ rows, limit, labelWidth, t, k }) {
   );
 }
 
-function Section({ title, right, children, t, k, grow }) {
+export function Section({ title, right, children, t, k, grow }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", flex: grow ? `${grow} 1 auto` : undefined, minWidth: 0 }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: Math.round(k.section * 0.9) }}>
