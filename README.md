@@ -216,13 +216,18 @@ Three places use **per-group** dedup sets so two-way players appear in both pitc
 
 ### FanGraphs Cloudflare bypass
 
-Order of fallback in `baseball_pipeline.py#fetch_fangraphs_pitching`:
+All leaderboard pulls go through `fg_client.py` (`fetch_rows`). Since 2026-12-15 FanGraphs returns at most
+**200 rows per request**, so it pages until the whole leaderboard is in, and returns nothing rather than a
+cut-off one. Order of fallback:
 
 1. **Browser cookies** (most reliable) — uses `fangraphs_cookies.txt` from `Get cookies.txt LOCALLY` Chrome extension
 2. **cloudscraper** — handles JS challenges
 3. **Direct API** — plain `requests`
-4. **Selenium** — chromedriver at `/usr/bin/chromedriver`, chromium at `/usr/bin/chromium`
-5. **pybaseball** — last resort
+4. **Selenium**, then **pybaseball** — last resorts, for the pitching leaderboard only
+
+Before writing, `baseball_pipeline.py` compares each file with the existing one and keeps the old data when a
+section or stat falls below 60% of its previous count (warnings are repeated at the end of the run). Use
+`--force` when a big drop is real. Checks: `python3 scripts/test_fg_client.py`.
 
 Cookies expire every few hours — re-export when pipeline 403s.
 

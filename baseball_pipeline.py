@@ -43,6 +43,8 @@ except ImportError:
 
 import unicodedata
 
+import fg_client
+
 # ============================================================
 # CONFIG
 # ============================================================
@@ -53,6 +55,7 @@ MIN_PA_EARLY = 25    # early-season threshold (before June 1)
 MIN_PITCHER_IP = 10   # minimum innings pitched for pitchers
 FETCH_DELAY = 2.0     # seconds between API calls (rate limiting)
 MAX_RETRIES = 3
+FORCE = "--force" in sys.argv   # write whatever was fetched, even if it has far fewer players than the existing file
 
 # Headers to avoid bot detection
 HTTP_HEADERS = {
@@ -226,7 +229,7 @@ def fetch_savant_bat_tracking(year):
 def fetch_fangraphs_ev90(year):
     """Fetch EV90 (90th-percentile exit velocity) from FanGraphs Statcast batting
     leaderboard (type=24).  Returns a DataFrame with columns player_id (MLBAM), ev_90p.
-    Uses the same multi-attempt auth strategy as fetch_fangraphs_pitching."""
+    None when the complete leaderboard can't be had."""
     print(f"  Fetching FanGraphs EV90 ({year})...")
     api_url = (
         "https://www.fangraphs.com/api/leaders/major-league/data"
@@ -253,58 +256,9 @@ def fetch_fangraphs_ev90(year):
         out = out.dropna(subset=["player_id", "ev_90p"])
         return out if not out.empty else None
 
-    # --- Attempt 1: Cookie-authenticated session ---
-    cookie_paths = [
-        "fangraphs_cookies.txt",
-        os.path.join(os.path.dirname(__file__), "fangraphs_cookies.txt"),
-        os.path.expanduser("~/project/fangraphs_cookies.txt"),
-        "www.fangraphs.com_cookies.txt",
-    ]
-    for cp in cookie_paths:
-        if not os.path.exists(cp):
-            continue
-        try:
-            from http.cookiejar import MozillaCookieJar
-            jar = MozillaCookieJar(cp)
-            jar.load(ignore_discard=True, ignore_expires=True)
-            s = requests.Session(); s.cookies = jar; s.headers.update(HTTP_HEADERS)
-            r = s.get(api_url, timeout=30)
-            if r.status_code == 200:
-                rows = r.json().get("data", [])
-                if rows:
-                    result = _parse(rows)
-                    if result is not None:
-                        print(f"    ✓ {len(result)} batters via cookies")
-                        return result
-        except Exception as e:
-            print(f"    Cookies failed ({os.path.basename(cp)}): {e}")
-
-    # --- Attempt 2: cloudscraper ---
-    try:
-        import cloudscraper
-        r = cloudscraper.create_scraper().get(api_url, timeout=30)
-        if r.status_code == 200:
-            rows = r.json().get("data", [])
-            if rows:
-                result = _parse(rows)
-                if result is not None:
-                    print(f"    ✓ {len(result)} batters via cloudscraper")
-                    return result
-    except Exception as e:
-        print(f"    cloudscraper failed: {e}")
-
-    # --- Attempt 3: Direct requests ---
-    try:
-        r = requests.get(api_url, headers=HTTP_HEADERS, timeout=30)
-        if r.status_code == 200:
-            rows = r.json().get("data", [])
-            if rows:
-                result = _parse(rows)
-                if result is not None:
-                    print(f"    ✓ {len(result)} batters via direct API")
-                    return result
-    except Exception as e:
-        print(f"    Direct API failed: {e}")
+    rows = fg_client.fetch_rows(api_url, "batters", HTTP_HEADERS)
+    if rows:
+        return _parse(rows)
 
     print("    ⚠ FanGraphs EV90 unavailable — skipping")
     return None
@@ -345,63 +299,10 @@ def fetch_fangraphs_pitching(year):
                f"&team=0&rost=0&age=0&filter=&players=0"
                f"&startdate=&enddate=&pageitems=2000&page=1")
 
-    # --- Attempt 1: Cookie-authenticated session ---
-    cookie_paths = [
-        "fangraphs_cookies.txt",
-        os.path.join(os.path.dirname(__file__), "fangraphs_cookies.txt"),
-        os.path.expanduser("~/project/fangraphs_cookies.txt"),
-        "www.fangraphs.com_cookies.txt",
-    ]
-    for cp in cookie_paths:
-        if not os.path.exists(cp):
-            continue
-        try:
-            from http.cookiejar import MozillaCookieJar
-            jar = MozillaCookieJar(cp)
-            jar.load(ignore_discard=True, ignore_expires=True)
-            s = requests.Session()
-            s.cookies = jar
-            s.headers.update(HTTP_HEADERS)
-            r = s.get(api_url, timeout=30)
-            if r.status_code == 200:
-                data = r.json()
-                rows = data.get("data", [])
-                if rows:
-                    df = _normalize_fg_api_columns(pd.DataFrame(rows))
-                    print(f"    ✓ {len(df)} rows via cookies ({os.path.basename(cp)})")
-                    return df
-            print(f"    Cookies ({os.path.basename(cp)}) returned {r.status_code}")
-        except Exception as e:
-            print(f"    Cookies failed ({os.path.basename(cp)}): {e}")
-
-    # --- Attempt 2: cloudscraper ---
-    try:
-        import cloudscraper
-        scraper = cloudscraper.create_scraper()
-        r = scraper.get(api_url, timeout=30)
-        if r.status_code == 200:
-            data = r.json()
-            rows = data.get("data", [])
-            if rows:
-                df = _normalize_fg_api_columns(pd.DataFrame(rows))
-                print(f"    ✓ {len(df)} rows via cloudscraper")
-                return df
-        print(f"    cloudscraper returned {r.status_code}")
-    except Exception as e:
-        print(f"    cloudscraper failed: {e}")
-
-    # --- Attempt 3: Direct requests ---
-    try:
-        r = requests.get(api_url, headers=HTTP_HEADERS, timeout=30)
-        if r.status_code == 200:
-            data = r.json()
-            rows = data.get("data", [])
-            if rows:
-                df = _normalize_fg_api_columns(pd.DataFrame(rows))
-                print(f"    ✓ {len(df)} rows via direct API")
-                return df
-    except Exception as e:
-        print(f"    Direct API failed: {e}")
+    # --- Attempts 1-3: saved login, cloudscraper, direct (every page of the leaderboard) ---
+    rows = fg_client.fetch_rows(api_url, "pitchers", HTTP_HEADERS)
+    if rows:
+        return _normalize_fg_api_columns(pd.DataFrame(rows))
 
     # --- Attempt 4: Selenium ---
     print(f"    Trying Selenium...")
@@ -475,55 +376,9 @@ def fetch_fangraphs_siera(year):
         out = out.dropna(subset=["player_id", "siera"])
         return out if not out.empty else None
 
-    cookie_paths = [
-        "fangraphs_cookies.txt",
-        os.path.join(os.path.dirname(__file__), "fangraphs_cookies.txt"),
-        os.path.expanduser("~/project/fangraphs_cookies.txt"),
-        "www.fangraphs.com_cookies.txt",
-    ]
-    for cp in cookie_paths:
-        if not os.path.exists(cp):
-            continue
-        try:
-            from http.cookiejar import MozillaCookieJar
-            jar = MozillaCookieJar(cp)
-            jar.load(ignore_discard=True, ignore_expires=True)
-            s = requests.Session(); s.cookies = jar; s.headers.update(HTTP_HEADERS)
-            r = s.get(api_url, timeout=30)
-            if r.status_code == 200:
-                rows = r.json().get("data", [])
-                if rows:
-                    result = _parse(rows)
-                    if result is not None:
-                        print(f"    ✓ {len(result)} pitchers via cookies")
-                        return result
-        except Exception as e:
-            print(f"    Cookies failed ({os.path.basename(cp)}): {e}")
-
-    try:
-        import cloudscraper
-        r = cloudscraper.create_scraper().get(api_url, timeout=30)
-        if r.status_code == 200:
-            rows = r.json().get("data", [])
-            if rows:
-                result = _parse(rows)
-                if result is not None:
-                    print(f"    ✓ {len(result)} pitchers via cloudscraper")
-                    return result
-    except Exception as e:
-        print(f"    cloudscraper failed: {e}")
-
-    try:
-        r = requests.get(api_url, headers=HTTP_HEADERS, timeout=30)
-        if r.status_code == 200:
-            rows = r.json().get("data", [])
-            if rows:
-                result = _parse(rows)
-                if result is not None:
-                    print(f"    ✓ {len(result)} pitchers via direct API")
-                    return result
-    except Exception as e:
-        print(f"    Direct API failed: {e}")
+    rows = fg_client.fetch_rows(api_url, "pitchers", HTTP_HEADERS)
+    if rows:
+        return _parse(rows)
 
     print("    ⚠ FanGraphs SIERA unavailable — skipping")
     return None
@@ -1529,54 +1384,6 @@ def build_output(year, hitters, pitchers):
 # the season-totals table under the player cards. Written to its own file so
 # baseball_data keeps its shape and players below the card gates are included.
 
-_FG_COOKIE_PATHS = [
-    "fangraphs_cookies.txt",
-    os.path.join(os.path.dirname(os.path.abspath(__file__)), "fangraphs_cookies.txt"),
-    os.path.expanduser("~/project/fangraphs_cookies.txt"),
-    "www.fangraphs.com_cookies.txt",
-]
-
-def _fg_fetch_rows(api_url, label):
-    """FanGraphs leaders API → list of row dicts, trying cookies, cloudscraper, then
-    a direct request (same chain as the other FG fetches). None when all fail."""
-    for cp in _FG_COOKIE_PATHS:
-        if not os.path.exists(cp):
-            continue
-        try:
-            from http.cookiejar import MozillaCookieJar
-            jar = MozillaCookieJar(cp)
-            jar.load(ignore_discard=True, ignore_expires=True)
-            sess = requests.Session(); sess.cookies = jar; sess.headers.update(HTTP_HEADERS)
-            r = sess.get(api_url, timeout=30)
-            if r.status_code == 200:
-                rows = r.json().get("data", [])
-                if rows:
-                    print(f"    ✓ {len(rows)} {label} rows via cookies")
-                    return rows
-        except Exception as e:
-            print(f"    Cookies failed ({os.path.basename(cp)}): {e}")
-    try:
-        import cloudscraper
-        r = cloudscraper.create_scraper().get(api_url, timeout=30)
-        if r.status_code == 200:
-            rows = r.json().get("data", [])
-            if rows:
-                print(f"    ✓ {len(rows)} {label} rows via cloudscraper")
-                return rows
-    except Exception as e:
-        print(f"    cloudscraper failed: {e}")
-    try:
-        r = requests.get(api_url, headers=HTTP_HEADERS, timeout=30)
-        if r.status_code == 200:
-            rows = r.json().get("data", [])
-            if rows:
-                print(f"    ✓ {len(rows)} {label} rows via direct API")
-                return rows
-    except Exception as e:
-        print(f"    Direct API failed: {e}")
-    return None
-
-
 def fetch_fangraphs_counting(year, stats):
     """FanGraphs Dashboard leaderboard (type=8, qual=0) for `stats` = 'bat' | 'pit'.
     Returns a DataFrame of the full response, or None."""
@@ -1588,7 +1395,7 @@ def fetch_fangraphs_counting(year, stats):
         f"&team=0&rost=0&age=0&filter=&players=0"
         f"&startdate=&enddate=&pageitems=5000&page=1"
     )
-    rows = _fg_fetch_rows(api_url, "batters" if stats == "bat" else "pitchers")
+    rows = fg_client.fetch_rows(api_url, "batters" if stats == "bat" else "pitchers", HTTP_HEADERS)
     if not rows:
         print("    ⚠ FanGraphs season lines unavailable — skipping")
         return None
@@ -1675,21 +1482,25 @@ def _counting_records(df, spec):
 
 
 def build_counting_stats(year, output_dir):
-    """Write counting_stats_{year}.json; leaves an existing file alone when
-    FanGraphs returns nothing (e.g. CI without cookies)."""
+    """Write counting_stats_{year}.json; keeps the existing numbers when FanGraphs
+    returns nothing (e.g. CI without cookies) or far fewer players than before."""
     hit = _counting_records(fetch_fangraphs_counting(year, "bat"), _COUNTING_HITTER_COLS)
     time.sleep(FETCH_DELAY)
     pit = _counting_records(fetch_fangraphs_counting(year, "pit"), _COUNTING_PITCHER_COLS)
     if not hit and not pit:
         print("  ⚠ No FanGraphs season lines — counting_stats file not written")
         return None
+    path = os.path.join(output_dir, f"counting_stats_{year}.json")
+    if not FORCE:
+        old = fg_client.load_existing(path)
+        hit = fg_client.guard_count(hit, old.get("hitters"), f"counting stats {year} hitters")
+        pit = fg_client.guard_count(pit, old.get("pitchers"), f"counting stats {year} pitchers")
     out = {
         "season": year,
         "generated_at": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
         "hitters": hit,
         "pitchers": pit,
     }
-    path = os.path.join(output_dir, f"counting_stats_{year}.json")
     with open(path, "w") as f:
         json.dump(out, f, separators=(",", ":"), default=str)
     print(f"  → Wrote {path} ({len(hit)} hitters, {len(pit)} pitchers)")
@@ -1719,11 +1530,15 @@ def run_pipeline(seasons, output_dir):
         time.sleep(FETCH_DELAY)
         pitchers = process_pitchers(year)
 
-        output = build_output(year, hitters, pitchers)
-        all_season_data[year] = output
-
         fname = f"baseball_data_{year}.json"
         fpath = os.path.join(output_dir, fname)
+        if not FORCE:
+            old = fg_client.load_existing(fpath)
+            hitters = fg_client.guard_records(hitters, old.get("hitters"), f"{year} hitters")
+            pitchers = fg_client.guard_records(pitchers, old.get("pitchers"), f"{year} pitchers", need=("ip",))
+
+        output = build_output(year, hitters, pitchers)
+        all_season_data[year] = output
         with open(fpath, "w") as f:
             json.dump(output, f, indent=2, default=str)
         print(f"\n  → Wrote {fpath} ({len(hitters)} hitters, {len(pitchers)} pitchers)")
@@ -1742,6 +1557,9 @@ def run_pipeline(seasons, output_dir):
             fielding_out = build_fielding(year, fetch_url, csv_to_df, HTTP_HEADERS,
                                            team_map=fetch_mlb_team_map())
             f_path = os.path.join(output_dir, f"fielding_data_{year}.json")
+            if not FORCE:
+                fielding_out["fielders"] = fg_client.guard_count(
+                    fielding_out.get("fielders"), fg_client.load_existing(f_path).get("fielders"), f"{year} fielders")
             with open(f_path, "w") as f:
                 json.dump(fielding_out, f, indent=2, default=str)
             print(f"  → Wrote {f_path} ({len(fielding_out.get('fielders', []))} fielders)")
@@ -1754,6 +1572,10 @@ def run_pipeline(seasons, output_dir):
             aaa_out = build_aaa(year, fetch_url, csv_to_df, HTTP_HEADERS,
                                  team_map=fetch_mlb_team_map())
             a_path = os.path.join(output_dir, f"aaa_data_{year}.json")
+            if not FORCE:
+                old = fg_client.load_existing(a_path)
+                for side in ("hitters", "pitchers"):
+                    aaa_out[side] = fg_client.guard_records(aaa_out.get(side), old.get(side), f"{year} AAA {side}")
             with open(a_path, "w") as f:
                 json.dump(aaa_out, f, indent=2, default=str)
             print(f"  → Wrote {a_path} ({len(aaa_out.get('hitters', []))} AAA hitters, {len(aaa_out.get('pitchers', []))} AAA pitchers)")
@@ -1792,6 +1614,8 @@ def run_pipeline(seasons, output_dir):
 
     print(f"\n{'#'*60}")
     print(f"# Pipeline complete!")
+    for w in fg_client.WARNINGS:
+        print(f"# ⚠ {w}")
     print(f"{'#'*60}\n")
 
 
@@ -1802,6 +1626,7 @@ def run_pipeline(seasons, output_dir):
 if __name__ == "__main__":
     # python3 baseball_pipeline.py [output_dir] [seasons] [--counting-only]
     #   --counting-only: only rebuild counting_stats_{year}.json (FanGraphs season lines)
+    #   --force: skip the guards that keep existing data when a pull comes back far smaller
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     flags = {a for a in sys.argv[1:] if a.startswith("--")}
     output = args[0] if len(args) > 0 else "./public"

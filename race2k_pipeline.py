@@ -29,6 +29,7 @@ from io import StringIO
 from collections import defaultdict
 
 from savant_fetch import fetch_savant_range  # robust chunked fetch (handles the 25k cap)
+import fg_client
 
 try:
     from pybaseball import pitching_stats, cache
@@ -367,60 +368,10 @@ def _fetch_fangraphs_pitching(season):
         f"&startdate=&enddate=&pageitems=2000&page=1"
     )
 
-    def _parse(r):
-        data = r.json()
-        rows = data.get("data", [])
-        return pd.DataFrame(rows) if rows else None
-
-    # 1. Cookie file
-    cookie_paths = [
-        "fangraphs_cookies.txt",
-        os.path.join(os.path.dirname(__file__), "fangraphs_cookies.txt"),
-        os.path.expanduser("~/project/fangraphs_cookies.txt"),
-        "www.fangraphs.com_cookies.txt",
-    ]
-    for cp in cookie_paths:
-        if not os.path.exists(cp):
-            continue
-        try:
-            from http.cookiejar import MozillaCookieJar
-            jar = MozillaCookieJar(cp)
-            jar.load(ignore_discard=True, ignore_expires=True)
-            s = requests.Session()
-            s.cookies = jar
-            s.headers.update(HTTP_HEADERS)
-            r = s.get(api_url, timeout=30)
-            if r.status_code == 200:
-                df = _parse(r)
-                if df is not None:
-                    print(f"    ✓ {len(df)} rows via cookies ({os.path.basename(cp)})")
-                    return df
-            print(f"    Cookies ({os.path.basename(cp)}) returned {r.status_code}")
-        except Exception as e:
-            print(f"    Cookies failed ({os.path.basename(cp)}): {e}")
-
-    # 2. cloudscraper
-    try:
-        import cloudscraper
-        r = cloudscraper.create_scraper().get(api_url, timeout=30)
-        if r.status_code == 200:
-            df = _parse(r)
-            if df is not None:
-                print(f"    ✓ {len(df)} rows via cloudscraper")
-                return df
-    except Exception as e:
-        print(f"    cloudscraper failed: {e}")
-
-    # 3. Direct request
-    try:
-        r = requests.get(api_url, headers=HTTP_HEADERS, timeout=30)
-        if r.status_code == 200:
-            df = _parse(r)
-            if df is not None:
-                print(f"    ✓ {len(df)} rows via direct API")
-                return df
-    except Exception as e:
-        print(f"    Direct API failed: {e}")
+    # 1-3. Saved login, cloudscraper, direct (every page of the leaderboard)
+    rows = fg_client.fetch_rows(api_url, "pitchers", HTTP_HEADERS)
+    if rows:
+        return pd.DataFrame(rows)
 
     # 4. pybaseball fallback
     if HAS_PYBASEBALL:

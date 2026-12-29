@@ -60,6 +60,8 @@ import numpy as np
 import pandas as pd
 import requests
 
+import fg_client
+
 
 # ────────────────────────────────────────────────────────────────────────────
 # CONFIG
@@ -928,19 +930,12 @@ def fetch_fangraphs_fielding(year: int, http_headers: dict) -> Optional[pd.DataF
                f"&team=0&rost=0&age=0&filter=&players=0"
                f"&startdate=&enddate=&pageitems=4000&page=1")
         try:
-            r = s.get(url, timeout=30)
+            return fg_client.fetch_all_pages(s, url) or None
+        except fg_client.IncompleteLeaderboard:
+            raise
         except Exception as e:
             print(f"    FG stats={stats_code} type={type_code}: request failed: {e}")
             return None
-        if r.status_code != 200:
-            print(f"    FG stats={stats_code} type={type_code}: HTTP {r.status_code}")
-            return None
-        try:
-            rows = r.json().get("data", [])
-        except Exception:
-            print(f"    FG stats={stats_code} type={type_code}: JSON parse failed")
-            return None
-        return rows or None
 
     # FG splits Def vs DRS across two leaderboards: stats=def has Def,
     # stats=fld type=1 has DRS. Fetch both and merge on player_id+position.
@@ -957,15 +952,18 @@ def fetch_fangraphs_fielding(year: int, http_headers: dict) -> Optional[pd.DataF
             return rows, tc
         return None, None
 
-    def_rows, def_tc = _fetch_combo("def", (2, 1, 8, 0))
-    drs_rows, drs_tc = _fetch_combo("fld", (1, 2, 8, 0))
+    try:
+        def_rows, def_tc = _fetch_combo("def", (2, 1, 8, 0))
+        drs_rows, drs_tc = _fetch_combo("fld", (1, 2, 8, 0))
+        # Standard fielding (type=0) carries 1B scoops (Scp).
+        std_rows, _std_tc = _fetch_combo("fld", (0,))
+    except fg_client.IncompleteLeaderboard as e:
+        print(f"    ⚠ FG fielding leaderboard is incomplete, not used ({e})")
+        return None
 
     if not def_rows and not drs_rows:
         print("    ⚠ FG returned nothing usable — Def/DRS will be blank")
         return None
-
-    # Standard fielding (type=0) carries 1B scoops (Scp).
-    std_rows, _std_tc = _fetch_combo("fld", (0,))
 
     def _to_df(rows):
         return pd.DataFrame(rows) if rows else None
