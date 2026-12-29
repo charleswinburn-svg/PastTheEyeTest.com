@@ -211,6 +211,23 @@ export function perGamePace(players, cols, L, gpKey) {
   });
 }
 
+// The same columns per 1,200 minutes of ice time, all situations (skaters only: goalies have no
+// minutes in the data), as on the player card's impact chart. Season totals and 1-year values use
+// this season's minutes; 3-year WAR / GAR / GAA use the season's worth of minutes they are built on
+// (avgall_3y). Under RATE_FLOOR minutes gets null. Both numbers match nhl/export_site.py.
+export const RATE_MINUTES = 1200, RATE_FLOOR = 200;
+export const perMinuteColumn = c => c.perGame || SUMMED(c.col);
+export function perMinutePace(players, cols) {
+  return players.map(p => {
+    const q = { ...p };
+    for (const c of cols) {
+      const min = p[c.endsWith("_3y") ? "avgall_3y" : "min_all_1y"];
+      if (q[c] != null) q[c] = min >= RATE_FLOOR ? q[c] * RATE_MINUTES / min : null;
+    }
+    return q;
+  });
+}
+
 // ── scatter plot, team mode: every skater and goalie column a team can be given, plus the
 //    team's own results. Counting columns are summed over his players; rates and ratings are
 //    averaged, weighted by minutes (skaters) or shots (goalies); percentiles are left out. ──
