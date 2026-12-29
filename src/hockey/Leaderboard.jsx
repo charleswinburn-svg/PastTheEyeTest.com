@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useTheme } from "../baseball/ThemeContext.jsx";
 import { NUM_FONT } from "../baseball/SharedComponents.jsx";
 import { spectrumRgb, inkOn } from "./nhlColors.js";
-import { LB_GROUPS, leaderboardColumns, perGamePace, fixed, whole } from "./rows.js";
+import { LB_GROUPS, leaderboardColumns, perGamePace, perMinutePace, perMinuteColumn, RATE_MINUTES, RATE_FLOOR, fixed, whole } from "./rows.js";
 import { flagUrl, logoUrl, seasonGames } from "./nhlData.js";
 import { Segmented } from "./PlayerCard.jsx";
 
@@ -12,7 +12,8 @@ import { Segmented } from "./PlayerCard.jsx";
 // Column groups switch on and off. "Color" shades each number by where it ranks among the
 // players shown (blue low, gray middle, red high; reversed for columns where lower is better).
 // "/82" (or "/84" from 2026-27) puts the one-season counting columns on a full-season pace:
-// his total × season length ÷ his games played.
+// his total × season length ÷ his games played. "/1200" (skaters) puts them, and 3-year WAR, on
+// 1,200 minutes of ice time.
 // ═══════════════════════════════════════════════════════════
 
 let lastBasis = "total";                                // kept while the table reloads for another season
@@ -25,13 +26,19 @@ export default function Leaderboard({ players: given, kind, v, season, teams, te
   const [tier, setTier] = useState("All");
   const [groups, setGroups] = useState(LB_GROUPS.slice(0, 3));
   const [colored, setColored] = useState(true);
-  const [basis, setBasisState] = useState(() => lastBasis);   // "total" or "full" (per 82, or 84 from 2026-27)
+  const [chosen, setBasisState] = useState(() => lastBasis);   // "total", "full" (per 82, or 84 from 2026-27) or "min" (per 1,200 minutes)
+  const basis = chosen === "min" && !skaters ? "total" : chosen;   // goalies have no minutes
   const setBasis = b => { lastBasis = b; setBasisState(b); };
   const L = seasonGames(season);
   const players = useMemo(() => {
+    const cols = leaderboardColumns(kind, v);
+    if (basis === "min") return perMinutePace(given, cols.filter(perMinuteColumn).map(c => c.col));
     if (basis !== "full") return given;
-    return perGamePace(given, leaderboardColumns(kind, v).filter(c => c.perGame).map(c => c.col), L, gpKey);
+    return perGamePace(given, cols.filter(c => c.perGame).map(c => c.col), L, gpKey);
   }, [given, basis, kind, v, L, gpKey]);
+  const scaled = c => (basis === "full" ? c.perGame : basis === "min" && perMinuteColumn(c));
+  const per = basis === "min" ? RATE_MINUTES : L;
+  const perText = basis === "min" ? `${RATE_MINUTES.toLocaleString("en-US")} minutes` : `${L} games`;
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState({ col: `war_${v}`, dir: -1 });
   const mostGp = useMemo(() => Math.max(0, ...given.map(p => p[gpKey] || 0)), [given, gpKey]);
@@ -112,8 +119,8 @@ export default function Leaderboard({ players: given, kind, v, season, teams, te
         <span style={{ display: "inline-flex", alignItems: "center" }}><span style={label}>Min games</span>
           <input type="range" min={0} max={Math.max(mostGp, 1)} value={least} onChange={e => setMinGp(+e.target.value)} style={{ width: 110, accentColor: t.accent }} />
           <b style={{ marginLeft: 8, fontSize: 12, color: t.text, minWidth: 18 }}>{least}</b></span>
-        <span title={`Counting columns as a full-season pace: his total × ${L} ÷ his games played.`}><span style={label}>Basis</span>
-          <Segmented t={t} value={basis} onChange={setBasis} options={[["total", "Total"], ["full", `/${L}`]]} /></span>
+        <span title={`Counting columns as a full-season pace. /${L}: his total × ${L} ÷ his games played.${skaters ? ` /${RATE_MINUTES}: his total × ${RATE_MINUTES.toLocaleString("en-US")} ÷ his minutes, all situations.` : ""}`}><span style={label}>Basis</span>
+          <Segmented t={t} value={basis} onChange={setBasis} options={[["total", "Total"], ["full", `/${L}`], ...(skaters ? [["min", `/${RATE_MINUTES}`]] : [])]} /></span>
         <span><span style={label}>Color</span>
           <Segmented t={t} value={colored ? "on" : "off"} onChange={x => setColored(x === "on")} options={[["on", "On"], ["off", "Off"]]} /></span>
       </div>
@@ -137,8 +144,8 @@ export default function Leaderboard({ players: given, kind, v, season, teams, te
             <th style={{ ...th, cursor: "default", left: 0, zIndex: 4, width: 30 }}>#</th>
             <th style={{ ...th, textAlign: "left", left: 38, zIndex: 4 }} onClick={() => click("player")}>Player{arrow("player")}</th>
             {base.map(([h, col]) => <th key={col} style={{ ...th, textAlign: ["team", "position", "tier_WAR"].includes(col) ? "left" : "right" }} onClick={() => click(col)}>{h}{arrow(col)}</th>)}
-            {specs.map(c => <th key={c.col} title={basis === "full" && c.perGame ? `${c.tip} Per ${L} games.` : c.tip} style={th}
-              onClick={() => click(c.col)}>{c.head}{basis === "full" && c.perGame ? `/${L}` : ""}{arrow(c.col)}</th>)}
+            {specs.map(c => <th key={c.col} title={scaled(c) ? `${c.tip} Per ${perText}.` : c.tip} style={th}
+              onClick={() => click(c.col)}>{c.head}{scaled(c) ? `/${per}` : ""}{arrow(c.col)}</th>)}
           </tr></thead>
           <tbody>{shown.map((p, i) => {
             const bg = i % 2 ? t.tableRowB : t.tableRowA;
@@ -182,7 +189,7 @@ export default function Leaderboard({ players: given, kind, v, season, teams, te
         </table>
       </div>
       <div style={{ fontSize: 11, color: t.textFaint, marginTop: 8 }}>
-        {shown.length} {kind}{basis === "full" ? ` · columns marked /${L} are per ${L} games (his total × ${L} ÷ his GP)${v === "3y" ? "; 3-year WAR is already per season, so it is not rescaled" : ""}` : ""}{colored ? " · color shows where each number ranks among the players listed (blue low, red high)" : ""} · click a name to open his card
+        {shown.length} {kind}{basis === "full" ? ` · columns marked /${L} are per ${L} games (his total × ${L} ÷ his GP)${v === "3y" ? "; 3-year WAR is already per season, so it is not rescaled" : ""}` : ""}{basis === "min" ? ` · columns marked /${per} are per ${perText} of ice time, all situations; under ${RATE_FLOOR} minutes left blank` : ""}{colored ? " · color shows where each number ranks among the players listed (blue low, red high)" : ""} · click a name to open his card
       </div>
     </div>
   );
