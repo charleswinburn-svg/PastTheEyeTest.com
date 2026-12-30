@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTheme } from "../baseball/ThemeContext.jsx";
 import { NUM_FONT, saveCardAsPng } from "../baseball/SharedComponents.jsx";
-import ZHills, { peerZ } from "./ZHills.jsx";
+import ZHills, { peerZ, Z_VIEWS, savedZView, saveZView } from "./ZHills.jsx";
 import FitToWidth from "../FitToWidth.jsx";
 import { BoxStrip } from "../ui/PercentileBoxes.jsx";
 import ImpactChart from "./ImpactChart.jsx";
@@ -166,18 +166,18 @@ function SignedRows({ rows, limit, labelWidth, t, k }) {
   return (
     <div style={{ flex: 1, display: "grid", gridTemplateColumns: `${labelWidth}px 1fr ${k.barValueW}px`, rowGap: k.barGap, columnGap: 12,
                   alignItems: "center", alignContent: "space-between" }}>
-      {rows.map(({ label, value, text, tip }) => {
+      {rows.map(({ label, value, text, tip, sub }) => {
         const w = value == null ? 0 : Math.min(Math.abs(value), limit) / limit * 50;
         return [
-          <div key={label + "l"} title={tip} style={{ textAlign: "right", fontSize: k.label, fontWeight: 600, color: t.textSecondary, whiteSpace: "nowrap" }}>{label}</div>,
-          <div key={label + "b"} title={tip} style={{ position: "relative", height: k.bar, borderRadius: 4, background: t.inputBg }}>
+          <div key={label + "l"} title={tip} style={{ textAlign: "right", fontSize: sub ? k.label - 3 : k.label, fontWeight: 600, color: sub ? t.textMuted : t.textSecondary, whiteSpace: "nowrap" }}>{label}</div>,
+          <div key={label + "b"} title={tip} style={{ position: "relative", height: sub ? Math.round(k.bar * 0.6) : k.bar, borderRadius: 4, background: t.inputBg }}>
             {value != null && w > 0 && (
               <div style={{ position: "absolute", top: 0, bottom: 0, width: `${w}%`, background: value >= 0 ? POSITIVE : NEGATIVE,
                             ...(value >= 0 ? { left: "50%", borderRadius: "0 4px 4px 0" } : { right: "50%", borderRadius: "4px 0 0 4px" }) }} />
             )}
             <div style={{ position: "absolute", left: "50%", top: -3, bottom: -3, width: 2, marginLeft: -1, background: t.textFaint }} />
           </div>,
-          <div key={label + "v"} style={{ textAlign: "right", fontSize: k.label, fontWeight: value == null ? 500 : 700,
+          <div key={label + "v"} style={{ textAlign: "right", fontSize: sub ? k.label - 3 : k.label, fontWeight: value == null ? 500 : 700,
                                            color: value == null ? t.textFaint : t.text }}>{text}</div>,
         ];
       })}
@@ -228,6 +228,9 @@ export default function PlayerCard({ p, kind, v, season, seasonDone, zRef, playe
   const hasLogs = !!logSeasons?.includes(season);
   const gameView = chartView !== IMPACT && hasLogs;
   const gameLog = useGameLog(p?.player_id, season, !!p && gameView);
+  // the z-scores: signed bars, or each row's spread across the league; also as the reader last chose
+  const [zView, setZView] = useState(savedZView);
+  const pickZView = x => { setZView(x); saveZView(x); };
   const pickView = v => { setChartView(v); saveView(v); };
   // every ranked player's z-scores at his position, for the hills
   const peers = useMemo(() => (p ? peerZ(players || [], p.pos_group, kind === "goalies" ? goalieZ(v) : skaterZ(v), zRef?.[v]?.[p.pos_group]) : {}), [players, p, kind, v, zRef]);
@@ -300,9 +303,15 @@ export default function PlayerCard({ p, kind, v, season, seasonDone, zRef, playe
     </Section>
   );
   const zscores = (
-    <Section t={t} k={k} title="Against the league average"
-      right={<div style={{ fontSize: k.section + 3, fontWeight: 800, color: t.text, letterSpacing: "0.03em", lineHeight: 1, whiteSpace: "nowrap" }}>Z-SCORE</div>}>
-      <ZHills rows={hills} peers={peers} width={wide ? inner - COL_GAP - leftW : inner} wide={wide} />
+    <Section t={t} k={k} grow={zView === "bars" ? zs.length : undefined} title="Against the league average"
+      right={<div style={{ display: "flex", alignItems: "center", gap: 14, flexShrink: 0 }}>
+        <Segmented small t={t} value={zView} onChange={pickZView} options={Z_VIEWS} />
+        <div style={{ fontSize: k.section + 3, fontWeight: 800, color: t.text, letterSpacing: "0.03em", lineHeight: 1, whiteSpace: "nowrap" }}>Z-SCORE</div>
+      </div>}>
+      {zView === "bars"
+        ? <SignedRows t={t} k={k} limit={3} labelWidth={k.barLabelW}
+            rows={hills.map(z => ({ label: z.label, value: z.z, sub: z.sub, tip: z.tip, text: z.z == null ? "n/a" : fixed(z.z, 2) }))} />
+        : <ZHills rows={hills} peers={peers} width={wide ? inner - COL_GAP - leftW : inner} wide={wide} />}
       <div style={{ display: "flex", justifyContent: "space-between", marginTop: k.barGap, paddingTop: 10, borderTop: `1px solid ${t.divider}`,
                     fontSize: k.label, fontWeight: 800, color: t.text }}
         title={goalie ? "The mean of the z-scores above that he is ranked on." : "The mean of the z-scores above that he is ranked on, leaving out the competition and teammate rows."}>

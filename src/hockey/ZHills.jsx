@@ -89,3 +89,13 @@ export function peerZ(players, group, rows, ref) {
   }
   return out;
 }
+
+// The section's two views, and the one the reader last chose.
+export const Z_VIEWS = [["bars", "Bars"], ["dist", "Dist"]];
+const STORE = "ptet.nhl.zView";
+export function savedZView() {
+  try { return localStorage.getItem(STORE) === "bars" ? "bars" : "dist"; } catch { return "dist"; }
+}
+export function saveZView(v) {
+  try { localStorage.setItem(STORE, v); } catch { /* private mode: the choice lasts for this visit */ }
+}
