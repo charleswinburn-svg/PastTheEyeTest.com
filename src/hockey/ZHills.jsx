@@ -10,10 +10,10 @@ import { fixed } from "./rows.js";
 // are the context behind the row above them and are drawn smaller. Shapes are SVG and text is HTML laid over it, so
 // the saved PNG keeps the site's fonts (html2canvas draws an <svg> as a picture, without web fonts).
 // ═══════════════════════════════════════════════════════════
-const N = 150, LO = -6.9;
+const N = 150, LO = -7.6;
 const SIZE = {
-  wide:   { top: 46, row: 53, afterSub: 58, sub: 35, firstSub: 36, h: 125, subH: 74, label: 14, subLabel: 12.5, z: 20, subZ: 15.5, top_: 14.5, subTop: 12.5, zCol: 64, right: 146 },
-  narrow: { top: 48, row: 56, afterSub: 62, sub: 38, firstSub: 39, h: 132, subH: 80, label: 15, subLabel: 13.5, z: 21, subZ: 16.5, top_: 15, subTop: 13, zCol: 70, right: 164 },
+  wide:   { top: 58, row: 60, afterSub: 64, sub: 43, firstSub: 45, h: 112, subH: 74, label: 14, subLabel: 12.5, z: 20, subZ: 15.5, top_: 14.5, subTop: 12.5, zCol: 64, right: 156 },
+  narrow: { top: 60, row: 64, afterSub: 68, sub: 46, firstSub: 48, h: 118, subH: 78, label: 15, subLabel: 13.5, z: 21, subZ: 16.5, top_: 15, subTop: 13, zCol: 70, right: 174 },
 };
 
 export default function ZHills({ rows, peers, width, wide }) {
@@ -22,17 +22,18 @@ export default function ZHills({ rows, peers, width, wide }) {
   const g = useMemo(() => {
     const hi = Math.max(4.4, ...rows.map(r => (r.z == null ? 0 : r.z + 0.2))), x = z => (Math.max(LO, z) - LO) / (hi - LO) * plot;
     const roomy = !rows.some(r => r.sub);
-    let y = k.top + (roomy ? 18 : 6);
+    let y = k.top + (roomy ? 6 : 0);
     const hills = rows.map((r, i) => {
-      if (i) y += r.sub ? (rows[i - 1].sub ? k.sub : k.firstSub) : (rows[i - 1].sub ? k.afterSub : k.row + (roomy ? 13 : 0));
+      const above = y;
+      if (i) y += r.sub ? (rows[i - 1].sub ? k.sub : k.firstSub) : (rows[i - 1].sub ? k.afterSub : k.row + (roomy ? 6 : 0));
       const a = peers[r.col] || [], n = a.length, base = y;
       // Silverman's bandwidth; z-scores have a spread of 1 by construction
       const q = p => a[Math.min(n - 1, Math.floor(p * n))] ?? 0, bw = Math.max(0.05, 0.9 * Math.min(1, (q(0.75) - q(0.25)) / 1.34 || 1) * Math.pow(Math.max(n, 1), -0.2));
       const dens = v => a.reduce((s, z) => s + Math.exp(-0.5 * ((v - z) / bw) ** 2), 0) / (Math.max(n, 1) * bw * 2.5066);
       const pct = v => { let lo = 0, eq = 0; for (const z of a) { if (z < v - 1e-9) lo++; else if (z <= v + 1e-9) eq++; } return n ? 100 * (lo + eq / 2) / n : 50; };
-      // tall, narrow hills are scaled down to stay clear of the rows above, and the first one to stay inside the
-      // <svg> (html2canvas clips whatever spills out)
-      const cap = i === 0 ? base - 8 : r.sub ? k.sub : k.row + (roomy ? 14 : 6), peak = Math.max(...Array.from({ length: N + 1 }, (_, j) => dens(LO + (hi - LO) * j / N)), 1e-9);
+      // tall, narrow hills are scaled down so that every hill, and the dot on it, stops short of the line above
+      // (for the first one, of the <svg>'s edge: html2canvas clips whatever spills out)
+      const cap = (i ? base - above : base) - (r.sub ? 11 : 13), peak = Math.max(...Array.from({ length: N + 1 }, (_, j) => dens(LO + (hi - LO) * j / N)), 1e-9);
       const H = Math.min(r.sub ? k.subH : k.h * (roomy ? 1.15 : 1), cap / peak);
       const pts = Array.from({ length: N + 1 }, (_, j) => { const v = LO + (hi - LO) * j / N; return `${x(v).toFixed(1)},${(base - dens(v) * H).toFixed(1)}`; });
       const stops = Array.from({ length: 41 }, (_, j) => pct(LO + (hi - LO) * j / 40));
@@ -68,7 +69,7 @@ export default function ZHills({ rows, peers, width, wide }) {
         ))}
       </svg>
       {g.hills.map((r, i) => [
-        text("l" + i, { left: r.sub ? 14 : 0, top: r.base - (r.sub ? 14 : 27), fontSize: r.sub ? k.subLabel : k.label, fontWeight: 600, color: r.sub ? t.textMuted : t.textSecondary }, r.label),
+        text("l" + i, { left: r.sub ? 14 : 0, top: r.base - (r.sub ? 25 : 29), fontSize: r.sub ? k.subLabel : k.label, fontWeight: 600, color: r.sub ? t.textMuted : t.textSecondary }, r.label),
         r.z == null
           ? text("n" + i, { right: 0, top: r.base - 11, fontSize: k.subTop, fontWeight: 600, color: t.textFaint }, "not ranked")
           : text("t" + i, { right: k.zCol, top: r.base - (r.sub ? 10 : 12), fontSize: r.sub ? k.subTop : k.top_, fontWeight: r.sub ? 600 : 700, color: r.sub ? t.textMuted : t.textSecondary }, r.share),
