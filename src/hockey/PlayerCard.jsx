@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTheme } from "../baseball/ThemeContext.jsx";
 import { NUM_FONT, saveCardAsPng } from "../baseball/SharedComponents.jsx";
+import ZHills, { peerZ } from "./ZHills.jsx";
 import FitToWidth from "../FitToWidth.jsx";
 import { BoxStrip } from "../ui/PercentileBoxes.jsx";
 import ImpactChart from "./ImpactChart.jsx";
@@ -25,7 +26,7 @@ const SIZES = {
             row: 50, box: 18, rowGap: 11, label: 18, labelW: 180, valueW: 90, num: 26, num3: 21,
             bar: 24, barGap: 15, barLabelW: 208, barValueW: 62, chartH: 310, foot: 12 },
   narrow: { width: 640, pad: 20, name: 30, sub: 14, img: 80, flag: 18, tileLabel: 10, tileValue: 26, tier: 12, section: 12,
-            row: 40, box: 12, rowGap: 9, label: 15, labelW: 136, valueW: 66, num: 20, num3: 16,
+            row: 40, box: 12, rowGap: 9, label: 15, labelW: 146, valueW: 66, num: 20, num3: 16,
             bar: 18, barGap: 8, barLabelW: 164, barValueW: 52, chartH: 290, foot: 10 },
 };
 
@@ -214,7 +215,7 @@ export function Segmented({ value, options, onChange, t, small }) {
 // ═══════════════════════════════════════════════════════════
 // THE CARD
 // ═══════════════════════════════════════════════════════════
-export default function PlayerCard({ p, kind, v, season, seasonDone, zRef, history, seasons, inProgressSeason, wide }) {
+export default function PlayerCard({ p, kind, v, season, seasonDone, zRef, players, history, seasons, inProgressSeason, wide }) {
   const { theme: t, isDark } = useTheme();
   const cardRef = useRef(null), captureRef = useRef(null);
   const [measure, setMeasure] = useState("WAR");
@@ -228,6 +229,8 @@ export default function PlayerCard({ p, kind, v, season, seasonDone, zRef, histo
   const gameView = chartView !== IMPACT && hasLogs;
   const gameLog = useGameLog(p?.player_id, season, !!p && gameView);
   const pickView = v => { setChartView(v); saveView(v); };
+  // every ranked player's z-scores at his position, for the hills
+  const peers = useMemo(() => (p ? peerZ(players || [], p.pos_group, kind === "goalies" ? goalieZ(v) : skaterZ(v), zRef?.[v]?.[p.pos_group]) : {}), [players, p, kind, v, zRef]);
   if (!p) return <div style={{ color: t.textFaint, padding: 40, textAlign: "center" }}>Select a player</div>;
 
   const goalie = kind === "goalies";
@@ -263,8 +266,10 @@ export default function PlayerCard({ p, kind, v, season, seasonDone, zRef, histo
       && !((x.label === "Setup results" || x.label === "Rebound control" || x.label === "Playmaking") && Math.abs(x.value) < 1e-9));
   const partLimit = Math.max(0.5, ...parts.map(x => Math.abs(x.value)));
   const zs = zScores(p, goalie ? goalieZ(v) : skaterZ(v), zRef?.[v]?.[p.pos_group]);
-  const zForAvg = zs.filter(z => z.z != null && !(!goalie && z.label.startsWith("Quality")));
+  const zForAvg = zs.filter(z => z.z != null && !z.context);
   const zAvg = zForAvg.length ? zForAvg.reduce((s, z) => s + z.z, 0) / zForAvg.length : null;
+  const hills = zs.map(z => ({ ...z, tip: z.z == null ? `${z.label}: not ranked on this row`
+    : `${z.label}: ${fixed(z.value, 3)} against a league average of ${fixed(z.mean, 3)} (${z.n} ${group})` }));
   const mine = history?.players?.[String(p.player_id)] || [];
   const unit = MEASURES.find(m => m.id === measure).unit;
 
@@ -295,13 +300,12 @@ export default function PlayerCard({ p, kind, v, season, seasonDone, zRef, histo
     </Section>
   );
   const zscores = (
-    <Section t={t} k={k} grow={zs.length} title="Against the league average (z-score)">
-      <SignedRows t={t} k={k} limit={3} labelWidth={k.barLabelW}
-        rows={zs.map(z => ({ label: z.label, value: z.z, text: z.z == null ? "n/a" : fixed(z.z, 2),
-          tip: z.z == null ? "Not ranked on this row" : `${z.label}: ${fixed(z.value, 3)} against a league average of ${fixed(z.mean, 3)} (${z.n} ${group})` }))} />
+    <Section t={t} k={k} title="Against the league average"
+      right={<div style={{ fontSize: k.section + 3, fontWeight: 800, color: t.text, letterSpacing: "0.03em", lineHeight: 1, whiteSpace: "nowrap" }}>Z-SCORE</div>}>
+      <ZHills rows={hills} peers={peers} width={wide ? inner - COL_GAP - leftW : inner} wide={wide} />
       <div style={{ display: "flex", justifyContent: "space-between", marginTop: k.barGap, paddingTop: 10, borderTop: `1px solid ${t.divider}`,
                     fontSize: k.label, fontWeight: 800, color: t.text }}
-        title={goalie ? "The mean of the z-scores above that he is ranked on." : "The mean of the z-scores above that he is ranked on, leaving out quality of competition and teammates."}>
+        title={goalie ? "The mean of the z-scores above that he is ranked on." : "The mean of the z-scores above that he is ranked on, leaving out the competition and teammate rows."}>
         <span>{goalie ? "Average z-score" : "Average z-score, performance rows"}</span><span>{zAvg == null ? "–" : fixed(zAvg, 2)}</span>
       </div>
     </Section>

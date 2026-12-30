@@ -35,7 +35,10 @@ RATE_FLOOR = 200         # skaters under this many minutes are left out of that 
 # z-scores against the league average: (value column, column that says a player is ranked there, sign)
 SKATER_Z = [("xgf60_{v}", "off_{v}_pct", 1), ("xga60_{v}", "def_{v}_pct", -1), ("fin_{v}", "fin_{v}_pct", 1),
             ("play_{v}", "play_{v}_pct", 1), ("pp_off_{v}", "pp_off_{v}_pct", 1), ("pk_def_{v}", "pk_def_{v}_pct", 1),
-            ("competition_{v}", "competition_{v}_pct", 1), ("teammates_{v}", "teammates_{v}_pct", 1)]
+            ("competition_{v}", "competition_{v}_pct", 1), ("teammates_{v}", "teammates_{v}_pct", 1),
+            # the two halves of each, ranked wherever the total is
+            ("teammates_off_{v}", "teammates_{v}_pct", 1), ("teammates_def_{v}", "teammates_{v}_pct", 1),
+            ("competition_off_{v}", "competition_{v}_pct", 1), ("competition_def_{v}", "competition_{v}_pct", 1)]
 GOALIE_Z = [(f"{stem}_{{v}}", f"{stem}_{{v}}_pct", 1) for stem in
             ("adj100", "gsax100", "gsax5v5_100", "gsaxpk_100", "gsaxlow_100", "gsaxmed_100", "gsaxhigh_100",
              "reb100", "wpa1000")]

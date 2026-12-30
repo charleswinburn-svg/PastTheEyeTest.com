@@ -184,7 +184,7 @@ function Hockey() {
         </div>
       ) : view === "player" ? (
         <div style={{ padding: mobile ? "14px 10px 40px" : "24px 24px 60px" }}>
-          <PlayerCard p={current} kind={kind} v={v} season={y} seasonDone={file.data.season_done} zRef={file.data.z_ref}
+          <PlayerCard p={current} kind={kind} v={v} season={y} seasonDone={file.data.season_done} zRef={file.data.z_ref} players={players}
             history={history.data} seasons={seasons} inProgressSeason={inProgressSeason} wide={wide} />
         </div>
       ) : (

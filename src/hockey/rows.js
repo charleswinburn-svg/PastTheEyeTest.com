@@ -20,8 +20,8 @@ export const skaterRows = v => [
   ["Finishing", `fin_${v}_pct`, "Goals above expected and goal scoring."],
   ["Playmaking", `play_${v}_pct`, "Primary and secondary assists, weighted by situation."],
   ["Penalties", `pen_${v}_pct`, "Minor penalties drawn minus taken."],
-  ["Competition", `competition_${v}_pct`, "Context, not skill: quality of the opponents he faces at 5v5."],
-  ["Teammates", `teammates_${v}_pct`, "Context, not skill: quality of the linemates he plays with at 5v5."],
+  ["Competition quality", `competition_${v}_pct`, "Context, not skill: quality of the opponents he faces at 5v5."],
+  ["Teammate quality", `teammates_${v}_pct`, "Context, not skill: quality of the linemates he plays with at 5v5."],
 ];
 export const goalieRows = v => [
   ["WAR", `war_${v}_pct`, "Wins above replacement: total value, so it rewards playing more."],
@@ -69,10 +69,13 @@ export const GOALIE_PARTS = [
 // ── z-scores against the league average: [label, value column]. The league mean, spread and sign
 //    come with the season file (z_ref), computed among the players ranked on that row. ──
 export const skaterZ = v => [
-  ["On-ice xG for /60", `xgf60_${v}`], ["On-ice xG against /60", `xga60_${v}`],
+  ["On-ice xG for /60", `xgf60_${v}`],
+  ["Teammate offense", `teammates_off_${v}`, "sub"], ["Competition defense", `competition_def_${v}`, "sub"],
+  ["On-ice xG against /60", `xga60_${v}`],
+  ["Teammate defense", `teammates_def_${v}`, "sub"], ["Competition offense", `competition_off_${v}`, "sub"],
   ["Finishing", `fin_${v}`], ["Playmaking", `play_${v}`],
   ["Power play", `pp_off_${v}`], ["Penalty kill", `pk_def_${v}`],
-  ["Quality of competition", `competition_${v}`], ["Quality of teammates", `teammates_${v}`],
+  ["Competition quality", `competition_${v}`, "context"], ["Teammate quality", `teammates_${v}`, "context"],
 ];
 export const goalieZ = v => [
   ["Team-adj. GSAx /100", `adj100_${v}`], ["GSAx /100", `gsax100_${v}`],
@@ -82,11 +85,13 @@ export const goalieZ = v => [
   ["Win prob. added /1,000", `wpa1000_${v}`],
 ];
 export function zScores(p, rows, ref) {
-  return rows.map(([label, col]) => {
+  // "sub" and "context" rows describe his situation, not his play, and stay out of the average. A sub row whose
+  // column the season file does not have yet is left out.
+  return rows.filter(([, col, role]) => role !== "sub" || ref?.[col]).map(([label, col, role]) => {
     const r = ref?.[col];
     const value = p[col];
     const ranked = r && value != null && p[r.ranked] != null;
-    return { label, col, value, mean: r?.mean, n: r?.n, z: ranked ? r.sign * (value - r.mean) / r.sd : null };
+    return { label, col, sub: role === "sub", context: !!role, value, mean: r?.mean, n: r?.n, z: ranked ? r.sign * (value - r.mean) / r.sd : null };
   });
 }
 
