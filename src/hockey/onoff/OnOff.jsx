@@ -22,7 +22,7 @@ import {
 // ═══════════════════════════════════════════════════════════
 
 const SIZES = {
-  wide:   { width: 1320, pad: 28, name: 39, sub: 17, img: 104, flag: 22, section: 14, foot: 12, panelH: 250, gap: 26, cell: 14 },
+  wide:   { width: 1320, pad: 28, name: 44, sub: 20, img: 104, flag: 22, section: 14, foot: 12, panelH: 250, gap: 26, cell: 14 },
   narrow: { width: 640, pad: 18, name: 30, sub: 14, img: 80, flag: 18, section: 12, foot: 10, panelH: 220, gap: 16, cell: 11.5 },
 };
 const COLORS = { dark: ["#fb923c", "#c4b5fd", "#5eead4"], light: ["#ea580c", "#7c3aed", "#0d9488"] };

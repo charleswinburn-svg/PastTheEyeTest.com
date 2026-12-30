@@ -231,7 +231,7 @@ const TAG_BG = tag => (tag === "WIN" ? "#2fc79a" : tag === "LOSS" ? "#e66767" : 
 function Band({ m, wide }) {
   const { team, opp, G, side, tag, S } = m;
   const score = S.score(team), oscore = S.score(opp);
-  const Z = wide ? { side: 104, name: 40, sub: 18, pad: "14px 28px 12px", gap: 20 } : { side: 84, name: 28, sub: 14.5, pad: "14px 18px 12px", gap: 14 };
+  const Z = wide ? { side: 104, name: 52, sub: 24, pad: "14px 28px 12px", gap: 20 } : { side: 84, name: 28, sub: 14.5, pad: "14px 18px 12px", gap: 14 };
   const bg = S.bandBg(team) || "#1e293b";
   const light = hexLuminance(bg) > 0.179;
   const text = light ? "#111111" : "#ffffff", sub = light ? "rgba(0,0,0,0.6)" : "rgba(255,255,255,0.75)";
