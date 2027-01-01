@@ -398,7 +398,8 @@ def stage_publish(a):
     git(*who, "commit", "-q", "-m", f"NHL data update {date.today().isoformat()}", "--", rel)
     branch = git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
     for attempt in range(4):
-        if git("pull", "--rebase", "--autostash", "origin", branch, check=False).returncode and stuck():
+        # "theirs" is the commit being replayed: where GitHub has another version of a data file, this run's wins
+        if git("pull", "--rebase", "--autostash", "-X", "theirs", "origin", branch, check=False).returncode and stuck():
             git("rebase", "--abort", check=False)        # never leave the checkout half-rebased
         push = git("push", "origin", f"HEAD:{branch}", check=False)
         if push.returncode == 0:
@@ -410,6 +411,22 @@ def stage_publish(a):
 
 
 # --------------------------------------------------------------------------- nightly
+def update_checkout():
+    """Start from what is on GitHub, so a notebook pushed since the last run is the one that runs tonight."""
+    def git(*args):
+        return subprocess.run(["git", "-C", str(REPO), *args], capture_output=True, text=True)
+
+    stuck = lambda: any((REPO / ".git" / d).exists() for d in ("rebase-merge", "rebase-apply"))
+    if stuck():
+        return log("WARNING the checkout is in the middle of a rebase, so it was not updated from GitHub")
+    branch = git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
+    p = git("pull", "--rebase", "--autostash", "-X", "theirs", "origin", branch)
+    if p.returncode:
+        if stuck():
+            git("rebase", "--abort")
+        log(f"WARNING could not update from GitHub; carrying on with what is here: {(p.stderr or p.stdout).strip()[-300:]}")
+
+
 def stage_nightly(a):
     passed = sys.argv[2:]
 
@@ -429,6 +446,8 @@ def stage_nightly(a):
         if code:
             raise SystemExit(f"nightly stopped at `{stage}`. Fix the cause, then: nhl/nightly.sh --from {stage}")
 
+    if not a.no_push:
+        update_checkout()
     todo = STAGES[STAGES.index(a.start):]
     if "scrape" in todo:
         sub("scrape")
