@@ -2,7 +2,7 @@
 // (see nhl/README.md). Season files are column-oriented; toObjects() turns them into rows.
 import { useEffect, useState } from "react";
 
-const BASE = (import.meta.env.VITE_NHL_DATA_BASE || "/nhl").replace(/\/$/, "");
+export const BASE = (import.meta.env.VITE_NHL_DATA_BASE || "/nhl").replace(/\/$/, "");
 const cache = new Map();
 
 export function fetchNhl(name) {
