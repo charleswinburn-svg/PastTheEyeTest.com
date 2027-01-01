@@ -3,12 +3,13 @@ import { useTheme } from "../baseball/ThemeContext.jsx";
 import { NUM_FONT } from "../baseball/SharedComponents.jsx";
 import { spectrumRgb, inkOn } from "./nhlColors.js";
 import { LB_GROUPS, leaderboardColumns, perGamePace, perMinutePace, perMinuteColumn, RATE_MINUTES, RATE_FLOOR, fixed, whole } from "./rows.js";
-import { flagUrl, logoUrl, seasonGames } from "./nhlData.js";
+import { BASE, flagUrl, logoUrl, seasonGames } from "./nhlData.js";
 import { Segmented } from "./PlayerCard.jsx";
+import { useRookies, RookieToggle } from "../ui/Rookies.jsx";
 
 // ═══════════════════════════════════════════════════════════
 // LEADERBOARD
-// One sortable table per kind. Filters: team, position, tier, minimum games, name search.
+// One sortable table per kind. Filters: team, position, tier, minimum games, rookies, name search.
 // Column groups switch on and off. "Color" shades each number by where it ranks among the
 // players shown (blue low, gray middle, red high; reversed for columns where lower is better).
 // "/82" (or "/84" from 2026-27) puts the one-season counting columns on a full-season pace:
@@ -40,6 +41,7 @@ export default function Leaderboard({ players: given, kind, v, season, teams, te
   const per = basis === "min" ? RATE_MINUTES : L;
   const perText = basis === "min" ? `${RATE_MINUTES.toLocaleString("en-US")} minutes` : `${L} games`;
   const [search, setSearch] = useState("");
+  const rookies = useRookies(`${BASE}/rookies.json`, season);
   const [sort, setSort] = useState({ col: `war_${v}`, dir: -1 });
   const mostGp = useMemo(() => Math.max(0, ...given.map(p => p[gpKey] || 0)), [given, gpKey]);
   const [minGp, setMinGp] = useState(null);
@@ -52,7 +54,7 @@ export default function Leaderboard({ players: given, kind, v, season, teams, te
 
   const shown = useMemo(() => {
     const q = search.trim().toLowerCase();
-    const rows = players.filter(p =>
+    const rows = players.filter(p => (!rookies.on || rookies.keep(p.player_id)) &&
       (pos === "All" || p.pos_group === pos || p.position === pos) && (tier === "All" || p.tier_WAR === tier) &&
       (p[gpKey] || 0) >= least && (!q || p.player.toLowerCase().includes(q) || (p.team || "").toLowerCase().includes(q)));
     const text = ["player", "team", "position", "tier_WAR"].includes(sortCol);
@@ -63,7 +65,7 @@ export default function Leaderboard({ players: given, kind, v, season, teams, te
       return (text ? String(x).localeCompare(String(y)) : x - y) * sort.dir;
     });
     return rows;
-  }, [players, pos, tier, least, search, sortCol, sort.dir, gpKey]);
+  }, [players, rookies, pos, tier, least, search, sortCol, sort.dir, gpKey]);
 
   // percentile of every colored cell among the players shown
   const rank = useMemo(() => {
@@ -116,6 +118,7 @@ export default function Leaderboard({ players: given, kind, v, season, teams, te
           <select value={tier} onChange={e => setTier(e.target.value)} style={input}>
             <option value="All">All tiers</option>{tiers.map(x => <option key={x} value={x}>{x}</option>)}
           </select></span>
+        <RookieToggle rookies={rookies} season={season} style={{ fontSize: 12 }} />
         <span style={{ display: "inline-flex", alignItems: "center" }}><span style={label}>Min games</span>
           <input type="range" min={0} max={Math.max(mostGp, 1)} value={least} onChange={e => setMinGp(+e.target.value)} style={{ width: 110, accentColor: t.accent }} />
           <b style={{ marginLeft: 8, fontSize: 12, color: t.text, minWidth: 18 }}>{least}</b></span>
@@ -189,7 +192,7 @@ export default function Leaderboard({ players: given, kind, v, season, teams, te
         </table>
       </div>
       <div style={{ fontSize: 11, color: t.textFaint, marginTop: 8 }}>
-        {shown.length} {kind}{basis === "full" ? ` · columns marked /${L} are per ${L} games (his total × ${L} ÷ his GP)${v === "3y" ? "; 3-year WAR is already per season, so it is not rescaled" : ""}` : ""}{basis === "min" ? ` · columns marked /${per} are per ${perText} of ice time, all situations; under ${RATE_FLOOR} minutes left blank` : ""}{colored ? " · color shows where each number ranks among the players listed (blue low, red high)" : ""} · click a name to open his card
+        {shown.length} {rookies.on ? "rookie " : ""}{kind}{basis === "full" ? ` · columns marked /${L} are per ${L} games (his total × ${L} ÷ his GP)${v === "3y" ? "; 3-year WAR is already per season, so it is not rescaled" : ""}` : ""}{basis === "min" ? ` · columns marked /${per} are per ${perText} of ice time, all situations; under ${RATE_FLOOR} minutes left blank` : ""}{colored ? " · color shows where each number ranks among the players listed (blue low, red high)" : ""} · click a name to open his card
       </div>
     </div>
   );

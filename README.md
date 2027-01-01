@@ -80,6 +80,8 @@ Comprehensive reference for the project across both repos. Use this when startin
 | `league_avgs_2026.json` | Pipeline | Daily |
 | `race2k_2026.json` | Pipeline | Daily |
 | `iswing.json` | `iswing_update.py` (iSwing+ v9) | Daily |
+| `rookies_mlb.json` | `build_rookies.py` — season → rookie ids for the leaderboards' "Rookies only" filter (`src/ui/Rookies.jsx`, `?rookies=1`): MLB's own list for real seasons, the 130 AB / 50 IP / 45 roster days rule for the projection season (built once; `--projection` rebuilds) | Daily in season |
+| `nhl/rookies.json` | `nhl/rookies.py`, in the NHL nightly export — the same for the NHL, by the Calder Trophy rule | Nightly |
 | `iswing_waterfall_{year}.json` | `iswing_update.py` — per-hitter iSwing+ breakdown (Summaries → Hitter iSwing+) | Daily |
 | `iswing_meta.json` | `iswing_update.py` — seasons scored by the current model (drives the *new* labels) | Daily |
 | `similarity_hitters_{year}.json` | `build_similarity_hitters.py` — hitter similarity vectors (Similar Players panel) | After data updates |

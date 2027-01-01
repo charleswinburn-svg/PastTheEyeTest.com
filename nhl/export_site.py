@@ -6,6 +6,7 @@
     goalies_{season}.json     every column of goalie_ratings.csv for that season, plus tier and flag
     history.json              each player's WAR / GAR / GAA, tier and games by season; where the tier lines fell
     teams.json                team_war.csv
+    rookies.json              each season's rookies (nhl/rookies.py)
 
 Earlier seasons' files are written once and then left alone, so published numbers for a
 finished season do not drift from night to night. `every_season=True` rewrites them all
@@ -22,6 +23,7 @@ import numpy as np
 import pandas as pd
 
 from .nbrun import log
+from .rookies import rookies
 
 # Roster spots per team in each tier, best first; everyone below the last one is in the final tier.
 TIER_SLOTS = {"F": [("1st line", 3), ("2nd line", 3), ("3rd line", 3), ("4th line", 3)],
@@ -248,6 +250,10 @@ def export(data_dir, site_dir, every_season=False, picks=None):
     history = build_history(published, list(frames), seasons, tw)
     dump(tmp / "history.json", history)
     written.append("history.json")
+
+    dump(tmp / "rookies.json", rookies([published(f"{kind}_{y}.json") for kind in frames for y in seasons],
+                                       dict(zip(bios.player_id.astype(int), bios.birth_date))))
+    written.append("rookies.json")
 
     # ---- teams and meta
     dump(tmp / "teams.json", {"columns": list(tw.columns),

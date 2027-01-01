@@ -21,6 +21,7 @@ import {
   MLB_SEASONS, PROJ_SEASON, PROJ_TABS, DEFAULT_MLB_SEASON, LATEST_MLB_SEASON, mlbLeafForPath, mlbLeafForTab, mlbSeasonFrom,
 } from "../nav/navConfig.js";
 import { inkOnColor } from "../ui/colorScale.js";
+import { useRookies, RookieToggle } from "../ui/Rookies.jsx";
 
 // ── Mobile breakpoint ──
 function useWindowWidth() {
@@ -587,6 +588,7 @@ function BaseballApp() {
               metrics={iswingData ? [{ label: "iSwing+", isNew: iswingNew }, ...(data?.hitter_metrics || [])] : data?.hitter_metrics}
               type="hitter"
               positionByPid={positionByPid}
+              season={season}
               csvFilename={`hitters_${season}.csv`}
             />
           ) : (
@@ -604,6 +606,7 @@ function BaseballApp() {
                 type="hitter"
                 defaultSortCol="xRV/600"
                 positionByPid={positionByPid}
+                season={season}
                 csvFilename={`hitter_xrv_${season}.csv`}
               />
             ) : (
@@ -623,6 +626,7 @@ function BaseballApp() {
               players={pitchersFull}
               metrics={data?.pitcher_metrics}
               type="pitcher"
+              season={season}
               csvFilename={`pitchers_${season}.csv`}
             />
           ) : (
@@ -719,7 +723,7 @@ function MultiSelect({ label, options, selected, onChange }) {
 }
 
 // ── Leaderboard (themed) ──
-function Leaderboard({ players, metrics, type, defaultSortCol = null, defaultSortDir = "desc", positionByPid = null, csvFilename = "leaderboard.csv" }) {
+function Leaderboard({ players, metrics, type, defaultSortCol = null, defaultSortDir = "desc", positionByPid = null, season, csvFilename = "leaderboard.csv" }) {
   const { theme: t } = useTheme();
   const [sortCol, setSortCol] = useState(defaultSortCol);
   const [sortDir, setSortDir] = useState(defaultSortDir);
@@ -728,6 +732,7 @@ function Leaderboard({ players, metrics, type, defaultSortCol = null, defaultSor
   const [selTeams, setSelTeams] = useState(() => new Set());
   const [selPos, setSelPos] = useState(() => new Set());
   const [colorOn, setColorOn] = useState(true);
+  const rookies = useRookies("/rookies_mlb.json", season);
 
   const showPos = type !== "pitcher" && !!positionByPid;
   const posOf = (p) => (positionByPid && positionByPid[String(p.player_id)]) || "—";
@@ -766,6 +771,7 @@ function Leaderboard({ players, metrics, type, defaultSortCol = null, defaultSor
   const filtered = useMemo(() => {
     const q = search ? norm(search) : null;
     let arr = players.filter(p => {
+      if (rookies.on && !rookies.keep(p.player_id)) return false;
       if (league !== "All" && TEAM_LEAGUE[p.team] !== league) return false;
       if (selTeams.size && !selTeams.has(p.team)) return false;
       if (showPos && selPos.size && !selPos.has(posOf(p))) return false;
@@ -786,7 +792,7 @@ function Leaderboard({ players, metrics, type, defaultSortCol = null, defaultSor
       });
     }
     return arr;
-  }, [players, league, selTeams, selPos, search, sortCol, sortDir, showPos, positionByPid]);  // eslint-disable-line react-hooks/exhaustive-deps
+  }, [players, rookies, league, selTeams, selPos, search, sortCol, sortDir, showPos, positionByPid]);  // eslint-disable-line react-hooks/exhaustive-deps
 
   const toggle = (col) => {
     if (sortCol === col) setSortDir(d => d === "asc" ? "desc" : "asc");
@@ -804,7 +810,7 @@ function Leaderboard({ players, metrics, type, defaultSortCol = null, defaultSor
       if (c.isMetric) return p.categories?.[c.key]?.display ?? "";
       return "";
     }));
-    exportRowsAsCsv([header, ...body], csvFilename);
+    exportRowsAsCsv([header, ...body], rookies.on ? csvFilename.replace(/\.csv$/, "_rookies.csv") : csvFilename);
   };
 
   const thS = {
@@ -818,7 +824,7 @@ function Leaderboard({ players, metrics, type, defaultSortCol = null, defaultSor
     borderBottom: `1px solid ${t.tableBorder}`, whiteSpace: "nowrap",
   };
 
-  const filtersActive = selTeams.size || selPos.size || league !== "All";
+  const filtersActive = selTeams.size || selPos.size || league !== "All" || rookies.on;
 
   return (
     <div>
@@ -852,6 +858,7 @@ function Leaderboard({ players, metrics, type, defaultSortCol = null, defaultSor
         {showPos && (
           <MultiSelect label="Position" options={posOptions} selected={selPos} onChange={setSelPos} />
         )}
+        <RookieToggle rookies={rookies} season={season} />
         <label style={{
           display: "flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 600,
           color: t.textMuted, cursor: "pointer", marginLeft: "auto", whiteSpace: "nowrap",
@@ -861,7 +868,7 @@ function Leaderboard({ players, metrics, type, defaultSortCol = null, defaultSor
         </label>
         {filtersActive ? (
           <button
-            onClick={() => { setLeague("All"); setSelTeams(new Set()); setSelPos(new Set()); }}
+            onClick={() => { setLeague("All"); setSelTeams(new Set()); setSelPos(new Set()); setQuery({ rookies: null }); }}
             style={{
               padding: "6px 10px", fontSize: 11, fontWeight: 600, background: "transparent",
               color: t.textMuted, border: `1px solid ${t.inputBorder}`, borderRadius: 6,
@@ -927,7 +934,7 @@ function Leaderboard({ players, metrics, type, defaultSortCol = null, defaultSor
           </tbody>
         </table>
       </div>
-      <div style={{ fontSize: 10, color: t.textFaint, marginTop: 6 }}>{filtered.length} players</div>
+      <div style={{ fontSize: 10, color: t.textFaint, marginTop: 6 }}>{filtered.length} {rookies.on ? "rookies" : "players"}</div>
     </div>
   );
 }

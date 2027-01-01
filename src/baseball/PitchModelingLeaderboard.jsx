@@ -4,6 +4,7 @@ import { useTheme } from "./ThemeContext.jsx";
 import { PITCH_COLORS, PITCH_NAMES } from "./mlbApi.js";
 import { exportRowsAsCsv } from "./SharedComponents.jsx";
 import { cell as scaleCell, diffPct } from "../ui/colorScale.js";
+import { useRookies, RookieToggle } from "../ui/Rookies.jsx";
 
 // ═══════════════════════════════════════════════════════════════════════════
 // PITCH MODELING LEADERBOARD
@@ -53,6 +54,7 @@ export default function PitchModelingLeaderboard({ season, pitchers }) {
   const [sortCol, setSortCol] = useState("Overall");
   const [sortDir, setSortDir] = useState("desc");
   const [search, setSearch] = useState("");
+  const rookies = useRookies("/rookies_mlb.json", season);
 
   useEffect(() => {
     let cancelled = false;
@@ -105,6 +107,7 @@ export default function PitchModelingLeaderboard({ season, pitchers }) {
     let arr = q
       ? rows.filter(r => (r.name || "").toLowerCase().includes(q) || (r.team || "").toLowerCase().includes(q))
       : rows.slice();
+    if (rookies.on) arr = arr.filter(r => rookies.keep(r.player_id));
     const cmp = (a, b) => {
       let av, bv;
       if (sortCol === "name") { av = a.name; bv = b.name; }
@@ -119,7 +122,7 @@ export default function PitchModelingLeaderboard({ season, pitchers }) {
     };
     arr.sort(cmp);
     return arr;
-  }, [rows, sortCol, sortDir, search]);
+  }, [rows, rookies, sortCol, sortDir, search]);
 
   // Compute mean + stdev per column from actual data so coloring is relative to each pitch type.
   const colStats = useMemo(() => {
@@ -149,7 +152,7 @@ export default function PitchModelingLeaderboard({ season, pitchers }) {
       r.overall == null ? "" : Math.round(r.overall),
       ...PITCH_COLS.map(pt => (r.types[pt] == null ? "" : Math.round(r.types[pt]))),
     ]);
-    exportRowsAsCsv([header, ...body], `pitch_modeling_${metric}_${season}.csv`);
+    exportRowsAsCsv([header, ...body], `pitch_modeling_${metric}_${season}${rookies.on ? "_rookies" : ""}.csv`);
   };
 
   const thS = {
@@ -197,6 +200,7 @@ export default function PitchModelingLeaderboard({ season, pitchers }) {
             color: t.text, fontSize: 12, outline: "none", fontFamily: "inherit",
           }}
         />
+        <RookieToggle rookies={rookies} season={season} />
         <button
           onClick={exportCsv}
           title="Download this metric's leaderboard as a CSV"
@@ -270,7 +274,7 @@ export default function PitchModelingLeaderboard({ season, pitchers }) {
         </div>
       )}
       <div style={{ fontSize: 10, color: t.textFaint, marginTop: 6 }}>
-        {filtered.length} pitchers · {currentMetricLabel} · 100 = MLB average · color scale = ±2σ of this metric
+        {filtered.length} {rookies.on ? "rookie pitchers" : "pitchers"} · {currentMetricLabel} · 100 = MLB average · color scale = ±2σ of this metric
       </div>
     </div>
   );
