@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { useTheme } from "../baseball/ThemeContext.jsx";
 import { NUM_FONT } from "../baseball/SharedComponents.jsx";
+import { useLocation, setQuery } from "../router.jsx";
 import { spectrumRgb, inkOn } from "./nhlColors.js";
 import { fixed, whole } from "./rows.js";
 import { logoUrl, toObjects, useNhl, teamName } from "./nhlData.js";
@@ -10,7 +11,8 @@ import { TEAM_STATS, ordinal, playoffText } from "./TeamPage.jsx";
 // ═══════════════════════════════════════════════════════════
 // TEAM LEADERBOARD
 // The skater and goalie leaderboards' table, one row a team: the Teams page's boxes and ten numbers
-// (team_{season}.json) and team WAR (teams.json). "Color" shades each number by where it ranks in the league.
+// (team_{season}.json) and team WAR (teams.json). "Color" shades each number by where it ranks in the league,
+// also when one division is picked (?division= in the address, so it stays on across seasons and can be linked).
 // ═══════════════════════════════════════════════════════════
 
 const HELP = Object.fromEntries(TEAM_STATS.map(([key, , , tip]) => [key, tip]));
@@ -62,12 +64,17 @@ export default function TeamLeaderboard({ data, season, onPick }) {
     });
   }, [data, war.data, season]);
 
-  const shown = useMemo(() => [...rows].sort((a, b) => {
+  // from the season's own standings: 2020-21 had North, East, Central and West
+  const divisions = useMemo(() => [...new Set(rows.map(r => r.division).filter(Boolean))].sort(), [rows]);
+  const asked = useLocation().query.division;
+  const division = divisions.includes(asked) ? asked : "All";
+
+  const shown = useMemo(() => rows.filter(r => division === "All" || r.division === division).sort((a, b) => {
     const x = a[sort.key], y = b[sort.key];
     if (x == null) return 1;
     if (y == null) return -1;
     return (sort.key === "name" ? x.localeCompare(y) : x - y) * sort.dir || b.pts_pct - a.pts_pct;
-  }), [rows, sort]);
+  }), [rows, sort, division]);
 
   // where each value falls in the league: 0 = worst, 100 = best
   const rank = useMemo(() => Object.fromEntries(cols.filter(c => c.dir).map(c => {
@@ -104,6 +111,8 @@ export default function TeamLeaderboard({ data, season, onPick }) {
             );
           })}
         </span>
+        <span style={{ display: "inline-flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}><span style={{ ...label, marginRight: 0 }}>Division</span>
+          <Segmented t={t} value={division} onChange={x => setQuery({ division: x === "All" ? null : x })} options={["All", ...divisions].map(x => [x, x])} /></span>
         <span><span style={label}>Color</span>
           <Segmented t={t} value={colored ? "on" : "off"} onChange={x => setColored(x === "on")} options={[["on", "On"], ["off", "Off"]]} /></span>
       </div>
@@ -111,7 +120,7 @@ export default function TeamLeaderboard({ data, season, onPick }) {
       <div style={{ overflow: "auto", maxHeight: "78vh", borderRadius: 8, border: `1px solid ${t.tableBorder}` }}>
         <table style={{ borderCollapse: "separate", borderSpacing: 0, width: "100%", background: t.tableRowA }}>
           <thead><tr>
-            <th style={{ ...th, cursor: "default", left: 0, zIndex: 4, width: 30 }}>#</th>
+            <th style={{ ...th, cursor: "default", left: 0, zIndex: 4, width: 38, minWidth: 38, boxSizing: "border-box" }}>#</th>
             <th style={{ ...th, textAlign: "left", left: 38, zIndex: 4 }} onClick={() => click({ key: "name", first: 1 })}>Team{arrow("name")}</th>
             <th style={th} title="Games played." onClick={() => click({ key: "gp" })}>GP{arrow("gp")}</th>
             {specs.map(c => <th key={c.key} title={c.tip} style={{ ...th, textAlign: c.left ? "left" : "right" }} onClick={() => click(c)}>{c.head}{arrow(c.key)}</th>)}
@@ -120,7 +129,7 @@ export default function TeamLeaderboard({ data, season, onPick }) {
             const bg = i % 2 ? t.tableRowB : t.tableRowA;
             return (
               <tr key={r.team} style={{ background: bg }}>
-                <td style={{ ...td, position: "sticky", left: 0, background: bg, zIndex: 1, color: t.textFaint, width: 30 }}>{i + 1}</td>
+                <td style={{ ...td, position: "sticky", left: 0, background: bg, zIndex: 1, color: t.textFaint, width: 38, minWidth: 38, boxSizing: "border-box" }}>{i + 1}</td>
                 <td style={{ ...td, position: "sticky", left: 38, background: bg, zIndex: 1, textAlign: "left", fontWeight: 700 }}>
                   <button onClick={() => onPick(r.team)} title="Open the team page"
                     style={{ display: "inline-flex", alignItems: "center", gap: 7, background: "none", border: "none", padding: 0, cursor: "pointer", color: t.text, font: "inherit" }}>
@@ -146,7 +155,7 @@ export default function TeamLeaderboard({ data, season, onPick }) {
         </table>
       </div>
       <div style={{ fontSize: 11, color: t.textFaint, marginTop: 8 }}>
-        {shown.length} teams{colored ? " · color shows where each number ranks in the league" : ""} · click a team to open its page
+        {shown.length} {division === "All" ? "" : `${division} Division `}teams{colored ? " · color shows where each number ranks in the league" : ""} · click a team to open its page
       </div>
     </div>
   );

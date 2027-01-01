@@ -162,7 +162,7 @@ function Hockey() {
             </div>
             <TeamLeaderboard key={y} data={teamFile.data} season={y}
               onPick={x => {
-                const u = new URLSearchParams(loc.search); u.set("team", x);
+                const u = new URLSearchParams(loc.search); u.delete("division"); u.set("team", x);
                 navigate(`/nhl/teams?${u}`);
               }} />
           </div>
