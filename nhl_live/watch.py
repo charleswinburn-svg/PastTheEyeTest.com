@@ -58,7 +58,7 @@ def push(rel, msg):
         log("games: NOT pushed: the checkout is not on a branch")
         return False
     for attempt in range(3):
-        p = git("pull", "--rebase", "--autostash", "origin", branch)
+        p = git("pull", "--rebase", "--autostash", "-X", "theirs", "origin", branch)   # our data files win a conflict
         if p.returncode:
             if mid_rebase():
                 git("rebase", "--abort")                   # back to where it was, local changes restored
