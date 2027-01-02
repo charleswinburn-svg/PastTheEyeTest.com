@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTheme } from "../baseball/ThemeContext.jsx";
 import { NUM_FONT } from "../baseball/SharedComponents.jsx";
 import { TIERS, TIER_COLORS } from "./nhlColors.js";
-import { leaderboardColumns, teamColumns, stemOf, perGamePace, niceTicks, fixed } from "./rows.js";
+import { scatterColumns, withXgShare, teamColumns, stemOf, perGamePace, niceTicks, fixed } from "./rows.js";
 import { useNhl, toObjects, logoUrl, seasonGames } from "./nhlData.js";
 import { Segmented } from "./PlayerCard.jsx";
 
@@ -84,7 +84,7 @@ export default function Scatter({ season, v, query, setQuery, team, onTeam, onPi
   const mode = query.mode === "player" ? "player" : "team";
   const kind = query.kind === "goalies" ? "goalies" : "skaters";
   const skaters = useNhl(`skaters_${season}.json`), goalies = useNhl(`goalies_${season}.json`), teamsFile = useNhl("teams.json");
-  const teamPages = useNhl(`team_${season}.json`);              // points% and xPoints%; the other stats work without it
+  const teamPages = useNhl(`team_${season}.json`);              // points%, xPoints% and 5v5 xGF%; the other stats work without it
   const [basis, setBasis] = useState("total");
   const [pos, setPos] = useState("All");
   const [minGp, setMinGp] = useState(null);
@@ -95,13 +95,13 @@ export default function Scatter({ season, v, query, setQuery, team, onTeam, onPi
 
   // ── the columns on offer, and the two chosen ──
   const cols = useMemo(() => (mode === "team" ? teamColumns(v)
-    : leaderboardColumns(kind, v).map(c => ({ ...c, id: stemOf(c.col), short: c.head }))), [mode, kind, v]);
+    : scatterColumns(kind, v).map(c => ({ ...c, id: stemOf(c.col), short: c.head }))), [mode, kind, v]);
   const def = DEFAULTS[mode === "team" ? "team" : kind];
   const X = cols.find(c => c.id === query.x) || cols.find(c => c.id === def.x);
   const Y = cols.find(c => c.id === query.y) || cols.find(c => c.id === def.y);
   const groups = useMemo(() => [...new Set(cols.map(c => c.group))], [cols]);
 
-  const sk = useMemo(() => toObjects(skaters.data), [skaters.data]);
+  const sk = useMemo(() => withXgShare(toObjects(skaters.data)), [skaters.data]);
   const gk = useMemo(() => toObjects(goalies.data), [goalies.data]);
   const people = kind === "goalies" ? gk : sk;
   const gpKey = kind === "goalies" ? "games" : "gp";
@@ -122,7 +122,7 @@ export default function Scatter({ season, v, query, setQuery, team, onTeam, onPi
     }
     const rows = toObjects(teamsFile.data).filter(r => r.season === season).map(r => {
       const s = teamPages.data?.teams?.[r.team];
-      return { ...r, pts_pct: s?.pts_pct, xpts_pct: s?.xpts_pct };
+      return { ...r, pts_pct: s?.pts_pct, xpts_pct: s?.xpts_pct, xgf_pct_5v5: s?.xgf_pct_5v5 };
     });
     const byTeam = kind => {
       const m = new Map();
@@ -187,7 +187,7 @@ export default function Scatter({ season, v, query, setQuery, team, onTeam, onPi
       { x: PAD.left, y: PAD.top, w: plotW, h: plotH }, mine ? { strict: false } : { strict: true, max: LABELS });
     const clampX = v => Math.max(PAD.left, Math.min(PAD.left + plotW, v)), clampY = v => Math.max(PAD.top, Math.min(PAD.top + plotH, v));
     const avgX = ax.toPx(mx), avgY = ay.toPx(my);
-    return { ax, ay, pts, all: points.length, mine: !!mine, labels, plotW, plotH, meanX: mx, meanY: my,
+    return { ax, ay, pts, labels, plotW, plotH,
              mx: clampX(avgX), my: clampY(avgY), showMx: avgX === clampX(avgX), showMy: avgY === clampY(avgY) };
   }, [points, width, height, X, Y, mode, team]);
 
@@ -294,7 +294,7 @@ export default function Scatter({ season, v, query, setQuery, team, onTeam, onPi
               {g.showMx && <line x1={g.mx} x2={g.mx} y1={PAD.top} y2={PAD.top + g.plotH} stroke={t.textMuted} strokeDasharray="5 4" strokeWidth="1" />}
               {g.showMy && <line x1={PAD.left} x2={PAD.left + g.plotW} y1={g.my} y2={g.my} stroke={t.textMuted} strokeDasharray="5 4" strokeWidth="1" />}
               <rect x={PAD.left} y={PAD.top} width={g.plotW} height={g.plotH} fill="none" stroke={t.cardBorder} />
-              <text x={PAD.left + g.plotW} y={PAD.top - 8} fontSize="11" fontWeight="800" fill={t.textFaint} textAnchor="end">better ↗</text>
+              <text x={PAD.left + g.plotW} y={PAD.top - 8} fontSize="11" fontWeight="800" fill={t.textFaint} textAnchor="end">better</text>
 
               <text x={PAD.left + g.plotW / 2} y={height - 12} fontSize="12.5" fontWeight="800" fill={t.textSecondary} textAnchor="middle">{axisName(X, "→")}</text>
               <text transform={`translate(14,${PAD.top + g.plotH / 2}) rotate(-90)`} fontSize="12.5" fontWeight="800" fill={t.textSecondary} textAnchor="middle">{axisName(Y, "↑")}</text>
@@ -343,15 +343,6 @@ export default function Scatter({ season, v, query, setQuery, team, onTeam, onPi
             </div>
           )}
         </div>
-      </div>
-
-      <div style={{ fontSize: 11, color: t.textFaint, marginTop: 8, lineHeight: 1.6 }}>
-        {g ? (g.pts.length < g.all
-          ? `${g.pts.length} ${team} ${kind} · axes fit ${team}'s players; dashed lines are the league average of all ${g.all} (${fmt(X, g.meanX)}, ${fmt(Y, g.meanY)})`
-          : `${g.pts.length} ${mode === "team" ? "teams" : kind} · dashed lines are the average of those shown (${fmt(X, g.meanX)}, ${fmt(Y, g.meanY)})`) : ""}
-        {[X, Y].some(c => c?.invert) ? " · a reversed axis runs high to low, so up and right are always better" : ""}
-        {basis === "full" ? ` · /${L}: counting stats × ${L} ÷ games played` : ""}
-        {mode === "team" ? " · team values: counting stats summed over each team's players (a traded player counts for his latest team), rates and ratings weighted by minutes (skaters) or shots (goalies); team results are this season's" : ""}
       </div>
     </div>
   );

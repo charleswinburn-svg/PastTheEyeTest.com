@@ -108,12 +108,13 @@ the baseball update uses, and commits only `public/nhl/`.
 
 ## Team numbers
 
-`nhl/team_pages.py` writes `public/nhl/team_{season}.json` for the Teams page, the team leaderboard and the points% and
-xPoints% axes of the team scatter plot. It runs at the end of the `games` stage, because it is built from the game logs
+`nhl/team_pages.py` writes `public/nhl/team_{season}.json` for the Teams page, the team leaderboard and the points%,
+xPoints% and 5v5 xGF% axes of the team scatter plot. It runs at the end of the `games` stage, because it is built from the game logs
 in `game_cards/logs/`, with goalie and shooter ratings from the season files and the NHL's play-by-play and standings.
 
 - **xPoints%**: every shot's xG is adjusted for the shooter's 3-year finishing and the goalie's 3-year rating, and each
   game is worth 2 points for the chance of winning plus 1 for the chance of losing past regulation.
+- **5v5 xGF%**: the team's share of the expected goals at 5v5, from the On/Off page's files in `game_cards/onoff/`.
 - **Playoff probability**: 20,000 simulations of the games left. Finished seasons say whether the team got in.
 - **Ten league ranks**: goals and expected goals for and against, penalties, power play, penalty kill and GSAx.
 

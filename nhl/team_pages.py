@@ -6,6 +6,7 @@ For every team in a season:
   xPoints %      the points each game's shots were worth, out of points available, with its league rank.
                  Each shot is adjusted for who took it (his 3-year finishing) and who was in net (his 3-year
                  rating), and a game is never a yes/no "expected win": see game_points().
+  5v5 xGF %      its share of the expected goals at 5v5, from the On/Off page's files (nhl_live.onoff).
   place          division place, from the NHL's standings.
   playoffs       a season under way: the share of simulated finishes in which the team gets in (playoff_odds).
                  A finished season: whether it got in. For 2019-20 that is the 16 teams left after the qualifiers.
@@ -255,6 +256,19 @@ def expected_points(games, faced, ratings, shoot):
     return dict(out)
 
 
+def xg_share(site, y):
+    """{team: its share of the expected goals at 5v5}, summed over its games in the On/Off page's files. Skaters' own
+    on-ice numbers can't give this: a traded player brings his old team's shots with him."""
+    out = {}
+    for f in sorted((Path(site) / "game_cards" / "onoff").glob(f"{y}_[A-Z][A-Z][A-Z].json")):
+        d = json.loads(f.read_text())
+        i, j = d["game_cols"].index("xgf"), d["game_cols"].index("xga")
+        xgf, xga = sum(g[i] for g in d["games"]), sum(g[j] for g in d["games"])
+        if xgf + xga > 0:
+            out[d["team"]] = round(xgf / (xgf + xga), 4)
+    return out
+
+
 # ════════════════════════════════════════════════════════════
 # THE TEN TEAM NUMBERS
 # ════════════════════════════════════════════════════════════
@@ -419,6 +433,7 @@ def build(site, y, cache_dirs, games=None):
     pct = {x["teamAbbrev"]["default"]: x["points"] / max(2 * x["gamesPlayed"], 1) for x in table}
     xpct = {t: v["xpts"] / (2 * v["gp"]) for t, v in xp.items()}
     pr, xr = _ranks(pct), _ranks(xpct)
+    share = xg_share(site, y)
     teams = {}
     for x in table:
         t = x["teamAbbrev"]["default"]
@@ -427,6 +442,7 @@ def build(site, y, cache_dirs, games=None):
             "pts_pct": round(pct[t], 4), "pts_rank": pr[t],
             "xpts": round(xp[t]["xpts"], 1) if t in xp else None, "xgp": xp[t]["gp"] if t in xp else 0,
             "xpts_pct": round(xpct[t], 4) if t in xpct else None, "xpts_rank": xr.get(t),
+            "xgf_pct_5v5": share.get(t),
             "division": DIVISION.get(x["divisionName"], x["divisionName"]), "div_place": x["divisionSequence"],
             "div_size": sum(o["divisionAbbrev"] == x["divisionAbbrev"] for o in table),
             "playoff": round(odds[t], 4), "clinch": x.get("clinchIndicator") if current else None,
