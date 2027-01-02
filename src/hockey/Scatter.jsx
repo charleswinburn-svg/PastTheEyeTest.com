@@ -264,7 +264,7 @@ export default function Scatter({ season, v, query, setQuery, team, onTeam, onPi
           <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px", marginBottom: 8, fontSize: 11, fontWeight: 600, color: t.textSecondary }}>
             {legend.map(pg => (
               <span key={pg} style={{ display: "inline-flex", flexWrap: "wrap", alignItems: "center", gap: "3px 10px" }}>
-                {legend.length > 1 && <b style={{ color: t.textMuted }}>{pg === "F" ? "Forwards" : "Defense"}</b>}
+                {legend.length > 1 && <b style={{ color: t.textMuted }}>{pg === "F" ? "Forwards" : "Defensemen"}</b>}
                 {TIERS[pg].map(name => (
                   <span key={name} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
                     <span style={{ width: 10, height: 10, borderRadius: 5, background: TIER_COLORS[pg][name] || t.textFaint }} />{name}
