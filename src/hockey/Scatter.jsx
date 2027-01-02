@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTheme } from "../baseball/ThemeContext.jsx";
 import { NUM_FONT } from "../baseball/SharedComponents.jsx";
 import { TIERS, TIER_COLORS } from "./nhlColors.js";
-import { scatterColumns, withXgShare, teamColumns, stemOf, perGamePace, niceTicks, fixed } from "./rows.js";
+import { scatterColumns, withXgShare, teamColumns, stemOf, perGamePace, perMinutePace, perMinuteColumn, RATE_MINUTES, RATE_FLOOR, niceTicks, fixed } from "./rows.js";
 import { useNhl, toObjects, logoUrl, seasonGames } from "./nhlData.js";
 import { Segmented } from "./PlayerCard.jsx";
 
@@ -85,7 +85,9 @@ export default function Scatter({ season, v, query, setQuery, team, onTeam, onPi
   const kind = query.kind === "goalies" ? "goalies" : "skaters";
   const skaters = useNhl(`skaters_${season}.json`), goalies = useNhl(`goalies_${season}.json`), teamsFile = useNhl("teams.json");
   const teamPages = useNhl(`team_${season}.json`);              // points%, xPoints% and 5v5 xGF%; the other stats work without it
-  const [basis, setBasis] = useState("total");
+  const [chosen, setBasis] = useState("total");
+  const perMin = mode === "player" && kind === "skaters";       // /1200 needs a player's minutes: goalies and teams have none
+  const basis = chosen === "min" && !perMin ? "total" : chosen;
   const [pos, setPos] = useState("All");
   const [minGp, setMinGp] = useState(null);
   const [hover, setHover] = useState(null);
@@ -114,7 +116,9 @@ export default function Scatter({ season, v, query, setQuery, team, onTeam, onPi
     if (!X || !Y) return [];
     if (mode === "player") {
       let rows = people.filter(p => (p[gpKey] || 0) >= least && (pos === "All" || p.pos_group === pos));
-      if (basis === "full") rows = perGamePace(rows, [X, Y].filter(c => c.perGame).map(c => c.col), L, gpKey);
+      const axes = [...new Set([X, Y])];                         // the same stat on both axes is scaled once
+      if (basis === "full") rows = perGamePace(rows, axes.filter(c => c.perGame).map(c => c.col), L, gpKey);
+      if (basis === "min") rows = perMinutePace(rows, axes.filter(perMinuteColumn).map(c => c.col));
       return rows.map(p => ({
         id: p.player_id, label: p.player, team: p.team, pos: p.pos_group, tier: p.tier_WAR, gp: p[gpKey],
         x: p[X.col], y: p[Y.col], color: TIER_COLORS[p.pos_group]?.[p.tier_WAR] || null,
@@ -219,8 +223,10 @@ export default function Scatter({ season, v, query, setQuery, team, onTeam, onPi
       ))}
     </select>
   );
-  const fmt = (c, val) => fixed(val, c.dec === 0 && basis === "full" && c.perGame ? 1 : c.dec);
-  const axisName = (c, dir) => `${c.head}${basis === "full" && c.perGame ? ` /${L}` : ""}${c.invert ? (width < 600 ? " (reversed)" : `  (reversed: lower is better ${dir})`) : ""}`;
+  const scaled = c => (basis === "full" ? c.perGame : basis === "min" && perMinuteColumn(c));
+  const fmt = (c, val) => fixed(val, c.dec === 0 && scaled(c) ? 1 : c.dec);
+  const axisHead = c => `${c.head}${scaled(c) ? ` /${basis === "min" ? RATE_MINUTES : L}` : ""}`;
+  const axisName = (c, dir) => `${axisHead(c)}${c.invert ? (width < 600 ? " (reversed)" : `  (reversed: lower is better ${dir})`) : ""}`;
   const loading = !skaters.data || !goalies.data || (mode === "team" && (!teamsFile.data || !(teamPages.data || teamPages.error)));
   const hp = hover && g?.pts.find(p => p.id === hover);
   const legend = mode === "player" ? (kind === "goalies" ? ["G"] : pos === "All" ? ["F", "D"] : [pos]) : [];
@@ -242,8 +248,8 @@ export default function Scatter({ season, v, query, setQuery, team, onTeam, onPi
         {mode === "player" && <span style={{ display: "inline-flex", alignItems: "center" }}><span style={label}>Min games</span>
           <input type="range" min={0} max={Math.max(mostGp, 1)} value={least} onChange={e => setMinGp(+e.target.value)} style={{ width: 100, accentColor: t.accent }} />
           <b style={{ marginLeft: 8, fontSize: 12, color: t.text, minWidth: 18 }}>{least}</b></span>}
-        <span title={`Counting stats as a full-season pace: total × ${L} ÷ games played.`}><span style={label}>Basis</span>
-          <Segmented t={t} value={basis} onChange={setBasis} options={[["total", "Total"], ["full", `/${L}`]]} /></span>
+        <span title={`Counting stats as a full-season pace: total × ${L} ÷ games played.${perMin ? ` /${RATE_MINUTES}: his total × ${RATE_MINUTES.toLocaleString("en-US")} ÷ his minutes, all situations; players under ${RATE_FLOOR} minutes are left out.` : ""}`}><span style={label}>Basis</span>
+          <Segmented t={t} value={basis} onChange={setBasis} options={[["total", "Total"], ["full", `/${L}`], ...(perMin ? [["min", `/${RATE_MINUTES}`]] : [])]} /></span>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 10px", marginBottom: 14 }}>
         <span style={label}>X</span>{axisSelect("x", X)}
@@ -337,8 +343,8 @@ export default function Scatter({ season, v, query, setQuery, team, onTeam, onPi
               <div style={{ fontWeight: 800, color: t.text }}>{hp.label}</div>
               {mode === "player" && <div>{hp.team} · {hp.tier || "–"} · {hp.gp} GP</div>}
               {mode === "team" && <div>{hp.gp} GP</div>}
-              <div>{X.head}: <b style={{ color: t.text }}>{fmt(X, hp.x)}</b></div>
-              <div>{Y.head}: <b style={{ color: t.text }}>{fmt(Y, hp.y)}</b></div>
+              <div>{axisHead(X)}: <b style={{ color: t.text }}>{fmt(X, hp.x)}</b></div>
+              <div>{axisHead(Y)}: <b style={{ color: t.text }}>{fmt(Y, hp.y)}</b></div>
               <div style={{ color: t.textFaint, fontSize: 11 }}>{mode === "player" ? "Click to open his card" : "Click to see its players"}</div>
             </div>
           )}
