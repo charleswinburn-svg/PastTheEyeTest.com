@@ -300,7 +300,6 @@ export default function Scatter({ season, v, query, setQuery, team, onTeam, onPi
               {g.showMx && <line x1={g.mx} x2={g.mx} y1={PAD.top} y2={PAD.top + g.plotH} stroke={t.textMuted} strokeDasharray="5 4" strokeWidth="1" />}
               {g.showMy && <line x1={PAD.left} x2={PAD.left + g.plotW} y1={g.my} y2={g.my} stroke={t.textMuted} strokeDasharray="5 4" strokeWidth="1" />}
               <rect x={PAD.left} y={PAD.top} width={g.plotW} height={g.plotH} fill="none" stroke={t.cardBorder} />
-              <text x={PAD.left + g.plotW} y={PAD.top - 8} fontSize="11" fontWeight="800" fill={t.textFaint} textAnchor="end">better</text>
 
               <text x={PAD.left + g.plotW / 2} y={height - 12} fontSize="12.5" fontWeight="800" fill={t.textSecondary} textAnchor="middle">{axisName(X, "→")}</text>
               <text transform={`translate(14,${PAD.top + g.plotH / 2}) rotate(-90)`} fontSize="12.5" fontWeight="800" fill={t.textSecondary} textAnchor="middle">{axisName(Y, "↑")}</text>
